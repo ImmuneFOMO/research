@@ -1,0 +1,52 @@
+Timing is on.
+### 1. analyze threshold at 1% of the table instead of 10%
+ALTER TABLE
+Time: 0.758 ms
+ reltuples | analyze_threshold | n_mod_since_analyze | autoanalyze_count 
+-----------+-------------------+---------------------+-------------------
+   5403973 |             54090 |                   0 |                 1
+(1 row)
+
+Time: 2.221 ms
+                                   QUERY PLAN                                    
+---------------------------------------------------------------------------------
+ Index Scan using orders_status_idx on orders  (cost=0.43..8.45 rows=1 width=50)
+   Index Cond: (status = 'on_hold'::text)
+(2 rows)
+
+Time: 0.342 ms
+### 2. 60,000 paid orders go on hold
+UPDATE 60000
+Time: 1859.253 ms (00:01.859)
+ pg_sleep 
+----------
+ 
+(1 row)
+
+Time: 1102.570 ms (00:01.103)
+          updated_at           | n_mod_since_analyze | autoanalyze_count 
+-------------------------------+---------------------+-------------------
+ 2026-11-17 13:35:40.227758+00 |               60000 |                 1
+(1 row)
+
+Time: 1.055 ms
+### 3. wait for autovacuum, at most 3 minutes
+DO
+Time: 43061.200 ms (00:43.061)
+            seen_at            |       last_autoanalyze       | autoanalyze_count | n_mod_since_analyze 
+-------------------------------+------------------------------+-------------------+---------------------
+ 2026-11-17 13:36:23.290004+00 | 2026-11-17 13:36:22.43467+00 |                 2 |                   0
+(1 row)
+
+Time: 0.802 ms
+                                      QUERY PLAN                                      
+--------------------------------------------------------------------------------------
+ Bitmap Heap Scan on orders  (cost=630.92..65147.88 rows=54515 width=50)
+   Recheck Cond: (status = 'on_hold'::text)
+   ->  Bitmap Index Scan on orders_status_idx  (cost=0.00..617.29 rows=54515 width=0)
+         Index Cond: (status = 'on_hold'::text)
+(4 rows)
+
+Time: 0.350 ms
+ALTER TABLE
+Time: 0.379 ms

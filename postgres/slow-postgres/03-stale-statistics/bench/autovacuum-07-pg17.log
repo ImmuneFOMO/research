@@ -1,0 +1,44 @@
+2026-11-17 13:56:02.489 UTC [85] LOG:  automatic analyze of table "template1.pg_catalog.pg_type"
+	avg read rate: 40.483 MB/s, avg write rate: 7.102 MB/s
+	buffer usage: 1032 hits, 57 misses, 10 dirtied
+	system usage: CPU: user: 0.00 s, system: 0.00 s, elapsed: 0.01 s
+2026-11-17 13:56:02.497 UTC [85] LOG:  automatic analyze of table "template1.pg_catalog.pg_attribute"
+	avg read rate: 28.646 MB/s, avg write rate: 7.813 MB/s
+	buffer usage: 496 hits, 33 misses, 9 dirtied
+	system usage: CPU: user: 0.00 s, system: 0.00 s, elapsed: 0.00 s
+2026-11-17 13:56:02.503 UTC [85] LOG:  automatic analyze of table "template1.pg_catalog.pg_class"
+	avg read rate: 7.812 MB/s, avg write rate: 6.250 MB/s
+	buffer usage: 526 hits, 5 misses, 4 dirtied
+	system usage: CPU: user: 0.00 s, system: 0.00 s, elapsed: 0.00 s
+2026-11-17 13:56:02.507 UTC [85] LOG:  automatic analyze of table "template1.pg_catalog.pg_constraint"
+	avg read rate: 9.375 MB/s, avg write rate: 7.812 MB/s
+	buffer usage: 524 hits, 6 misses, 5 dirtied
+	system usage: CPU: user: 0.00 s, system: 0.00 s, elapsed: 0.00 s
+2026-11-17 13:56:02.508 UTC [85] LOG:  automatic analyze of table "template1.pg_catalog.pg_rewrite"
+	avg read rate: 125.000 MB/s, avg write rate: 7.812 MB/s
+	buffer usage: 114 hits, 16 misses, 1 dirtied
+	system usage: CPU: user: 0.00 s, system: 0.00 s, elapsed: 0.00 s
+2026-11-17 13:56:02.512 UTC [85] LOG:  automatic analyze of table "template1.pg_catalog.pg_description"
+	avg read rate: 125.000 MB/s, avg write rate: 5.208 MB/s
+	buffer usage: 84 hits, 48 misses, 2 dirtied
+	system usage: CPU: user: 0.00 s, system: 0.00 s, elapsed: 0.00 s
+2026-11-17 13:56:02.513 UTC [85] LOG:  automatic analyze of table "template1.pg_catalog.pg_depend"
+	avg read rate: 3.906 MB/s, avg write rate: 7.812 MB/s
+	buffer usage: 108 hits, 1 misses, 2 dirtied
+	system usage: CPU: user: 0.00 s, system: 0.00 s, elapsed: 0.00 s
+2026-11-17 13:56:02.514 UTC [85] LOG:  automatic analyze of table "template1.pg_catalog.pg_ts_config_map"
+	avg read rate: 39.062 MB/s, avg write rate: 7.812 MB/s
+	buffer usage: 56 hits, 5 misses, 1 dirtied
+	system usage: CPU: user: 0.00 s, system: 0.00 s, elapsed: 0.00 s
+2026-11-17 13:56:02.514 UTC [85] LOG:  automatic analyze of table "template1.pg_catalog.pg_init_privs"
+	avg read rate: 39.062 MB/s, avg write rate: 7.812 MB/s
+	buffer usage: 80 hits, 5 misses, 1 dirtied
+	system usage: CPU: user: 0.00 s, system: 0.00 s, elapsed: 0.00 s
+2026-11-17 13:56:02.515 UTC [85] LOG:  automatic analyze of table "template1.pg_catalog.pg_collation"
+	avg read rate: 140.625 MB/s, avg write rate: 15.625 MB/s
+	buffer usage: 143 hits, 18 misses, 2 dirtied
+	system usage: CPU: user: 0.00 s, system: 0.00 s, elapsed: 0.00 s
+2026-11-17 13:56:02.517 UTC [85] LOG:  automatic analyze of table "template1.information_schema.sql_features"
+	avg read rate: 39.062 MB/s, avg write rate: 3.906 MB/s
+	buffer usage: 177 hits, 10 misses, 1 dirtied
+	system usage: CPU: user: 0.00 s, system: 0.00 s, elapsed: 0.00 s

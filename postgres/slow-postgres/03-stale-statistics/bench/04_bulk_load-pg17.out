@@ -1,0 +1,229 @@
+Timing is on.
+SET
+Time: 0.257 ms
+ setseed 
+---------
+ 
+(1 row)
+
+Time: 0.516 ms
+Time: 0.398 ms
+### 1. before the load
+ relpages | reltuples 
+----------+-----------
+    58953 |   5007598
+(1 row)
+
+Time: 0.460 ms
+  count  |          max           
+---------+------------------------
+ 5000000 | 2026-09-29 13:46:40+00
+(1 row)
+
+Time: 310.716 ms
+                            QUERY PLAN                            
+------------------------------------------------------------------
+ Seq Scan on orders  (cost=0.00..109028.98 rows=5007598 width=50)
+(1 row)
+
+Time: 0.487 ms
+                                  QUERY PLAN                                  
+------------------------------------------------------------------------------
+ Seq Scan on orders  (cost=0.00..121547.98 rows=501 width=50)
+   Filter: (created_at >= '2026-10-01 00:00:00+00'::timestamp with time zone)
+(2 rows)
+
+Time: 0.735 ms
+### 2. load October and November 2026: 400,000 orders in one INSERT
+INSERT 0 400000
+Time: 3185.348 ms (00:03.185)
+ pg_sleep 
+----------
+ 
+(1 row)
+
+Time: 1004.575 ms (00:01.005)
+ n_mod_since_analyze | n_ins_since_vacuum |       last_autoanalyze        | autoanalyze_count | analyze_threshold 
+---------------------+--------------------+-------------------------------+-------------------+-------------------
+              400000 |             400000 | 2026-11-17 13:44:26.275984+00 |                 1 |            500810
+(1 row)
+
+Time: 2.568 ms
+ relpages | relallvisible | reltuples | n_ins_since_vacuum | insert_threshold 
+----------+---------------+-----------+--------------------+------------------
+    58953 |         43206 |   5007598 |             400000 |          1002520
+(1 row)
+
+Time: 0.761 ms
+### 3. the table size: pg_class is stale, the estimate is not
+ relpages | reltuples | pages_now 
+----------+-----------+-----------
+    58953 |   5007598 |     63106
+(1 row)
+
+Time: 0.542 ms
+ last_autovacuum | autovacuum_count 
+-----------------+------------------
+                 |                0
+(1 row)
+
+Time: 0.921 ms
+                            QUERY PLAN                            
+------------------------------------------------------------------
+ Seq Scan on orders  (cost=0.00..116709.63 rows=5360363 width=50)
+(1 row)
+
+Time: 0.342 ms
+  count  
+---------
+ 5400000
+(1 row)
+
+Time: 196.120 ms
+### 4. new values past the end of the histogram, no index on created_at
+                                  QUERY PLAN                                  
+------------------------------------------------------------------------------
+ Seq Scan on orders  (cost=0.00..130110.54 rows=536 width=50)
+   Filter: (created_at >= '2026-10-01 00:00:00+00'::timestamp with time zone)
+(2 rows)
+
+Time: 0.925 ms
+                                  QUERY PLAN                                  
+------------------------------------------------------------------------------
+ Seq Scan on orders  (cost=0.00..130110.54 rows=536 width=50)
+   Filter: (created_at >= '2026-11-01 00:00:00+00'::timestamp with time zone)
+(2 rows)
+
+Time: 0.339 ms
+ since_oct | since_nov 
+-----------+-----------
+    400000 |     65201
+(1 row)
+
+Time: 262.520 ms
+### 5. the same with an index on created_at: the planner reads the real maximum from it
+CREATE INDEX
+Time: 1043.879 ms (00:01.044)
+                                        QUERY PLAN                                        
+------------------------------------------------------------------------------------------
+ Bitmap Heap Scan on orders  (cost=837.82..61757.07 rows=44566 width=50)
+   Recheck Cond: (created_at >= '2026-10-01 00:00:00+00'::timestamp with time zone)
+   ->  Bitmap Index Scan on orders_created_at_idx  (cost=0.00..826.68 rows=44566 width=0)
+         Index Cond: (created_at >= '2026-10-01 00:00:00+00'::timestamp with time zone)
+(4 rows)
+
+Time: 0.769 ms
+                                       QUERY PLAN                                        
+-----------------------------------------------------------------------------------------
+ Bitmap Heap Scan on orders  (cost=136.74..20907.36 rows=7265 width=50)
+   Recheck Cond: (created_at >= '2026-11-01 00:00:00+00'::timestamp with time zone)
+   ->  Bitmap Index Scan on orders_created_at_idx  (cost=0.00..134.92 rows=7265 width=0)
+         Index Cond: (created_at >= '2026-11-01 00:00:00+00'::timestamp with time zone)
+(4 rows)
+
+INFO:  analyzing "public.orders"
+Time: 0.153 ms
+### 6. after ANALYZE
+INFO:  "orders": scanned 30000 of 63106 pages, containing 2570643 live rows and 235943 dead rows; 30000 rows in sample, 5407433 estimated total rows
+ANALYZE
+Time: 206.723 ms
+                                         QUERY PLAN                                         
+--------------------------------------------------------------------------------------------
+ Bitmap Heap Scan on orders  (cost=7559.77..75716.32 rows=404044 width=50)
+   Recheck Cond: (created_at >= '2026-10-01 00:00:00+00'::timestamp with time zone)
+   ->  Bitmap Index Scan on orders_created_at_idx  (cost=0.00..7458.76 rows=404044 width=0)
+         Index Cond: (created_at >= '2026-10-01 00:00:00+00'::timestamp with time zone)
+(4 rows)
+
+Time: 0.612 ms
+                                        QUERY PLAN                                         
+-------------------------------------------------------------------------------------------
+ Bitmap Heap Scan on orders  (cost=1309.21..68168.59 rows=69778 width=50)
+   Recheck Cond: (created_at >= '2026-11-01 00:00:00+00'::timestamp with time zone)
+   ->  Bitmap Index Scan on orders_created_at_idx  (cost=0.00..1291.77 rows=69778 width=0)
+         Index Cond: (created_at >= '2026-11-01 00:00:00+00'::timestamp with time zone)
+(4 rows)
+
+Time: 0.249 ms
+DROP INDEX
+Time: 24.529 ms
+### 7. a temp table: autovacuum never analyzes it, so the planner uses default selectivities
+SELECT 400000
+Time: 271.234 ms
+                           QUERY PLAN                           
+----------------------------------------------------------------
+ Seq Scan on recent  (cost=0.00..6032.00 rows=187200 width=152)
+(1 row)
+
+Time: 0.422 ms
+                         QUERY PLAN                          
+-------------------------------------------------------------
+ Seq Scan on recent  (cost=0.00..6500.00 rows=936 width=152)
+   Filter: (status = 'shipped'::text)
+(2 rows)
+
+Time: 0.364 ms
+                          QUERY PLAN                           
+---------------------------------------------------------------
+ Seq Scan on recent  (cost=0.00..6500.00 rows=62400 width=152)
+   Filter: (amount_cents < 1000)
+(2 rows)
+
+Time: 0.399 ms
+  rows  | shipped | under_1000 
+--------+---------+------------
+ 400000 |  120138 |      20071
+(1 row)
+
+Time: 42.115 ms
+ANALYZE
+Time: 118.083 ms
+                          QUERY PLAN                           
+---------------------------------------------------------------
+ Seq Scan on recent  (cost=0.00..9160.00 rows=119960 width=49)
+   Filter: (status = 'shipped'::text)
+(2 rows)
+
+Time: 0.457 ms
+                          QUERY PLAN                          
+--------------------------------------------------------------
+ Seq Scan on recent  (cost=0.00..9160.00 rows=20145 width=49)
+   Filter: (amount_cents < 1000)
+(2 rows)
+
+Time: 0.445 ms
+DROP TABLE
+Time: 5.356 ms
+### 8. the 400,000 inserts against the insert vacuum threshold: wait up to 2 minutes for an autovacuum VACUUM
+ relpages | relallvisible | reltuples | n_ins_since_vacuum | insert_threshold 
+----------+---------------+-----------+--------------------+------------------
+    63106 |         43206 |   5407433 |             400000 |          1082487
+(1 row)
+
+Time: 2.048 ms
+         waiting_since         | autovacuum_count 
+-------------------------------+------------------
+ 2026-11-17 13:46:39.373237+00 |                0
+(1 row)
+
+Time: 0.945 ms
+DO
+Time: 120257.817 ms (02:00.258)
+            seen_at            | last_autovacuum | autovacuum_count |       last_autoanalyze        | autoanalyze_count | n_ins_since_vacuum | n_mod_since_analyze 
+-------------------------------+-----------------+------------------+-------------------------------+-------------------+--------------------+---------------------
+ 2026-11-17 13:48:39.635328+00 |                 |                0 | 2026-11-17 13:44:26.275984+00 |                 1 |             400000 |                   0
+(1 row)
+
+Time: 3.110 ms
+ relpages | reltuples 
+----------+-----------
+    63106 |   5407433
+(1 row)
+
+Time: 0.460 ms
+                            QUERY PLAN                            
+------------------------------------------------------------------
+ Seq Scan on orders  (cost=0.00..117180.33 rows=5407433 width=50)
+(1 row)
+
+Time: 0.373 ms

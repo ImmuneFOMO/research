@@ -1,0 +1,158 @@
+Timing is on.
+### 1. what ANALYZE stored: table size and per-column statistics
+ relpages | reltuples 
+----------+-----------
+    53496 |   5000096
+(1 row)
+
+Time: 0.816 ms
+   attname    | null_frac | n_distinct  |  correlation  | mcv_entries | histogram_bounds 
+--------------+-----------+-------------+---------------+-------------+------------------
+ amount_cents |         0 |       19896 | -0.0057822056 |           3 |              101
+ city         |         0 |          21 |   0.063115716 |          21 |                 
+ country      |         0 |          10 |    0.15721904 |          10 |                 
+ created_at   |         0 |          -1 |             1 |             |              101
+ customer_id  |         0 | -0.19545965 |  0.0038510452 |             |              101
+ id           |         0 |          -1 |             1 |             |              101
+ postcode     |         0 |       19991 | -0.0058690854 |           4 |              101
+ status       |         0 |           5 |    0.66013813 |           5 |                 
+(8 rows)
+
+Time: 2.091 ms
+              most_common_vals               |                   most_common_freqs                    
+---------------------------------------------+--------------------------------------------------------
+ {delivered,shipped,paid,cancelled,refunded} | {0.7991667,0.0798,0.059833333,0.040266667,0.020933334}
+(1 row)
+
+Time: 0.441 ms
+### 2. a value in the MCV list: reltuples x its frequency
+                                       QUERY PLAN                                       
+----------------------------------------------------------------------------------------
+ Bitmap Heap Scan on orders  (cost=3347.02..60582.67 rows=299172 width=50)
+   Recheck Cond: (status = 'paid'::text)
+   ->  Bitmap Index Scan on orders_status_idx  (cost=0.00..3272.22 rows=299172 width=0)
+         Index Cond: (status = 'paid'::text)
+(4 rows)
+
+Time: 0.280 ms
+ estimate 
+----------
+   299172
+(1 row)
+
+Time: 0.556 ms
+ actual 
+--------
+ 300322
+(1 row)
+
+Time: 9.341 ms
+### 3. no MCV list: reltuples / n_distinct
+                                      QUERY PLAN                                       
+---------------------------------------------------------------------------------------
+ Index Scan using orders_customer_id_idx on orders  (cost=0.43..24.52 rows=5 width=50)
+   Index Cond: (customer_id = 648065)
+(2 rows)
+
+Time: 0.236 ms
+ estimate 
+----------
+        5
+(1 row)
+
+Time: 0.561 ms
+### 4. a range: the histogram, 100 buckets with the same number of rows in each
+      first_bound       |       last_bound       
+------------------------+------------------------
+ 2025-01-01 00:19:59+00 | 2026-09-29 13:33:39+00
+(1 row)
+
+Time: 0.391 ms
+                                                                      QUERY PLAN                                                                      
+------------------------------------------------------------------------------------------------------------------------------------------------------
+ Seq Scan on orders  (cost=0.00..128497.44 rows=58477 width=50)
+   Filter: ((created_at >= '2025-06-01 00:00:00+00'::timestamp with time zone) AND (created_at < '2025-06-08 00:00:00+00'::timestamp with time zone))
+(2 rows)
+
+Time: 0.159 ms
+ actual 
+--------
+  54982
+(1 row)
+
+Time: 227.271 ms
+### 5. a value ANALYZE never saw: the MCV list already covers every row
+ mcv_total 
+-----------
+ 1.0000001
+(1 row)
+
+Time: 0.965 ms
+                                   QUERY PLAN                                    
+---------------------------------------------------------------------------------
+ Index Scan using orders_status_idx on orders  (cost=0.43..6.71 rows=1 width=50)
+   Index Cond: (status = 'archived'::text)
+(2 rows)
+
+Time: 0.132 ms
+### 6. the endpoint before the backfill
+                                                        QUERY PLAN                                                         
+---------------------------------------------------------------------------------------------------------------------------
+ Index Scan using orders_status_idx on orders  (cost=0.43..6.71 rows=1 width=29) (actual time=0.009..0.009 rows=0 loops=1)
+   Index Cond: (status = 'archived'::text)
+   Filter: (customer_id = 648065)
+   Buffers: shared hit=3
+ Planning Time: 0.019 ms
+ Execution Time: 0.013 ms
+(6 rows)
+
+Time: 0.209 ms
+### 7. default_statistics_target: sample size and ANALYZE time
+SET
+Time: 0.220 ms
+INFO:  analyzing "public.orders"
+INFO:  "orders": scanned 53496 of 53496 pages, containing 5000000 live rows and 0 dead rows; 300000 rows in sample, 5000000 estimated total rows
+ANALYZE
+Time: 1560.854 ms (00:01.561)
+   attname   | n_distinct | histogram_bounds 
+-------------+------------+------------------
+ created_at  |         -1 |             1001
+ customer_id | -0.2006128 |             1001
+ postcode    |      20000 |             1001
+(3 rows)
+
+Time: 1.162 ms
+SET
+Time: 0.190 ms
+INFO:  analyzing "public.orders"
+INFO:  "orders": scanned 53496 of 53496 pages, containing 5000000 live rows and 0 dead rows; 3000000 rows in sample, 5000000 estimated total rows
+ANALYZE
+Time: 15715.468 ms (00:15.715)
+   attname   | n_distinct | histogram_bounds 
+-------------+------------+------------------
+ created_at  |         -1 |            10001
+ customer_id | -0.1999862 |            10001
+ postcode    |      20000 |            10001
+(3 rows)
+
+Time: 3.701 ms
+RESET
+Time: 0.076 ms
+INFO:  analyzing "public.orders"
+INFO:  "orders": scanned 30000 of 53496 pages, containing 2803963 live rows and 0 dead rows; 30000 rows in sample, 5000027 estimated total rows
+ANALYZE
+Time: 159.584 ms
+   attname   | n_distinct  | histogram_bounds 
+-------------+-------------+------------------
+ created_at  |          -1 |              101
+ customer_id | -0.19877273 |              101
+ postcode    |       19951 |              101
+(3 rows)
+
+Time: 0.762 ms
+ n_mod_since_analyze |         last_analyze          | last_autoanalyze | autoanalyze_count 
+---------------------+-------------------------------+------------------+-------------------
+                   0 | 2026-11-13 17:34:01.154125+00 |                  |                 0
+(1 row)
+
+Time: 1.084 ms

@@ -1,0 +1,64 @@
+2026-11-17 13:36:55.483 UTC [85] LOG:  automatic analyze of table "template1.pg_catalog.pg_type"
+	avg read rate: 37.109 MB/s, avg write rate: 6.510 MB/s
+	buffer usage: 1032 hits, 57 misses, 10 dirtied
+	system usage: CPU: user: 0.00 s, system: 0.00 s, elapsed: 0.01 s
+2026-11-17 13:36:55.494 UTC [85] LOG:  automatic analyze of table "template1.pg_catalog.pg_attribute"
+	avg read rate: 23.438 MB/s, avg write rate: 6.392 MB/s
+	buffer usage: 496 hits, 33 misses, 9 dirtied
+	system usage: CPU: user: 0.00 s, system: 0.00 s, elapsed: 0.01 s
+2026-11-17 13:36:55.500 UTC [85] LOG:  automatic analyze of table "template1.pg_catalog.pg_class"
+	avg read rate: 7.812 MB/s, avg write rate: 6.250 MB/s
+	buffer usage: 526 hits, 5 misses, 4 dirtied
+	system usage: CPU: user: 0.00 s, system: 0.00 s, elapsed: 0.00 s
+2026-11-17 13:36:55.504 UTC [85] LOG:  automatic analyze of table "template1.pg_catalog.pg_constraint"
+	avg read rate: 9.375 MB/s, avg write rate: 7.812 MB/s
+	buffer usage: 524 hits, 6 misses, 5 dirtied
+	system usage: CPU: user: 0.00 s, system: 0.00 s, elapsed: 0.00 s
+2026-11-17 13:36:55.505 UTC [85] LOG:  automatic analyze of table "template1.pg_catalog.pg_rewrite"
+	avg read rate: 125.000 MB/s, avg write rate: 7.812 MB/s
+	buffer usage: 114 hits, 16 misses, 1 dirtied
+	system usage: CPU: user: 0.00 s, system: 0.00 s, elapsed: 0.00 s
+2026-11-17 13:36:55.508 UTC [85] LOG:  automatic analyze of table "template1.pg_catalog.pg_description"
+	avg read rate: 93.750 MB/s, avg write rate: 3.906 MB/s
+	buffer usage: 84 hits, 48 misses, 2 dirtied
+	system usage: CPU: user: 0.00 s, system: 0.00 s, elapsed: 0.00 s
+2026-11-17 13:36:55.510 UTC [85] LOG:  automatic analyze of table "template1.pg_catalog.pg_depend"
+	avg read rate: 3.906 MB/s, avg write rate: 7.812 MB/s
+	buffer usage: 108 hits, 1 misses, 2 dirtied
+	system usage: CPU: user: 0.00 s, system: 0.00 s, elapsed: 0.00 s
+2026-11-17 13:36:55.511 UTC [85] LOG:  automatic analyze of table "template1.pg_catalog.pg_ts_config_map"
+	avg read rate: 39.062 MB/s, avg write rate: 7.812 MB/s
+	buffer usage: 56 hits, 5 misses, 1 dirtied
+	system usage: CPU: user: 0.00 s, system: 0.00 s, elapsed: 0.00 s
+2026-11-17 13:36:55.511 UTC [85] LOG:  automatic analyze of table "template1.pg_catalog.pg_init_privs"
+	avg read rate: 39.062 MB/s, avg write rate: 7.812 MB/s
+	buffer usage: 80 hits, 5 misses, 1 dirtied
+	system usage: CPU: user: 0.00 s, system: 0.00 s, elapsed: 0.00 s
+2026-11-17 13:36:55.512 UTC [85] LOG:  automatic analyze of table "template1.pg_catalog.pg_collation"
+	avg read rate: 140.625 MB/s, avg write rate: 15.625 MB/s
+	buffer usage: 143 hits, 18 misses, 2 dirtied
+	system usage: CPU: user: 0.00 s, system: 0.00 s, elapsed: 0.00 s
+2026-11-17 13:36:55.514 UTC [85] LOG:  automatic analyze of table "template1.information_schema.sql_features"
+	avg read rate: 39.062 MB/s, avg write rate: 3.906 MB/s
+	buffer usage: 177 hits, 10 misses, 1 dirtied
+	system usage: CPU: user: 0.00 s, system: 0.00 s, elapsed: 0.00 s
+2026-11-17 13:37:25.468 UTC [113] LOG:  automatic vacuum of table "postgres.pg_toast.pg_toast_2619": index scans: 1
+	pages: 35 removed, 3 remain, 38 scanned (100.00% of total)
+	tuples: 142 removed, 14 remain, 0 are dead but not yet removable
+	removable cutoff: 760, which was 1 XIDs old when operation ended
+	new relfrozenxid: 760, which is 29 XIDs ahead of previous value
+	frozen: 0 pages from table (0.00% of total) had 0 tuples frozen
+	index scan needed: 37 pages from table (97.37% of total) had 144 dead item identifiers removed
+	index "pg_toast_2619_index": pages: 2 in total, 0 newly deleted, 0 currently deleted, 0 reusable
+	avg read rate: 7.455 MB/s, avg write rate: 11.182 MB/s
+	buffer usage: 208 hits, 2 misses, 3 dirtied
+	WAL usage: 116 records, 1 full page images, 12286 bytes
+	system usage: CPU: user: 0.00 s, system: 0.00 s, elapsed: 0.00 s
+2026-11-17 13:44:26.276 UTC [696] LOG:  automatic analyze of table "postgres.public.orders"
+	avg read rate: 0.000 MB/s, avg write rate: 0.048 MB/s
+	buffer usage: 30429 hits, 0 misses, 4 dirtied
+	system usage: CPU: user: 0.23 s, system: 0.03 s, elapsed: 0.64 s
+2026-11-17 13:49:26.912 UTC [905] LOG:  automatic analyze of table "postgres.public.orders"
+	avg read rate: 0.000 MB/s, avg write rate: 17.446 MB/s
+	buffer usage: 30428 hits, 0 misses, 2539 dirtied
+	system usage: CPU: user: 0.24 s, system: 0.04 s, elapsed: 1.13 s

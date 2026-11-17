@@ -1,0 +1,66 @@
+2026-11-17 13:54:58.889 UTC [96] LOG:  automatic analyze of table "template1.pg_catalog.pg_type"
+	avg read rate: 34.255 MB/s, avg write rate: 5.409 MB/s
+	buffer usage: 1023 hits, 57 reads, 9 dirtied
+	WAL usage: 99 records, 8 full page images, 76969 bytes, 0 buffers full
+	system usage: CPU: user: 0.00 s, system: 0.00 s, elapsed: 0.01 s
+2026-11-17 13:54:58.901 UTC [96] LOG:  automatic analyze of table "template1.pg_catalog.pg_attribute"
+	avg read rate: 10.653 MB/s, avg write rate: 4.261 MB/s
+	buffer usage: 497 hits, 15 reads, 6 dirtied
+	WAL usage: 81 records, 4 full page images, 39582 bytes, 0 buffers full
+	system usage: CPU: user: 0.00 s, system: 0.00 s, elapsed: 0.01 s
+2026-11-17 13:54:58.906 UTC [96] LOG:  automatic analyze of table "template1.pg_catalog.pg_class"
+	avg read rate: 10.938 MB/s, avg write rate: 9.375 MB/s
+	buffer usage: 551 hits, 7 reads, 6 dirtied
+	WAL usage: 99 records, 4 full page images, 48351 bytes, 0 buffers full
+	system usage: CPU: user: 0.00 s, system: 0.00 s, elapsed: 0.00 s
+2026-11-17 13:54:58.907 UTC [96] LOG:  automatic analyze of table "template1.information_schema.sql_features"
+	avg read rate: 42.969 MB/s, avg write rate: 7.812 MB/s
+	buffer usage: 159 hits, 11 reads, 2 dirtied
+	WAL usage: 21 records, 2 full page images, 14906 bytes, 0 buffers full
+	system usage: CPU: user: 0.00 s, system: 0.00 s, elapsed: 0.00 s
+2026-11-17 13:54:58.913 UTC [96] LOG:  automatic analyze of table "template1.pg_catalog.pg_constraint"
+	avg read rate: 10.417 MB/s, avg write rate: 3.906 MB/s
+	buffer usage: 574 hits, 8 reads, 3 dirtied
+	WAL usage: 89 records, 2 full page images, 31150 bytes, 0 buffers full
+	system usage: CPU: user: 0.00 s, system: 0.00 s, elapsed: 0.00 s
+2026-11-17 13:54:58.917 UTC [96] LOG:  automatic analyze of table "template1.pg_catalog.pg_rewrite"
+	avg read rate: 31.250 MB/s, avg write rate: 5.859 MB/s
+	buffer usage: 113 hits, 16 reads, 3 dirtied
+	WAL usage: 24 records, 2 full page images, 15090 bytes, 0 buffers full
+	system usage: CPU: user: 0.00 s, system: 0.00 s, elapsed: 0.00 s
+2026-11-17 13:54:58.926 UTC [96] LOG:  automatic analyze of table "template1.pg_catalog.pg_description"
+	avg read rate: 44.922 MB/s, avg write rate: 2.930 MB/s
+	buffer usage: 59 hits, 46 reads, 3 dirtied
+	WAL usage: 14 records, 2 full page images, 21608 bytes, 0 buffers full
+	system usage: CPU: user: 0.00 s, system: 0.00 s, elapsed: 0.00 s
+2026-11-17 13:54:58.933 UTC [96] LOG:  automatic analyze of table "template1.pg_catalog.pg_depend"
+	avg read rate: 2.604 MB/s, avg write rate: 5.208 MB/s
+	buffer usage: 108 hits, 1 reads, 2 dirtied
+	WAL usage: 21 records, 1 full page images, 14039 bytes, 0 buffers full
+	system usage: CPU: user: 0.00 s, system: 0.00 s, elapsed: 0.00 s
+2026-11-17 13:54:58.935 UTC [96] LOG:  automatic analyze of table "template1.pg_catalog.pg_ts_config_map"
+	avg read rate: 46.875 MB/s, avg write rate: 7.812 MB/s
+	buffer usage: 56 hits, 6 reads, 1 dirtied
+	WAL usage: 12 records, 1 full page images, 10055 bytes, 0 buffers full
+	system usage: CPU: user: 0.00 s, system: 0.00 s, elapsed: 0.00 s
+2026-11-17 13:54:58.936 UTC [96] LOG:  automatic analyze of table "template1.pg_catalog.pg_init_privs"
+	avg read rate: 39.062 MB/s, avg write rate: 7.812 MB/s
+	buffer usage: 84 hits, 5 reads, 1 dirtied
+	WAL usage: 15 records, 1 full page images, 10848 bytes, 0 buffers full
+	system usage: CPU: user: 0.00 s, system: 0.00 s, elapsed: 0.00 s
+2026-11-17 13:54:58.939 UTC [96] LOG:  automatic analyze of table "template1.pg_catalog.pg_collation"
+	avg read rate: 44.271 MB/s, avg write rate: 2.604 MB/s
+	buffer usage: 125 hits, 17 reads, 1 dirtied
+	WAL usage: 26 records, 0 full page images, 4024 bytes, 0 buffers full
+	system usage: CPU: user: 0.00 s, system: 0.00 s, elapsed: 0.00 s
+2026-11-17 13:55:28.997 UTC [106] LOG:  automatic vacuum of table "postgres.public.orders": index scans: 0
+	pages: 0 removed, 57650 remain, 4155 scanned (7.21% of total), 0 eagerly scanned
+	tuples: 0 removed, 5399922 remain, 0 are dead but not yet removable
+	removable cutoff: 772, which was 0 XIDs old when operation ended
+	frozen: 0 pages from table (0.00% of total) had 0 tuples frozen
+	visibility map: 4155 pages set all-visible, 0 pages set all-frozen (0 were all-visible)
+	index scan not needed: 0 pages from table (0.00% of total) had 0 dead item identifiers removed
+	avg read rate: 0.000 MB/s, avg write rate: 0.064 MB/s
+	buffer usage: 8413 hits, 0 reads, 1 dirtied
+	WAL usage: 4156 records, 651 full page images, 5549878 bytes, 0 buffers full
+	system usage: CPU: user: 0.02 s, system: 0.00 s, elapsed: 0.12 s

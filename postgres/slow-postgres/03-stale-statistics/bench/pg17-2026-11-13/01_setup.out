@@ -1,0 +1,65 @@
+Timing is on.
+SET
+Time: 0.229 ms
+ setseed 
+---------
+ 
+(1 row)
+
+Time: 0.785 ms
+DROP TABLE
+Time: 0.150 ms
+NOTICE:  table "orders" does not exist, skipping
+NOTICE:  table "cities" does not exist, skipping
+CREATE TABLE
+Time: 1.984 ms
+INSERT 0 21
+Time: 0.653 ms
+CREATE TABLE
+Time: 1.337 ms
+INSERT 0 5000000
+Time: 11455.310 ms (00:11.455)
+CREATE INDEX
+Time: 1161.607 ms (00:01.162)
+CREATE INDEX
+Time: 1480.360 ms (00:01.480)
+VACUUM
+Time: 329.478 ms
+        relname         | relpages | reltuples |  size  
+------------------------+----------+-----------+--------
+ orders                 |    53496 |   5000096 | 418 MB
+ orders_customer_id_idx |     7120 |   5000096 | 56 MB
+ orders_pkey            |    13712 |   5000096 | 107 MB
+ orders_status_idx      |     4294 |   5000096 | 34 MB
+(4 rows)
+
+Time: 0.753 ms
+  status   |  count  
+-----------+---------
+ delivered | 4000098
+ shipped   |  399637
+ paid      |  300322
+ cancelled |  199944
+ refunded  |   99999
+(5 rows)
+
+Time: 236.045 ms
+          min           |          max           
+------------------------+------------------------
+ 2025-01-01 00:00:11+00 | 2026-09-29 13:46:40+00
+(1 row)
+
+Time: 226.335 ms
+ country |  city  | count 
+---------+--------+-------
+ PT      | Lisbon | 75000
+ PT      | Porto  | 25000
+(2 rows)
+
+Time: 240.056 ms
+ customers | cities | postcodes | city_postcode_pairs 
+-----------+--------+-----------+---------------------
+   1000000 |     21 |     20000 |               20000
+(1 row)
+
+Time: 19377.389 ms (00:19.377)

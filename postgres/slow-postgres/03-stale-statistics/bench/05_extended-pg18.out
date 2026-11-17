@@ -1,0 +1,168 @@
+Timing is on.
+### 1. the real numbers
+ pt_lisbon | es_lisbon |  total  
+-----------+-----------+---------
+     81000 |         0 | 5400000
+(1 row)
+
+Time: 398.276 ms
+ city_postcode_groups 
+----------------------
+                20000
+(1 row)
+
+Time: 705.715 ms
+ attname  | n_distinct |     pt      |     es     |   lisbon    
+----------+------------+-------------+------------+-------------
+ city     |         21 |             |            | 0.015366667
+ country  |         10 | 0.019866666 | 0.11986667 |            
+ postcode |      20164 |             |            |            
+(3 rows)
+
+Time: 2.039 ms
+### 2. no extended statistics: the planner multiplies
+                           QUERY PLAN                           
+----------------------------------------------------------------
+ Seq Scan on orders  (cost=0.00..144178.21 rows=1650 width=50)
+   Filter: ((country = 'PT'::text) AND (city = 'Lisbon'::text))
+(2 rows)
+
+Time: 0.237 ms
+                           QUERY PLAN                           
+----------------------------------------------------------------
+ Seq Scan on orders  (cost=0.00..144178.21 rows=9955 width=50)
+   Filter: ((country = 'ES'::text) AND (city = 'Lisbon'::text))
+(2 rows)
+
+Time: 0.382 ms
+                               QUERY PLAN                               
+------------------------------------------------------------------------
+ HashAggregate  (cost=476912.07..533927.90 rows=423444 width=22)
+   Group Key: city, postcode
+   Planned Partitions: 8
+   ->  Seq Scan on orders  (cost=0.00..117154.14 rows=5404814 width=14)
+(4 rows)
+
+Time: 0.130 ms
+### 3. dependencies: nothing changes until the next ANALYZE
+CREATE STATISTICS
+Time: 5.117 ms
+                           QUERY PLAN                           
+----------------------------------------------------------------
+ Seq Scan on orders  (cost=0.00..144178.21 rows=1650 width=50)
+   Filter: ((country = 'PT'::text) AND (city = 'Lisbon'::text))
+(2 rows)
+
+Time: 1.666 ms
+ANALYZE
+Time: 201.647 ms
+               dependencies               
+------------------------------------------
+ {"6 => 7": 0.180067, "7 => 6": 1.000000}
+(1 row)
+
+Time: 3.074 ms
+                           QUERY PLAN                           
+----------------------------------------------------------------
+ Seq Scan on orders  (cost=0.00..144078.10 rows=75574 width=50)
+   Filter: ((country = 'PT'::text) AND (city = 'Lisbon'::text))
+(2 rows)
+
+Time: 0.541 ms
+                           QUERY PLAN                           
+----------------------------------------------------------------
+ Seq Scan on orders  (cost=0.00..144078.10 rows=75574 width=50)
+   Filter: ((country = 'ES'::text) AND (city = 'Lisbon'::text))
+(2 rows)
+
+Time: 0.314 ms
+DROP STATISTICS
+Time: 0.715 ms
+### 4. mcv: the most common (country, city) pairs and their frequencies
+CREATE STATISTICS
+Time: 0.858 ms
+ANALYZE
+Time: 185.413 ms
+ mcv_items 
+-----------
+        21
+(1 row)
+
+Time: 5.471 ms
+                           QUERY PLAN                           
+----------------------------------------------------------------
+ Seq Scan on orders  (cost=0.00..144105.07 rows=79919 width=50)
+   Filter: ((country = 'PT'::text) AND (city = 'Lisbon'::text))
+(2 rows)
+
+Time: 0.534 ms
+                           QUERY PLAN                           
+----------------------------------------------------------------
+ Seq Scan on orders  (cost=0.00..144105.07 rows=1 width=50)
+   Filter: ((country = 'ES'::text) AND (city = 'Lisbon'::text))
+(2 rows)
+
+Time: 0.118 ms
+DROP STATISTICS
+Time: 0.331 ms
+### 5. ndistinct: how many (city, postcode) groups there are
+CREATE STATISTICS
+Time: 0.367 ms
+ANALYZE
+Time: 215.761 ms
+   n_distinct    
+-----------------
+ {"7, 8": 20156}
+(1 row)
+
+Time: 0.604 ms
+                               QUERY PLAN                               
+------------------------------------------------------------------------
+ HashAggregate  (cost=157837.75..158039.31 rows=20156 width=22)
+   Group Key: city, postcode
+   ->  Seq Scan on orders  (cost=0.00..117238.43 rows=5413243 width=14)
+(3 rows)
+
+Time: 0.340 ms
+DROP STATISTICS
+Time: 0.389 ms
+### 6. no kind listed builds all three (ANALYZE timed without and with them)
+ANALYZE
+Time: 175.381 ms
+CREATE STATISTICS
+Time: 0.393 ms
+CREATE STATISTICS
+Time: 0.181 ms
+ANALYZE
+Time: 352.480 ms
+   statistics_name    |  kinds  
+----------------------+---------
+ orders_city_postcode | {d,f,m}
+ orders_country_city  | {d,f,m}
+(2 rows)
+
+Time: 1.505 ms
+                           QUERY PLAN                           
+----------------------------------------------------------------
+ Seq Scan on orders  (cost=0.00..144165.60 rows=83942 width=50)
+   Filter: ((country = 'PT'::text) AND (city = 'Lisbon'::text))
+(2 rows)
+
+Time: 0.884 ms
+                           QUERY PLAN                           
+----------------------------------------------------------------
+ Seq Scan on orders  (cost=0.00..144165.60 rows=1 width=50)
+   Filter: ((country = 'ES'::text) AND (city = 'Lisbon'::text))
+(2 rows)
+
+Time: 0.101 ms
+                               QUERY PLAN                               
+------------------------------------------------------------------------
+ HashAggregate  (cost=157675.53..157876.76 rows=20123 width=22)
+   Group Key: city, postcode
+   ->  Seq Scan on orders  (cost=0.00..117145.73 rows=5403973 width=14)
+(3 rows)
+
+Time: 0.157 ms
+DROP STATISTICS
+Time: 0.584 ms

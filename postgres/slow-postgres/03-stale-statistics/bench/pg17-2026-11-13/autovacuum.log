@@ -1,0 +1,9 @@
+2026-11-13 17:40:49.657 UTC [663] LOG:  automatic analyze of table "postgres.public.orders"
+	avg read rate: 0.000 MB/s, avg write rate: 0.058 MB/s
+	buffer usage: 30429 hits, 0 misses, 4 dirtied
+	system usage: CPU: user: 0.19 s, system: 0.02 s, elapsed: 0.53 s
+--
+2026-11-13 17:46:49.781 UTC [883] LOG:  automatic analyze of table "postgres.public.orders"
+	avg read rate: 0.000 MB/s, avg write rate: 0.000 MB/s
+	buffer usage: 30428 hits, 0 misses, 0 dirtied
+	system usage: CPU: user: 0.19 s, system: 0.01 s, elapsed: 0.52 s

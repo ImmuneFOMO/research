@@ -1,0 +1,89 @@
+Timing is on.
+                                                       version                                                        
+----------------------------------------------------------------------------------------------------------------------
+ PostgreSQL 17.12 (Debian 17.12-1.pgdg13+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit
+(1 row)
+
+Time: 0.610 ms
+                 name                  | setting 
+---------------------------------------+---------
+ autovacuum_analyze_scale_factor       | 0.1
+ autovacuum_analyze_threshold          | 50
+ autovacuum_naptime                    | 60
+ autovacuum_vacuum_insert_scale_factor | 0.2
+ autovacuum_vacuum_insert_threshold    | 1000
+ autovacuum_vacuum_scale_factor        | 0.2
+ autovacuum_vacuum_threshold           | 50
+ data_checksums                        | off
+ default_statistics_target             | 100
+ effective_io_concurrency              | 1
+ jit                                   | off
+ max_parallel_workers_per_gather       | 0
+ shared_buffers                        | 131072
+(13 rows)
+
+Time: 2.188 ms
+SET
+Time: 0.259 ms
+ setseed 
+---------
+ 
+(1 row)
+
+Time: 0.432 ms
+DROP TABLE
+Time: 2.800 ms
+NOTICE:  table "orders" does not exist, skipping
+NOTICE:  table "cities" does not exist, skipping
+CREATE TABLE
+Time: 1.844 ms
+INSERT 0 21
+Time: 0.536 ms
+CREATE TABLE
+Time: 2.303 ms
+INSERT 0 5000000
+Time: 10664.049 ms (00:10.664)
+CREATE INDEX
+Time: 1141.342 ms (00:01.141)
+CREATE INDEX
+Time: 1535.085 ms (00:01.535)
+VACUUM
+Time: 326.094 ms
+        relname         | relpages | reltuples |  size  
+------------------------+----------+-----------+--------
+ orders                 |    53496 |   5000039 | 418 MB
+ orders_customer_id_idx |     7120 |   5000039 | 56 MB
+ orders_pkey            |    13712 |   5000039 | 107 MB
+ orders_status_idx      |     4294 |   5000039 | 34 MB
+(4 rows)
+
+Time: 0.724 ms
+  status   |  count  
+-----------+---------
+ delivered | 4000098
+ shipped   |  399637
+ paid      |  300322
+ cancelled |  199944
+ refunded  |   99999
+(5 rows)
+
+Time: 227.415 ms
+          min           |          max           
+------------------------+------------------------
+ 2025-01-01 00:00:11+00 | 2026-09-29 13:46:40+00
+(1 row)
+
+Time: 217.134 ms
+ country |  city  | count 
+---------+--------+-------
+ PT      | Lisbon | 75000
+ PT      | Porto  | 25000
+(2 rows)
+
+Time: 230.846 ms
+ customers | cities | postcodes | city_postcode_pairs 
+-----------+--------+-----------+---------------------
+   1000000 |     21 |     20000 |               20000
+(1 row)
+
+Time: 19161.408 ms (00:19.161)

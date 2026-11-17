@@ -1,0 +1,2194 @@
+### endpoint before the backfill at 2026-11-17T13:25:17.017+00:00
+                                                          QUERY PLAN                                                          
+------------------------------------------------------------------------------------------------------------------------------
+ Index Scan using orders_status_idx on orders  (cost=0.43..8.45 rows=1 width=29) (actual time=0.033..0.034 rows=0.00 loops=1)
+   Index Cond: (status = 'archived'::text)
+   Filter: (customer_id = 648065)
+   Index Searches: 1
+   Buffers: shared hit=3
+ Planning:
+   Buffers: shared hit=119
+ Planning Time: 0.404 ms
+ Execution Time: 0.080 ms
+(9 rows)
+
+                                                          QUERY PLAN                                                          
+------------------------------------------------------------------------------------------------------------------------------
+ Index Scan using orders_status_idx on orders  (cost=0.43..8.45 rows=1 width=29) (actual time=0.011..0.011 rows=0.00 loops=1)
+   Index Cond: (status = 'archived'::text)
+   Filter: (customer_id = 648065)
+   Index Searches: 1
+   Buffers: shared hit=3
+ Planning Time: 0.048 ms
+ Execution Time: 0.019 ms
+(7 rows)
+
+
+### sample t=-59.9 baseline at 2026-11-17T13:25:17.125+00:00
+Output format is unaligned.
+@@stats
+0|0|-|4999897|500040
+@@estimate
+Index Scan using orders_status_idx on orders  (cost=0.43..8.45 rows=1 width=50)
+  Index Cond: (status = 'archived'::text)
+@@plan
+Index Scan using orders_status_idx on orders  (cost=0.43..8.45 rows=1 width=29)
+  Index Cond: (status = 'archived'::text)
+  Filter: (customer_id = 648065)
+Timing is on.
+@@runs
+Time: 0.474 ms
+Time: 0.629 ms
+Time: 0.405 ms
+Time: 0.241 ms
+Time: 0.119 ms
+
+### sample t=-54.8 baseline at 2026-11-17T13:25:22.243+00:00
+Output format is unaligned.
+@@stats
+0|0|-|4999897|500040
+@@estimate
+Index Scan using orders_status_idx on orders  (cost=0.43..8.45 rows=1 width=50)
+  Index Cond: (status = 'archived'::text)
+@@plan
+Index Scan using orders_status_idx on orders  (cost=0.43..8.45 rows=1 width=29)
+  Index Cond: (status = 'archived'::text)
+  Filter: (customer_id = 648065)
+Timing is on.
+@@runs
+Time: 0.084 ms
+Time: 0.035 ms
+Time: 0.081 ms
+Time: 0.026 ms
+Time: 0.020 ms
+
+### sample t=-49.7 baseline at 2026-11-17T13:25:27.331+00:00
+Output format is unaligned.
+@@stats
+0|0|-|4999897|500040
+@@estimate
+Index Scan using orders_status_idx on orders  (cost=0.43..8.45 rows=1 width=50)
+  Index Cond: (status = 'archived'::text)
+@@plan
+Index Scan using orders_status_idx on orders  (cost=0.43..8.45 rows=1 width=29)
+  Index Cond: (status = 'archived'::text)
+  Filter: (customer_id = 648065)
+Timing is on.
+@@runs
+Time: 0.727 ms
+Time: 0.462 ms
+Time: 0.398 ms
+Time: 0.396 ms
+Time: 0.345 ms
+
+### sample t=-44.6 baseline at 2026-11-17T13:25:32.414+00:00
+Output format is unaligned.
+@@stats
+0|0|-|4999897|500040
+@@estimate
+Index Scan using orders_status_idx on orders  (cost=0.43..8.45 rows=1 width=50)
+  Index Cond: (status = 'archived'::text)
+@@plan
+Index Scan using orders_status_idx on orders  (cost=0.43..8.45 rows=1 width=29)
+  Index Cond: (status = 'archived'::text)
+  Filter: (customer_id = 648065)
+Timing is on.
+@@runs
+Time: 0.086 ms
+Time: 0.124 ms
+Time: 0.036 ms
+Time: 0.048 ms
+Time: 0.041 ms
+
+### sample t=-39.5 baseline at 2026-11-17T13:25:37.526+00:00
+Output format is unaligned.
+@@stats
+0|0|-|4999897|500040
+@@estimate
+Index Scan using orders_status_idx on orders  (cost=0.43..8.45 rows=1 width=50)
+  Index Cond: (status = 'archived'::text)
+@@plan
+Index Scan using orders_status_idx on orders  (cost=0.43..8.45 rows=1 width=29)
+  Index Cond: (status = 'archived'::text)
+  Filter: (customer_id = 648065)
+Timing is on.
+@@runs
+Time: 0.273 ms
+Time: 0.141 ms
+Time: 0.135 ms
+Time: 0.033 ms
+Time: 0.020 ms
+
+### sample t=-34.4 baseline at 2026-11-17T13:25:42.630+00:00
+Output format is unaligned.
+@@stats
+0|0|-|4999897|500040
+@@estimate
+Index Scan using orders_status_idx on orders  (cost=0.43..8.45 rows=1 width=50)
+  Index Cond: (status = 'archived'::text)
+@@plan
+Index Scan using orders_status_idx on orders  (cost=0.43..8.45 rows=1 width=29)
+  Index Cond: (status = 'archived'::text)
+  Filter: (customer_id = 648065)
+Timing is on.
+@@runs
+Time: 0.114 ms
+Time: 0.031 ms
+Time: 0.027 ms
+Time: 0.019 ms
+Time: 0.018 ms
+
+### sample t=-29.3 baseline at 2026-11-17T13:25:47.730+00:00
+Output format is unaligned.
+@@stats
+0|0|-|4999897|500040
+@@estimate
+Index Scan using orders_status_idx on orders  (cost=0.43..8.45 rows=1 width=50)
+  Index Cond: (status = 'archived'::text)
+@@plan
+Index Scan using orders_status_idx on orders  (cost=0.43..8.45 rows=1 width=29)
+  Index Cond: (status = 'archived'::text)
+  Filter: (customer_id = 648065)
+Timing is on.
+@@runs
+Time: 0.693 ms
+Time: 0.179 ms
+Time: 0.037 ms
+Time: 0.030 ms
+Time: 0.018 ms
+
+### sample t=-24.2 baseline at 2026-11-17T13:25:52.853+00:00
+Output format is unaligned.
+@@stats
+0|0|-|4999897|500040
+@@estimate
+Index Scan using orders_status_idx on orders  (cost=0.43..8.45 rows=1 width=50)
+  Index Cond: (status = 'archived'::text)
+@@plan
+Index Scan using orders_status_idx on orders  (cost=0.43..8.45 rows=1 width=29)
+  Index Cond: (status = 'archived'::text)
+  Filter: (customer_id = 648065)
+Timing is on.
+@@runs
+Time: 0.377 ms
+Time: 0.155 ms
+Time: 0.193 ms
+Time: 0.041 ms
+Time: 0.023 ms
+
+### sample t=-19.0 baseline at 2026-11-17T13:25:57.972+00:00
+Output format is unaligned.
+@@stats
+0|0|-|4999897|500040
+@@estimate
+Index Scan using orders_status_idx on orders  (cost=0.43..8.45 rows=1 width=50)
+  Index Cond: (status = 'archived'::text)
+@@plan
+Index Scan using orders_status_idx on orders  (cost=0.43..8.45 rows=1 width=29)
+  Index Cond: (status = 'archived'::text)
+  Filter: (customer_id = 648065)
+Timing is on.
+@@runs
+Time: 0.075 ms
+Time: 0.028 ms
+Time: 0.022 ms
+Time: 0.022 ms
+Time: 0.021 ms
+
+### sample t=-13.9 baseline at 2026-11-17T13:26:03.104+00:00
+Output format is unaligned.
+@@stats
+0|0|-|4999897|500040
+@@estimate
+Index Scan using orders_status_idx on orders  (cost=0.43..8.45 rows=1 width=50)
+  Index Cond: (status = 'archived'::text)
+@@plan
+Index Scan using orders_status_idx on orders  (cost=0.43..8.45 rows=1 width=29)
+  Index Cond: (status = 'archived'::text)
+  Filter: (customer_id = 648065)
+Timing is on.
+@@runs
+Time: 0.520 ms
+Time: 0.374 ms
+Time: 0.387 ms
+Time: 0.248 ms
+Time: 0.369 ms
+
+### sample t=-8.8 baseline at 2026-11-17T13:26:08.211+00:00
+Output format is unaligned.
+@@stats
+0|0|-|4999897|500040
+@@estimate
+Index Scan using orders_status_idx on orders  (cost=0.43..8.45 rows=1 width=50)
+  Index Cond: (status = 'archived'::text)
+@@plan
+Index Scan using orders_status_idx on orders  (cost=0.43..8.45 rows=1 width=29)
+  Index Cond: (status = 'archived'::text)
+  Filter: (customer_id = 648065)
+Timing is on.
+@@runs
+Time: 0.242 ms
+Time: 0.113 ms
+Time: 0.040 ms
+Time: 0.040 ms
+Time: 0.028 ms
+
+### sample t=-3.7 baseline at 2026-11-17T13:26:13.316+00:00
+Output format is unaligned.
+@@stats
+0|0|-|4999897|500040
+@@estimate
+Index Scan using orders_status_idx on orders  (cost=0.43..8.45 rows=1 width=50)
+  Index Cond: (status = 'archived'::text)
+@@plan
+Index Scan using orders_status_idx on orders  (cost=0.43..8.45 rows=1 width=29)
+  Index Cond: (status = 'archived'::text)
+  Filter: (customer_id = 648065)
+Timing is on.
+@@runs
+Time: 0.067 ms
+Time: 0.037 ms
+Time: 0.028 ms
+Time: 0.028 ms
+Time: 0.027 ms
+
+### backfill at 2026-11-17T13:26:22.370+00:00
+Timing is on.
+UPDATE 463418
+Time: 3948.587 ms (00:03.949)
+
+### endpoint right after the backfill at 2026-11-17T13:26:22.553+00:00
+                                                           QUERY PLAN                                                           
+--------------------------------------------------------------------------------------------------------------------------------
+ Index Scan using orders_status_idx on orders  (cost=0.43..8.45 rows=1 width=29) (actual time=12.622..42.211 rows=1.00 loops=1)
+   Index Cond: (status = 'archived'::text)
+   Filter: (customer_id = 648065)
+   Rows Removed by Filter: 463417
+   Index Searches: 1
+   Buffers: shared hit=5609 dirtied=40
+ Planning:
+   Buffers: shared hit=119
+ Planning Time: 0.382 ms
+ Execution Time: 42.258 ms
+(10 rows)
+
+                                                          QUERY PLAN                                                           
+-------------------------------------------------------------------------------------------------------------------------------
+ Index Scan using orders_status_idx on orders  (cost=0.43..8.45 rows=1 width=29) (actual time=7.908..32.467 rows=1.00 loops=1)
+   Index Cond: (status = 'archived'::text)
+   Filter: (customer_id = 648065)
+   Rows Removed by Filter: 463417
+   Index Searches: 1
+   Buffers: shared hit=5609
+ Planning Time: 0.095 ms
+ Execution Time: 32.491 ms
+(8 rows)
+
+
+### sample t=5.8 stale at 2026-11-17T13:26:22.800+00:00
+Output format is unaligned.
+@@stats
+463418|0|-|4999897|500040
+@@estimate
+Index Scan using orders_status_idx on orders  (cost=0.43..8.45 rows=1 width=50)
+  Index Cond: (status = 'archived'::text)
+@@plan
+Index Scan using orders_status_idx on orders  (cost=0.43..8.45 rows=1 width=29)
+  Index Cond: (status = 'archived'::text)
+  Filter: (customer_id = 648065)
+Timing is on.
+@@runs
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 33.561 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 29.516 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 29.792 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 28.873 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 29.055 ms
+
+### sample t=11.1 stale at 2026-11-17T13:26:28.075+00:00
+Output format is unaligned.
+@@stats
+463418|0|-|4999897|500040
+@@estimate
+Index Scan using orders_status_idx on orders  (cost=0.43..8.45 rows=1 width=50)
+  Index Cond: (status = 'archived'::text)
+@@plan
+Index Scan using orders_status_idx on orders  (cost=0.43..8.45 rows=1 width=29)
+  Index Cond: (status = 'archived'::text)
+  Filter: (customer_id = 648065)
+Timing is on.
+@@runs
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 36.487 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 29.691 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 30.416 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 30.729 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 29.792 ms
+
+### sample t=16.3 stale at 2026-11-17T13:26:33.329+00:00
+Output format is unaligned.
+@@stats
+463418|0|-|4999897|500040
+@@estimate
+Index Scan using orders_status_idx on orders  (cost=0.43..8.45 rows=1 width=50)
+  Index Cond: (status = 'archived'::text)
+@@plan
+Index Scan using orders_status_idx on orders  (cost=0.43..8.45 rows=1 width=29)
+  Index Cond: (status = 'archived'::text)
+  Filter: (customer_id = 648065)
+Timing is on.
+@@runs
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 38.020 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 31.275 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 30.745 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 28.399 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 29.124 ms
+
+### sample t=21.6 stale at 2026-11-17T13:26:38.574+00:00
+Output format is unaligned.
+@@stats
+463418|0|-|4999897|500040
+@@estimate
+Index Scan using orders_status_idx on orders  (cost=0.43..8.45 rows=1 width=50)
+  Index Cond: (status = 'archived'::text)
+@@plan
+Index Scan using orders_status_idx on orders  (cost=0.43..8.45 rows=1 width=29)
+  Index Cond: (status = 'archived'::text)
+  Filter: (customer_id = 648065)
+Timing is on.
+@@runs
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 36.837 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 29.330 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 30.597 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 28.782 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 28.516 ms
+
+### sample t=26.8 stale at 2026-11-17T13:26:43.857+00:00
+Output format is unaligned.
+@@stats
+463418|0|-|4999897|500040
+@@estimate
+Index Scan using orders_status_idx on orders  (cost=0.43..8.45 rows=1 width=50)
+  Index Cond: (status = 'archived'::text)
+@@plan
+Index Scan using orders_status_idx on orders  (cost=0.43..8.45 rows=1 width=29)
+  Index Cond: (status = 'archived'::text)
+  Filter: (customer_id = 648065)
+Timing is on.
+@@runs
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 37.142 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 32.981 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 31.149 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 31.647 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 31.269 ms
+
+### sample t=32.1 stale at 2026-11-17T13:26:49.156+00:00
+Output format is unaligned.
+@@stats
+463418|0|-|4999897|500040
+@@estimate
+Index Scan using orders_status_idx on orders  (cost=0.43..8.45 rows=1 width=50)
+  Index Cond: (status = 'archived'::text)
+@@plan
+Index Scan using orders_status_idx on orders  (cost=0.43..8.45 rows=1 width=29)
+  Index Cond: (status = 'archived'::text)
+  Filter: (customer_id = 648065)
+Timing is on.
+@@runs
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 35.042 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 30.832 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 29.905 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 29.013 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 35.053 ms
+
+### sample t=37.4 stale at 2026-11-17T13:26:54.440+00:00
+Output format is unaligned.
+@@stats
+463418|0|-|4999897|500040
+@@estimate
+Index Scan using orders_status_idx on orders  (cost=0.43..8.45 rows=1 width=50)
+  Index Cond: (status = 'archived'::text)
+@@plan
+Index Scan using orders_status_idx on orders  (cost=0.43..8.45 rows=1 width=29)
+  Index Cond: (status = 'archived'::text)
+  Filter: (customer_id = 648065)
+Timing is on.
+@@runs
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 35.213 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 30.313 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 29.965 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 29.863 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 32.234 ms
+
+### sample t=42.7 stale at 2026-11-17T13:26:59.713+00:00
+Output format is unaligned.
+@@stats
+463418|0|-|4999897|500040
+@@estimate
+Index Scan using orders_status_idx on orders  (cost=0.43..8.45 rows=1 width=50)
+  Index Cond: (status = 'archived'::text)
+@@plan
+Index Scan using orders_status_idx on orders  (cost=0.43..8.45 rows=1 width=29)
+  Index Cond: (status = 'archived'::text)
+  Filter: (customer_id = 648065)
+Timing is on.
+@@runs
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 34.219 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 28.423 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 28.557 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 28.235 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 27.998 ms
+
+### sample t=48.0 stale at 2026-11-17T13:27:05.019+00:00
+Output format is unaligned.
+@@stats
+463418|0|-|4999897|500040
+@@estimate
+Index Scan using orders_status_idx on orders  (cost=0.43..8.45 rows=1 width=50)
+  Index Cond: (status = 'archived'::text)
+@@plan
+Index Scan using orders_status_idx on orders  (cost=0.43..8.45 rows=1 width=29)
+  Index Cond: (status = 'archived'::text)
+  Filter: (customer_id = 648065)
+Timing is on.
+@@runs
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 32.875 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 32.558 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 34.084 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 32.859 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 32.671 ms
+
+### sample t=53.3 stale at 2026-11-17T13:27:10.314+00:00
+Output format is unaligned.
+@@stats
+463418|0|-|4999897|500040
+@@estimate
+Index Scan using orders_status_idx on orders  (cost=0.43..8.45 rows=1 width=50)
+  Index Cond: (status = 'archived'::text)
+@@plan
+Index Scan using orders_status_idx on orders  (cost=0.43..8.45 rows=1 width=29)
+  Index Cond: (status = 'archived'::text)
+  Filter: (customer_id = 648065)
+Timing is on.
+@@runs
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 37.937 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 29.909 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 29.666 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 29.422 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 29.349 ms
+
+### sample t=58.6 stale at 2026-11-17T13:27:15.600+00:00
+Output format is unaligned.
+@@stats
+463418|0|-|4999897|500040
+@@estimate
+Index Scan using orders_status_idx on orders  (cost=0.43..8.45 rows=1 width=50)
+  Index Cond: (status = 'archived'::text)
+@@plan
+Index Scan using orders_status_idx on orders  (cost=0.43..8.45 rows=1 width=29)
+  Index Cond: (status = 'archived'::text)
+  Filter: (customer_id = 648065)
+Timing is on.
+@@runs
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 34.147 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 29.078 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 29.584 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 34.591 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 30.169 ms
+
+### sample t=63.9 stale at 2026-11-17T13:27:20.880+00:00
+Output format is unaligned.
+@@stats
+463418|0|-|4999897|500040
+@@estimate
+Index Scan using orders_status_idx on orders  (cost=0.43..8.45 rows=1 width=50)
+  Index Cond: (status = 'archived'::text)
+@@plan
+Index Scan using orders_status_idx on orders  (cost=0.43..8.45 rows=1 width=29)
+  Index Cond: (status = 'archived'::text)
+  Filter: (customer_id = 648065)
+Timing is on.
+@@runs
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 37.810 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 30.052 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 30.632 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 30.179 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 30.574 ms
+
+### sample t=69.1 stale at 2026-11-17T13:27:26.165+00:00
+Output format is unaligned.
+@@stats
+463418|0|-|4999897|500040
+@@estimate
+Index Scan using orders_status_idx on orders  (cost=0.43..8.45 rows=1 width=50)
+  Index Cond: (status = 'archived'::text)
+@@plan
+Index Scan using orders_status_idx on orders  (cost=0.43..8.45 rows=1 width=29)
+  Index Cond: (status = 'archived'::text)
+  Filter: (customer_id = 648065)
+Timing is on.
+@@runs
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 41.434 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 32.746 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 34.473 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 33.055 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 32.699 ms
+
+### sample t=74.4 stale at 2026-11-17T13:27:31.437+00:00
+Output format is unaligned.
+@@stats
+463418|0|-|4999897|500040
+@@estimate
+Index Scan using orders_status_idx on orders  (cost=0.43..8.45 rows=1 width=50)
+  Index Cond: (status = 'archived'::text)
+@@plan
+Index Scan using orders_status_idx on orders  (cost=0.43..8.45 rows=1 width=29)
+  Index Cond: (status = 'archived'::text)
+  Filter: (customer_id = 648065)
+Timing is on.
+@@runs
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 36.725 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 29.481 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 29.067 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 28.924 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 30.640 ms
+
+### sample t=79.7 stale at 2026-11-17T13:27:36.691+00:00
+Output format is unaligned.
+@@stats
+463418|0|-|4999897|500040
+@@estimate
+Index Scan using orders_status_idx on orders  (cost=0.43..8.45 rows=1 width=50)
+  Index Cond: (status = 'archived'::text)
+@@plan
+Index Scan using orders_status_idx on orders  (cost=0.43..8.45 rows=1 width=29)
+  Index Cond: (status = 'archived'::text)
+  Filter: (customer_id = 648065)
+Timing is on.
+@@runs
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 35.511 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 29.569 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 29.523 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 28.446 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 29.376 ms
+
+### sample t=84.9 stale at 2026-11-17T13:27:41.947+00:00
+Output format is unaligned.
+@@stats
+463418|0|-|4999897|500040
+@@estimate
+Index Scan using orders_status_idx on orders  (cost=0.43..8.45 rows=1 width=50)
+  Index Cond: (status = 'archived'::text)
+@@plan
+Index Scan using orders_status_idx on orders  (cost=0.43..8.45 rows=1 width=29)
+  Index Cond: (status = 'archived'::text)
+  Filter: (customer_id = 648065)
+Timing is on.
+@@runs
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 34.404 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 28.817 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 29.880 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 28.969 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 28.659 ms
+
+### sample t=90.2 stale at 2026-11-17T13:27:47.211+00:00
+Output format is unaligned.
+@@stats
+463418|0|-|4999897|500040
+@@estimate
+Index Scan using orders_status_idx on orders  (cost=0.43..8.45 rows=1 width=50)
+  Index Cond: (status = 'archived'::text)
+@@plan
+Index Scan using orders_status_idx on orders  (cost=0.43..8.45 rows=1 width=29)
+  Index Cond: (status = 'archived'::text)
+  Filter: (customer_id = 648065)
+Timing is on.
+@@runs
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 36.121 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 36.054 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 32.062 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 29.651 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 33.013 ms
+
+### sample t=95.5 stale at 2026-11-17T13:27:52.474+00:00
+Output format is unaligned.
+@@stats
+463418|0|-|4999897|500040
+@@estimate
+Index Scan using orders_status_idx on orders  (cost=0.43..8.45 rows=1 width=50)
+  Index Cond: (status = 'archived'::text)
+@@plan
+Index Scan using orders_status_idx on orders  (cost=0.43..8.45 rows=1 width=29)
+  Index Cond: (status = 'archived'::text)
+  Filter: (customer_id = 648065)
+Timing is on.
+@@runs
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 34.062 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 30.038 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 30.661 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 29.721 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 29.176 ms
+
+### sample t=100.7 stale at 2026-11-17T13:27:57.736+00:00
+Output format is unaligned.
+@@stats
+463418|0|-|4999897|500040
+@@estimate
+Index Scan using orders_status_idx on orders  (cost=0.43..8.45 rows=1 width=50)
+  Index Cond: (status = 'archived'::text)
+@@plan
+Index Scan using orders_status_idx on orders  (cost=0.43..8.45 rows=1 width=29)
+  Index Cond: (status = 'archived'::text)
+  Filter: (customer_id = 648065)
+Timing is on.
+@@runs
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 33.567 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 29.546 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 29.815 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 29.497 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 29.527 ms
+
+### sample t=106.0 stale at 2026-11-17T13:28:02.992+00:00
+Output format is unaligned.
+@@stats
+463418|0|-|4999897|500040
+@@estimate
+Index Scan using orders_status_idx on orders  (cost=0.43..8.45 rows=1 width=50)
+  Index Cond: (status = 'archived'::text)
+@@plan
+Index Scan using orders_status_idx on orders  (cost=0.43..8.45 rows=1 width=29)
+  Index Cond: (status = 'archived'::text)
+  Filter: (customer_id = 648065)
+Timing is on.
+@@runs
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 34.313 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 29.029 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 28.860 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 29.006 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 28.639 ms
+
+### sample t=111.2 stale at 2026-11-17T13:28:08.270+00:00
+Output format is unaligned.
+@@stats
+463418|0|-|4999897|500040
+@@estimate
+Index Scan using orders_status_idx on orders  (cost=0.43..8.45 rows=1 width=50)
+  Index Cond: (status = 'archived'::text)
+@@plan
+Index Scan using orders_status_idx on orders  (cost=0.43..8.45 rows=1 width=29)
+  Index Cond: (status = 'archived'::text)
+  Filter: (customer_id = 648065)
+Timing is on.
+@@runs
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 37.154 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 34.917 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 30.772 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 33.055 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 30.100 ms
+
+### sample t=116.5 stale at 2026-11-17T13:28:13.528+00:00
+Output format is unaligned.
+@@stats
+463418|0|-|4999897|500040
+@@estimate
+Index Scan using orders_status_idx on orders  (cost=0.43..8.45 rows=1 width=50)
+  Index Cond: (status = 'archived'::text)
+@@plan
+Index Scan using orders_status_idx on orders  (cost=0.43..8.45 rows=1 width=29)
+  Index Cond: (status = 'archived'::text)
+  Filter: (customer_id = 648065)
+Timing is on.
+@@runs
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 35.960 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 29.436 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 29.877 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 29.120 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 29.022 ms
+
+### sample t=121.8 stale at 2026-11-17T13:28:18.792+00:00
+Output format is unaligned.
+@@stats
+463418|0|-|4999897|500040
+@@estimate
+Index Scan using orders_status_idx on orders  (cost=0.43..8.45 rows=1 width=50)
+  Index Cond: (status = 'archived'::text)
+@@plan
+Index Scan using orders_status_idx on orders  (cost=0.43..8.45 rows=1 width=29)
+  Index Cond: (status = 'archived'::text)
+  Filter: (customer_id = 648065)
+Timing is on.
+@@runs
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 33.972 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 29.906 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 31.049 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 29.161 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 28.980 ms
+
+### sample t=127.0 stale at 2026-11-17T13:28:24.053+00:00
+Output format is unaligned.
+@@stats
+463418|0|-|4999897|500040
+@@estimate
+Index Scan using orders_status_idx on orders  (cost=0.43..8.45 rows=1 width=50)
+  Index Cond: (status = 'archived'::text)
+@@plan
+Index Scan using orders_status_idx on orders  (cost=0.43..8.45 rows=1 width=29)
+  Index Cond: (status = 'archived'::text)
+  Filter: (customer_id = 648065)
+Timing is on.
+@@runs
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 34.073 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 29.903 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 29.317 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 32.524 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 28.775 ms
+
+### sample t=132.3 stale at 2026-11-17T13:28:29.300+00:00
+Output format is unaligned.
+@@stats
+463418|0|-|4999897|500040
+@@estimate
+Index Scan using orders_status_idx on orders  (cost=0.43..8.45 rows=1 width=50)
+  Index Cond: (status = 'archived'::text)
+@@plan
+Index Scan using orders_status_idx on orders  (cost=0.43..8.45 rows=1 width=29)
+  Index Cond: (status = 'archived'::text)
+  Filter: (customer_id = 648065)
+Timing is on.
+@@runs
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 35.651 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 29.369 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 27.994 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 27.962 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 28.213 ms
+
+### sample t=137.5 stale at 2026-11-17T13:28:34.537+00:00
+Output format is unaligned.
+@@stats
+463418|0|-|4999897|500040
+@@estimate
+Index Scan using orders_status_idx on orders  (cost=0.43..8.45 rows=1 width=50)
+  Index Cond: (status = 'archived'::text)
+@@plan
+Index Scan using orders_status_idx on orders  (cost=0.43..8.45 rows=1 width=29)
+  Index Cond: (status = 'archived'::text)
+  Filter: (customer_id = 648065)
+Timing is on.
+@@runs
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 33.335 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 28.151 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 27.937 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 28.387 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 27.994 ms
+
+### sample t=142.7 stale at 2026-11-17T13:28:39.759+00:00
+Output format is unaligned.
+@@stats
+463418|0|-|4999897|500040
+@@estimate
+Index Scan using orders_status_idx on orders  (cost=0.43..8.45 rows=1 width=50)
+  Index Cond: (status = 'archived'::text)
+@@plan
+Index Scan using orders_status_idx on orders  (cost=0.43..8.45 rows=1 width=29)
+  Index Cond: (status = 'archived'::text)
+  Filter: (customer_id = 648065)
+Timing is on.
+@@runs
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 31.955 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 28.568 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 28.435 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 28.034 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 27.893 ms
+
+### sample t=148.0 stale at 2026-11-17T13:28:44.975+00:00
+Output format is unaligned.
+@@stats
+463418|0|-|4999897|500040
+@@estimate
+Index Scan using orders_status_idx on orders  (cost=0.43..8.45 rows=1 width=50)
+  Index Cond: (status = 'archived'::text)
+@@plan
+Index Scan using orders_status_idx on orders  (cost=0.43..8.45 rows=1 width=29)
+  Index Cond: (status = 'archived'::text)
+  Filter: (customer_id = 648065)
+Timing is on.
+@@runs
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 30.898 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 27.647 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 27.645 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 27.111 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 26.567 ms
+
+### sample t=153.2 stale at 2026-11-17T13:28:50.187+00:00
+Output format is unaligned.
+@@stats
+463418|0|-|4999897|500040
+@@estimate
+Index Scan using orders_status_idx on orders  (cost=0.43..8.45 rows=1 width=50)
+  Index Cond: (status = 'archived'::text)
+@@plan
+Index Scan using orders_status_idx on orders  (cost=0.43..8.45 rows=1 width=29)
+  Index Cond: (status = 'archived'::text)
+  Filter: (customer_id = 648065)
+Timing is on.
+@@runs
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 31.550 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 27.501 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 28.240 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 27.296 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 27.427 ms
+
+### pgbench while stale at 2026-11-17T13:29:05.354+00:00
+pgbench (18.7 (Debian 18.7-1.pgdg13+2))
+transaction type: /tmp/endpoint.sql
+scaling factor: 1
+query mode: simple
+number of clients: 4
+number of threads: 4
+maximum number of tries: 1
+duration: 15 s
+number of transactions actually processed: 1678
+number of failed transactions: 0 (0.000%)
+latency average = 35.838 ms
+initial connection time = 4.352 ms
+tps = 111.612369 (without initial connection time)
+
+### sample t=173.6 stale at 2026-11-17T13:29:10.588+00:00
+Output format is unaligned.
+@@stats
+463418|0|-|4999897|500040
+@@estimate
+Index Scan using orders_status_idx on orders  (cost=0.43..8.45 rows=1 width=50)
+  Index Cond: (status = 'archived'::text)
+@@plan
+Index Scan using orders_status_idx on orders  (cost=0.43..8.45 rows=1 width=29)
+  Index Cond: (status = 'archived'::text)
+  Filter: (customer_id = 648065)
+Timing is on.
+@@runs
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 31.615 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 28.002 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 27.626 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 27.322 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 29.206 ms
+
+### sample t=178.8 stale at 2026-11-17T13:29:15.854+00:00
+Output format is unaligned.
+@@stats
+463418|0|-|4999897|500040
+@@estimate
+Index Scan using orders_status_idx on orders  (cost=0.43..8.45 rows=1 width=50)
+  Index Cond: (status = 'archived'::text)
+@@plan
+Index Scan using orders_status_idx on orders  (cost=0.43..8.45 rows=1 width=29)
+  Index Cond: (status = 'archived'::text)
+  Filter: (customer_id = 648065)
+Timing is on.
+@@runs
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 42.516 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 29.778 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 29.390 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 28.707 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 28.126 ms
+
+### sample t=184.1 stale at 2026-11-17T13:29:21.105+00:00
+Output format is unaligned.
+@@stats
+463418|0|-|4999897|500040
+@@estimate
+Index Scan using orders_status_idx on orders  (cost=0.43..8.45 rows=1 width=50)
+  Index Cond: (status = 'archived'::text)
+@@plan
+Index Scan using orders_status_idx on orders  (cost=0.43..8.45 rows=1 width=29)
+  Index Cond: (status = 'archived'::text)
+  Filter: (customer_id = 648065)
+Timing is on.
+@@runs
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 33.017 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 29.619 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 28.573 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 28.387 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 28.264 ms
+
+### sample t=189.3 stale at 2026-11-17T13:29:26.324+00:00
+Output format is unaligned.
+@@stats
+463418|0|-|4999897|500040
+@@estimate
+Index Scan using orders_status_idx on orders  (cost=0.43..8.45 rows=1 width=50)
+  Index Cond: (status = 'archived'::text)
+@@plan
+Index Scan using orders_status_idx on orders  (cost=0.43..8.45 rows=1 width=29)
+  Index Cond: (status = 'archived'::text)
+  Filter: (customer_id = 648065)
+Timing is on.
+@@runs
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 33.113 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 28.336 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 28.094 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 28.937 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 28.402 ms
+
+### sample t=203.6 stale at 2026-11-17T13:29:40.651+00:00
+Output format is unaligned.
+@@stats
+463418|0|-|4999897|500040
+@@estimate
+Index Scan using orders_status_idx on orders  (cost=0.43..8.45 rows=1 width=50)
+  Index Cond: (status = 'archived'::text)
+@@plan
+Index Scan using orders_status_idx on orders  (cost=0.43..8.45 rows=1 width=29)
+  Index Cond: (status = 'archived'::text)
+  Filter: (customer_id = 648065)
+Timing is on.
+@@runs
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 32.948 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 28.932 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 28.230 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 28.627 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 27.918 ms
+
+### sample t=208.9 stale at 2026-11-17T13:29:45.882+00:00
+Output format is unaligned.
+@@stats
+463418|0|-|4999897|500040
+@@estimate
+Index Scan using orders_status_idx on orders  (cost=0.43..8.45 rows=1 width=50)
+  Index Cond: (status = 'archived'::text)
+@@plan
+Index Scan using orders_status_idx on orders  (cost=0.43..8.45 rows=1 width=29)
+  Index Cond: (status = 'archived'::text)
+  Filter: (customer_id = 648065)
+Timing is on.
+@@runs
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 32.496 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 27.681 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 29.559 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 28.081 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 27.259 ms
+
+### sample t=214.1 stale at 2026-11-17T13:29:51.168+00:00
+Output format is unaligned.
+@@stats
+463418|0|-|4999897|500040
+@@estimate
+Index Scan using orders_status_idx on orders  (cost=0.43..8.45 rows=1 width=50)
+  Index Cond: (status = 'archived'::text)
+@@plan
+Index Scan using orders_status_idx on orders  (cost=0.43..8.45 rows=1 width=29)
+  Index Cond: (status = 'archived'::text)
+  Filter: (customer_id = 648065)
+Timing is on.
+@@runs
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 31.568 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 35.675 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 31.602 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 27.309 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 27.604 ms
+
+### sample t=219.4 stale at 2026-11-17T13:29:56.381+00:00
+Output format is unaligned.
+@@stats
+463418|0|-|4999897|500040
+@@estimate
+Index Scan using orders_status_idx on orders  (cost=0.43..8.45 rows=1 width=50)
+  Index Cond: (status = 'archived'::text)
+@@plan
+Index Scan using orders_status_idx on orders  (cost=0.43..8.45 rows=1 width=29)
+  Index Cond: (status = 'archived'::text)
+  Filter: (customer_id = 648065)
+Timing is on.
+@@runs
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 32.481 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 27.316 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 27.179 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 27.353 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 27.451 ms
+
+### sample t=224.6 stale at 2026-11-17T13:30:01.618+00:00
+Output format is unaligned.
+@@stats
+463418|0|-|4999897|500040
+@@estimate
+Index Scan using orders_status_idx on orders  (cost=0.43..8.45 rows=1 width=50)
+  Index Cond: (status = 'archived'::text)
+@@plan
+Index Scan using orders_status_idx on orders  (cost=0.43..8.45 rows=1 width=29)
+  Index Cond: (status = 'archived'::text)
+  Filter: (customer_id = 648065)
+Timing is on.
+@@runs
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 33.615 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 27.566 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 26.987 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 27.202 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 27.580 ms
+
+### sample t=229.9 stale at 2026-11-17T13:30:06.914+00:00
+Output format is unaligned.
+@@stats
+463418|0|-|4999897|500040
+@@estimate
+Index Scan using orders_status_idx on orders  (cost=0.43..8.45 rows=1 width=50)
+  Index Cond: (status = 'archived'::text)
+@@plan
+Index Scan using orders_status_idx on orders  (cost=0.43..8.45 rows=1 width=29)
+  Index Cond: (status = 'archived'::text)
+  Filter: (customer_id = 648065)
+Timing is on.
+@@runs
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 44.363 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 37.977 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 28.397 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 28.177 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 28.407 ms
+
+### sample t=235.1 stale at 2026-11-17T13:30:12.154+00:00
+Output format is unaligned.
+@@stats
+463418|0|-|4999897|500040
+@@estimate
+Index Scan using orders_status_idx on orders  (cost=0.43..8.45 rows=1 width=50)
+  Index Cond: (status = 'archived'::text)
+@@plan
+Index Scan using orders_status_idx on orders  (cost=0.43..8.45 rows=1 width=29)
+  Index Cond: (status = 'archived'::text)
+  Filter: (customer_id = 648065)
+Timing is on.
+@@runs
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 33.060 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 27.889 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 28.874 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 28.936 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 28.233 ms
+
+### sample t=240.4 stale at 2026-11-17T13:30:17.412+00:00
+Output format is unaligned.
+@@stats
+463418|0|-|4999897|500040
+@@estimate
+Index Scan using orders_status_idx on orders  (cost=0.43..8.45 rows=1 width=50)
+  Index Cond: (status = 'archived'::text)
+@@plan
+Index Scan using orders_status_idx on orders  (cost=0.43..8.45 rows=1 width=29)
+  Index Cond: (status = 'archived'::text)
+  Filter: (customer_id = 648065)
+Timing is on.
+@@runs
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 33.248 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 30.908 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 35.095 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 31.785 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 33.271 ms
+
+### sample t=245.7 stale at 2026-11-17T13:30:22.672+00:00
+Output format is unaligned.
+@@stats
+463418|0|-|4999897|500040
+@@estimate
+Index Scan using orders_status_idx on orders  (cost=0.43..8.45 rows=1 width=50)
+  Index Cond: (status = 'archived'::text)
+@@plan
+Index Scan using orders_status_idx on orders  (cost=0.43..8.45 rows=1 width=29)
+  Index Cond: (status = 'archived'::text)
+  Filter: (customer_id = 648065)
+Timing is on.
+@@runs
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 34.003 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 33.440 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 32.578 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 30.644 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 29.619 ms
+
+### sample t=250.9 stale at 2026-11-17T13:30:27.921+00:00
+Output format is unaligned.
+@@stats
+463418|0|-|4999897|500040
+@@estimate
+Index Scan using orders_status_idx on orders  (cost=0.43..8.45 rows=1 width=50)
+  Index Cond: (status = 'archived'::text)
+@@plan
+Index Scan using orders_status_idx on orders  (cost=0.43..8.45 rows=1 width=29)
+  Index Cond: (status = 'archived'::text)
+  Filter: (customer_id = 648065)
+Timing is on.
+@@runs
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 34.203 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 32.451 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 29.665 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 33.294 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 30.680 ms
+
+### sample t=256.2 stale at 2026-11-17T13:30:33.172+00:00
+Output format is unaligned.
+@@stats
+463418|0|-|4999897|500040
+@@estimate
+Index Scan using orders_status_idx on orders  (cost=0.43..8.45 rows=1 width=50)
+  Index Cond: (status = 'archived'::text)
+@@plan
+Index Scan using orders_status_idx on orders  (cost=0.43..8.45 rows=1 width=29)
+  Index Cond: (status = 'archived'::text)
+  Filter: (customer_id = 648065)
+Timing is on.
+@@runs
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 33.040 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 28.462 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 27.973 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 27.757 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 28.278 ms
+
+### sample t=261.4 stale at 2026-11-17T13:30:38.404+00:00
+Output format is unaligned.
+@@stats
+463418|0|-|4999897|500040
+@@estimate
+Index Scan using orders_status_idx on orders  (cost=0.43..8.45 rows=1 width=50)
+  Index Cond: (status = 'archived'::text)
+@@plan
+Index Scan using orders_status_idx on orders  (cost=0.43..8.45 rows=1 width=29)
+  Index Cond: (status = 'archived'::text)
+  Filter: (customer_id = 648065)
+Timing is on.
+@@runs
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 34.897 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 28.216 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 28.921 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 27.681 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 28.412 ms
+
+### sample t=266.6 stale at 2026-11-17T13:30:43.636+00:00
+Output format is unaligned.
+@@stats
+463418|0|-|4999897|500040
+@@estimate
+Index Scan using orders_status_idx on orders  (cost=0.43..8.45 rows=1 width=50)
+  Index Cond: (status = 'archived'::text)
+@@plan
+Index Scan using orders_status_idx on orders  (cost=0.43..8.45 rows=1 width=29)
+  Index Cond: (status = 'archived'::text)
+  Filter: (customer_id = 648065)
+Timing is on.
+@@runs
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 35.227 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 27.807 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 28.593 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 28.521 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 29.596 ms
+
+### sample t=271.8 stale at 2026-11-17T13:30:48.849+00:00
+Output format is unaligned.
+@@stats
+463418|0|-|4999897|500040
+@@estimate
+Index Scan using orders_status_idx on orders  (cost=0.43..8.45 rows=1 width=50)
+  Index Cond: (status = 'archived'::text)
+@@plan
+Index Scan using orders_status_idx on orders  (cost=0.43..8.45 rows=1 width=29)
+  Index Cond: (status = 'archived'::text)
+  Filter: (customer_id = 648065)
+Timing is on.
+@@runs
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 31.613 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 26.721 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 27.183 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 27.296 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 27.401 ms
+
+### sample t=277.1 stale at 2026-11-17T13:30:54.112+00:00
+Output format is unaligned.
+@@stats
+463418|0|-|4999897|500040
+@@estimate
+Index Scan using orders_status_idx on orders  (cost=0.43..8.45 rows=1 width=50)
+  Index Cond: (status = 'archived'::text)
+@@plan
+Index Scan using orders_status_idx on orders  (cost=0.43..8.45 rows=1 width=29)
+  Index Cond: (status = 'archived'::text)
+  Filter: (customer_id = 648065)
+Timing is on.
+@@runs
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 38.716 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 28.149 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 27.852 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 28.421 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 27.862 ms
+
+### sample t=282.3 stale at 2026-11-17T13:30:59.328+00:00
+Output format is unaligned.
+@@stats
+463418|0|-|4999897|500040
+@@estimate
+Index Scan using orders_status_idx on orders  (cost=0.43..8.45 rows=1 width=50)
+  Index Cond: (status = 'archived'::text)
+@@plan
+Index Scan using orders_status_idx on orders  (cost=0.43..8.45 rows=1 width=29)
+  Index Cond: (status = 'archived'::text)
+  Filter: (customer_id = 648065)
+Timing is on.
+@@runs
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 32.698 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 27.690 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 27.581 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 27.607 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 27.546 ms
+
+### sample t=287.5 stale at 2026-11-17T13:31:04.563+00:00
+Output format is unaligned.
+@@stats
+463418|0|-|4999897|500040
+@@estimate
+Index Scan using orders_status_idx on orders  (cost=0.43..8.45 rows=1 width=50)
+  Index Cond: (status = 'archived'::text)
+@@plan
+Index Scan using orders_status_idx on orders  (cost=0.43..8.45 rows=1 width=29)
+  Index Cond: (status = 'archived'::text)
+  Filter: (customer_id = 648065)
+Timing is on.
+@@runs
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 34.176 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 28.364 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 28.892 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 28.507 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 28.017 ms
+
+### sample t=292.8 stale at 2026-11-17T13:31:09.802+00:00
+Output format is unaligned.
+@@stats
+463418|0|-|4999897|500040
+@@estimate
+Index Scan using orders_status_idx on orders  (cost=0.43..8.45 rows=1 width=50)
+  Index Cond: (status = 'archived'::text)
+@@plan
+Index Scan using orders_status_idx on orders  (cost=0.43..8.45 rows=1 width=29)
+  Index Cond: (status = 'archived'::text)
+  Filter: (customer_id = 648065)
+Timing is on.
+@@runs
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 32.569 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 28.186 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 28.331 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 28.429 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 29.337 ms
+
+### sample t=298.0 stale at 2026-11-17T13:31:15.035+00:00
+Output format is unaligned.
+@@stats
+463418|0|-|4999897|500040
+@@estimate
+Index Scan using orders_status_idx on orders  (cost=0.43..8.45 rows=1 width=50)
+  Index Cond: (status = 'archived'::text)
+@@plan
+Index Scan using orders_status_idx on orders  (cost=0.43..8.45 rows=1 width=29)
+  Index Cond: (status = 'archived'::text)
+  Filter: (customer_id = 648065)
+Timing is on.
+@@runs
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 32.638 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 27.581 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 27.310 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 27.928 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 31.133 ms
+
+### deliver 40,000 orders at 2026-11-17T13:31:21.371+00:00
+Timing is on.
+UPDATE 40000
+Time: 1260.757 ms (00:01.261)
+
+### sample t=304.6 waiting at 2026-11-17T13:31:21.608+00:00
+Output format is unaligned.
+@@stats
+503418|0|-|4999897|500040
+@@estimate
+Index Scan using orders_status_idx on orders  (cost=0.43..8.45 rows=1 width=50)
+  Index Cond: (status = 'archived'::text)
+@@plan
+Index Scan using orders_status_idx on orders  (cost=0.43..8.45 rows=1 width=29)
+  Index Cond: (status = 'archived'::text)
+  Filter: (customer_id = 648065)
+Timing is on.
+@@runs
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 33.208 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 28.547 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 27.763 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 28.151 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 28.334 ms
+
+### sample t=309.7 waiting at 2026-11-17T13:31:26.689+00:00
+Output format is unaligned.
+@@stats
+0|1|2026-11-17 13:31:22.297654+00|5005827|500633
+@@estimate
+Bitmap Heap Scan on orders  (cost=5240.21..69883.17 rows=455197 width=50)
+  Recheck Cond: (status = 'archived'::text)
+  ->  Bitmap Index Scan on orders_status_idx  (cost=0.00..5126.41 rows=455197 width=0)
+        Index Cond: (status = 'archived'::text)
+@@plan
+Index Scan using orders_customer_id_idx on orders  (cost=0.43..24.53 rows=1 width=29)
+  Index Cond: (customer_id = 648065)
+  Filter: (status = 'archived'::text)
+Timing is on.
+@@runs
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 0.132 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 0.041 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 0.118 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 0.037 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 0.025 ms
+
+### endpoint after autovacuum analyzed the table at 2026-11-17T13:31:26.754+00:00
+                                                             QUERY PLAN                                                             
+------------------------------------------------------------------------------------------------------------------------------------
+ Index Scan using orders_customer_id_idx on orders  (cost=0.43..24.53 rows=1 width=29) (actual time=0.115..0.118 rows=1.00 loops=1)
+   Index Cond: (customer_id = 648065)
+   Filter: (status = 'archived'::text)
+   Rows Removed by Filter: 4
+   Index Searches: 1
+   Buffers: shared hit=10
+ Planning:
+   Buffers: shared hit=119
+ Planning Time: 0.365 ms
+ Execution Time: 0.158 ms
+(10 rows)
+
+                                                             QUERY PLAN                                                             
+------------------------------------------------------------------------------------------------------------------------------------
+ Index Scan using orders_customer_id_idx on orders  (cost=0.43..24.53 rows=1 width=29) (actual time=0.017..0.019 rows=1.00 loops=1)
+   Index Cond: (customer_id = 648065)
+   Filter: (status = 'archived'::text)
+   Rows Removed by Filter: 4
+   Index Searches: 1
+   Buffers: shared hit=10
+ Planning Time: 0.063 ms
+ Execution Time: 0.027 ms
+(8 rows)
+
+
+### sample t=314.8 fresh at 2026-11-17T13:31:31.831+00:00
+Output format is unaligned.
+@@stats
+0|1|2026-11-17 13:31:22.297654+00|5005827|500633
+@@estimate
+Bitmap Heap Scan on orders  (cost=5240.21..69883.17 rows=455197 width=50)
+  Recheck Cond: (status = 'archived'::text)
+  ->  Bitmap Index Scan on orders_status_idx  (cost=0.00..5126.41 rows=455197 width=0)
+        Index Cond: (status = 'archived'::text)
+@@plan
+Index Scan using orders_customer_id_idx on orders  (cost=0.43..24.53 rows=1 width=29)
+  Index Cond: (customer_id = 648065)
+  Filter: (status = 'archived'::text)
+Timing is on.
+@@runs
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 0.156 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 0.029 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 0.025 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 0.143 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 0.037 ms
+
+### sample t=319.9 fresh at 2026-11-17T13:31:36.907+00:00
+Output format is unaligned.
+@@stats
+0|1|2026-11-17 13:31:22.297654+00|5005827|500633
+@@estimate
+Bitmap Heap Scan on orders  (cost=5240.21..69883.17 rows=455197 width=50)
+  Recheck Cond: (status = 'archived'::text)
+  ->  Bitmap Index Scan on orders_status_idx  (cost=0.00..5126.41 rows=455197 width=0)
+        Index Cond: (status = 'archived'::text)
+@@plan
+Index Scan using orders_customer_id_idx on orders  (cost=0.43..24.53 rows=1 width=29)
+  Index Cond: (customer_id = 648065)
+  Filter: (status = 'archived'::text)
+Timing is on.
+@@runs
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 0.147 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 0.034 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 0.025 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 0.058 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 0.037 ms
+
+### sample t=325.0 fresh at 2026-11-17T13:31:41.980+00:00
+Output format is unaligned.
+@@stats
+0|1|2026-11-17 13:31:22.297654+00|5005827|500633
+@@estimate
+Bitmap Heap Scan on orders  (cost=5240.21..69883.17 rows=455197 width=50)
+  Recheck Cond: (status = 'archived'::text)
+  ->  Bitmap Index Scan on orders_status_idx  (cost=0.00..5126.41 rows=455197 width=0)
+        Index Cond: (status = 'archived'::text)
+@@plan
+Index Scan using orders_customer_id_idx on orders  (cost=0.43..24.53 rows=1 width=29)
+  Index Cond: (customer_id = 648065)
+  Filter: (status = 'archived'::text)
+Timing is on.
+@@runs
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 0.263 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 0.173 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 0.053 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 0.115 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 0.036 ms
+
+### sample t=330.0 fresh at 2026-11-17T13:31:47.058+00:00
+Output format is unaligned.
+@@stats
+0|1|2026-11-17 13:31:22.297654+00|5005827|500633
+@@estimate
+Bitmap Heap Scan on orders  (cost=5240.21..69883.17 rows=455197 width=50)
+  Recheck Cond: (status = 'archived'::text)
+  ->  Bitmap Index Scan on orders_status_idx  (cost=0.00..5126.41 rows=455197 width=0)
+        Index Cond: (status = 'archived'::text)
+@@plan
+Index Scan using orders_customer_id_idx on orders  (cost=0.43..24.53 rows=1 width=29)
+  Index Cond: (customer_id = 648065)
+  Filter: (status = 'archived'::text)
+Timing is on.
+@@runs
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 0.146 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 0.106 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 0.035 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 0.305 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 0.057 ms
+
+### sample t=335.1 fresh at 2026-11-17T13:31:52.144+00:00
+Output format is unaligned.
+@@stats
+0|1|2026-11-17 13:31:22.297654+00|5005827|500633
+@@estimate
+Bitmap Heap Scan on orders  (cost=5240.21..69883.17 rows=455197 width=50)
+  Recheck Cond: (status = 'archived'::text)
+  ->  Bitmap Index Scan on orders_status_idx  (cost=0.00..5126.41 rows=455197 width=0)
+        Index Cond: (status = 'archived'::text)
+@@plan
+Index Scan using orders_customer_id_idx on orders  (cost=0.43..24.53 rows=1 width=29)
+  Index Cond: (customer_id = 648065)
+  Filter: (status = 'archived'::text)
+Timing is on.
+@@runs
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 0.160 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 0.175 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 0.049 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 0.122 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 0.039 ms
+
+### sample t=340.2 fresh at 2026-11-17T13:31:57.218+00:00
+Output format is unaligned.
+@@stats
+0|1|2026-11-17 13:31:22.297654+00|5005827|500633
+@@estimate
+Bitmap Heap Scan on orders  (cost=5240.21..69883.17 rows=455197 width=50)
+  Recheck Cond: (status = 'archived'::text)
+  ->  Bitmap Index Scan on orders_status_idx  (cost=0.00..5126.41 rows=455197 width=0)
+        Index Cond: (status = 'archived'::text)
+@@plan
+Index Scan using orders_customer_id_idx on orders  (cost=0.43..24.53 rows=1 width=29)
+  Index Cond: (customer_id = 648065)
+  Filter: (status = 'archived'::text)
+Timing is on.
+@@runs
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 0.176 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 0.378 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 0.104 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 0.310 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 0.065 ms
+
+### pgbench after the ANALYZE at 2026-11-17T13:32:12.351+00:00
+pgbench (18.7 (Debian 18.7-1.pgdg13+2))
+transaction type: /tmp/endpoint.sql
+scaling factor: 1
+query mode: simple
+number of clients: 4
+number of threads: 4
+maximum number of tries: 1
+duration: 15 s
+number of transactions actually processed: 2705116
+number of failed transactions: 0 (0.000%)
+latency average = 0.022 ms
+initial connection time = 6.010 ms
+tps = 180352.753525 (without initial connection time)
+
+### sample t=360.4 fresh at 2026-11-17T13:32:17.426+00:00
+Output format is unaligned.
+@@stats
+0|1|2026-11-17 13:31:22.297654+00|5005827|500633
+@@estimate
+Bitmap Heap Scan on orders  (cost=5240.21..69883.17 rows=455197 width=50)
+  Recheck Cond: (status = 'archived'::text)
+  ->  Bitmap Index Scan on orders_status_idx  (cost=0.00..5126.41 rows=455197 width=0)
+        Index Cond: (status = 'archived'::text)
+@@plan
+Index Scan using orders_customer_id_idx on orders  (cost=0.43..24.53 rows=1 width=29)
+  Index Cond: (customer_id = 648065)
+  Filter: (status = 'archived'::text)
+Timing is on.
+@@runs
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 0.128 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 0.063 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 0.114 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 0.035 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 0.029 ms
+
+### sample t=365.5 fresh at 2026-11-17T13:32:22.508+00:00
+Output format is unaligned.
+@@stats
+0|1|2026-11-17 13:31:22.297654+00|5005827|500633
+@@estimate
+Bitmap Heap Scan on orders  (cost=5240.21..69883.17 rows=455197 width=50)
+  Recheck Cond: (status = 'archived'::text)
+  ->  Bitmap Index Scan on orders_status_idx  (cost=0.00..5126.41 rows=455197 width=0)
+        Index Cond: (status = 'archived'::text)
+@@plan
+Index Scan using orders_customer_id_idx on orders  (cost=0.43..24.53 rows=1 width=29)
+  Index Cond: (customer_id = 648065)
+  Filter: (status = 'archived'::text)
+Timing is on.
+@@runs
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 0.377 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 0.640 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 0.143 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 0.241 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 0.134 ms
+
+### sample t=370.6 fresh at 2026-11-17T13:32:27.582+00:00
+Output format is unaligned.
+@@stats
+0|1|2026-11-17 13:31:22.297654+00|5005827|500633
+@@estimate
+Bitmap Heap Scan on orders  (cost=5240.21..69883.17 rows=455197 width=50)
+  Recheck Cond: (status = 'archived'::text)
+  ->  Bitmap Index Scan on orders_status_idx  (cost=0.00..5126.41 rows=455197 width=0)
+        Index Cond: (status = 'archived'::text)
+@@plan
+Index Scan using orders_customer_id_idx on orders  (cost=0.43..24.53 rows=1 width=29)
+  Index Cond: (customer_id = 648065)
+  Filter: (status = 'archived'::text)
+Timing is on.
+@@runs
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 0.130 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 0.144 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 0.037 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 0.033 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 0.027 ms
+
+### sample t=375.6 fresh at 2026-11-17T13:32:32.657+00:00
+Output format is unaligned.
+@@stats
+0|1|2026-11-17 13:31:22.297654+00|5005827|500633
+@@estimate
+Bitmap Heap Scan on orders  (cost=5240.21..69883.17 rows=455197 width=50)
+  Recheck Cond: (status = 'archived'::text)
+  ->  Bitmap Index Scan on orders_status_idx  (cost=0.00..5126.41 rows=455197 width=0)
+        Index Cond: (status = 'archived'::text)
+@@plan
+Index Scan using orders_customer_id_idx on orders  (cost=0.43..24.53 rows=1 width=29)
+  Index Cond: (customer_id = 648065)
+  Filter: (status = 'archived'::text)
+Timing is on.
+@@runs
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 0.175 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 0.030 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 0.022 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 0.021 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 0.031 ms
+
+### sample t=380.7 fresh at 2026-11-17T13:32:37.746+00:00
+Output format is unaligned.
+@@stats
+0|1|2026-11-17 13:31:22.297654+00|5005827|500633
+@@estimate
+Bitmap Heap Scan on orders  (cost=5240.21..69883.17 rows=455197 width=50)
+  Recheck Cond: (status = 'archived'::text)
+  ->  Bitmap Index Scan on orders_status_idx  (cost=0.00..5126.41 rows=455197 width=0)
+        Index Cond: (status = 'archived'::text)
+@@plan
+Index Scan using orders_customer_id_idx on orders  (cost=0.43..24.53 rows=1 width=29)
+  Index Cond: (customer_id = 648065)
+  Filter: (status = 'archived'::text)
+Timing is on.
+@@runs
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 0.418 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 0.054 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 0.118 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 0.149 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 0.040 ms
+
+### sample t=385.8 fresh at 2026-11-17T13:32:42.820+00:00
+Output format is unaligned.
+@@stats
+0|1|2026-11-17 13:31:22.297654+00|5005827|500633
+@@estimate
+Bitmap Heap Scan on orders  (cost=5240.21..69883.17 rows=455197 width=50)
+  Recheck Cond: (status = 'archived'::text)
+  ->  Bitmap Index Scan on orders_status_idx  (cost=0.00..5126.41 rows=455197 width=0)
+        Index Cond: (status = 'archived'::text)
+@@plan
+Index Scan using orders_customer_id_idx on orders  (cost=0.43..24.53 rows=1 width=29)
+  Index Cond: (customer_id = 648065)
+  Filter: (status = 'archived'::text)
+Timing is on.
+@@runs
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 0.378 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 0.593 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 0.374 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 0.067 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 0.024 ms
+
+### sample t=390.9 fresh at 2026-11-17T13:32:47.898+00:00
+Output format is unaligned.
+@@stats
+0|1|2026-11-17 13:31:22.297654+00|5005827|500633
+@@estimate
+Bitmap Heap Scan on orders  (cost=5240.21..69883.17 rows=455197 width=50)
+  Recheck Cond: (status = 'archived'::text)
+  ->  Bitmap Index Scan on orders_status_idx  (cost=0.00..5126.41 rows=455197 width=0)
+        Index Cond: (status = 'archived'::text)
+@@plan
+Index Scan using orders_customer_id_idx on orders  (cost=0.43..24.53 rows=1 width=29)
+  Index Cond: (customer_id = 648065)
+  Filter: (status = 'archived'::text)
+Timing is on.
+@@runs
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 0.124 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 0.032 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 0.150 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 0.039 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 0.024 ms
+
+### sample t=395.9 fresh at 2026-11-17T13:32:52.968+00:00
+Output format is unaligned.
+@@stats
+0|1|2026-11-17 13:31:22.297654+00|5005827|500633
+@@estimate
+Bitmap Heap Scan on orders  (cost=5240.21..69883.17 rows=455197 width=50)
+  Recheck Cond: (status = 'archived'::text)
+  ->  Bitmap Index Scan on orders_status_idx  (cost=0.00..5126.41 rows=455197 width=0)
+        Index Cond: (status = 'archived'::text)
+@@plan
+Index Scan using orders_customer_id_idx on orders  (cost=0.43..24.53 rows=1 width=29)
+  Index Cond: (customer_id = 648065)
+  Filter: (status = 'archived'::text)
+Timing is on.
+@@runs
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 0.209 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 0.059 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 0.068 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 0.023 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 0.034 ms
+
+### sample t=401.0 fresh at 2026-11-17T13:32:58.051+00:00
+Output format is unaligned.
+@@stats
+0|1|2026-11-17 13:31:22.297654+00|5005827|500633
+@@estimate
+Bitmap Heap Scan on orders  (cost=5240.21..69883.17 rows=455197 width=50)
+  Recheck Cond: (status = 'archived'::text)
+  ->  Bitmap Index Scan on orders_status_idx  (cost=0.00..5126.41 rows=455197 width=0)
+        Index Cond: (status = 'archived'::text)
+@@plan
+Index Scan using orders_customer_id_idx on orders  (cost=0.43..24.53 rows=1 width=29)
+  Index Cond: (customer_id = 648065)
+  Filter: (status = 'archived'::text)
+Timing is on.
+@@runs
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 0.158 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 0.033 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 0.026 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 0.025 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 0.020 ms
+
+### sample t=406.1 fresh at 2026-11-17T13:33:03.141+00:00
+Output format is unaligned.
+@@stats
+0|1|2026-11-17 13:31:22.297654+00|5005827|500633
+@@estimate
+Bitmap Heap Scan on orders  (cost=5240.21..69883.17 rows=455197 width=50)
+  Recheck Cond: (status = 'archived'::text)
+  ->  Bitmap Index Scan on orders_status_idx  (cost=0.00..5126.41 rows=455197 width=0)
+        Index Cond: (status = 'archived'::text)
+@@plan
+Index Scan using orders_customer_id_idx on orders  (cost=0.43..24.53 rows=1 width=29)
+  Index Cond: (customer_id = 648065)
+  Filter: (status = 'archived'::text)
+Timing is on.
+@@runs
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 0.354 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 0.263 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 0.251 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 0.399 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 0.074 ms
+
+### sample t=411.2 fresh at 2026-11-17T13:33:08.235+00:00
+Output format is unaligned.
+@@stats
+0|1|2026-11-17 13:31:22.297654+00|5005827|500633
+@@estimate
+Bitmap Heap Scan on orders  (cost=5240.21..69883.17 rows=455197 width=50)
+  Recheck Cond: (status = 'archived'::text)
+  ->  Bitmap Index Scan on orders_status_idx  (cost=0.00..5126.41 rows=455197 width=0)
+        Index Cond: (status = 'archived'::text)
+@@plan
+Index Scan using orders_customer_id_idx on orders  (cost=0.43..24.53 rows=1 width=29)
+  Index Cond: (customer_id = 648065)
+  Filter: (status = 'archived'::text)
+Timing is on.
+@@runs
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 0.185 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 0.069 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 0.023 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 0.037 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 0.026 ms
+
+### sample t=416.3 fresh at 2026-11-17T13:33:13.320+00:00
+Output format is unaligned.
+@@stats
+0|1|2026-11-17 13:31:22.297654+00|5005827|500633
+@@estimate
+Bitmap Heap Scan on orders  (cost=5240.21..69883.17 rows=455197 width=50)
+  Recheck Cond: (status = 'archived'::text)
+  ->  Bitmap Index Scan on orders_status_idx  (cost=0.00..5126.41 rows=455197 width=0)
+        Index Cond: (status = 'archived'::text)
+@@plan
+Index Scan using orders_customer_id_idx on orders  (cost=0.43..24.53 rows=1 width=29)
+  Index Cond: (customer_id = 648065)
+  Filter: (status = 'archived'::text)
+Timing is on.
+@@runs
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 0.152 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 0.119 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 0.039 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 0.121 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 0.055 ms
+
+### sample t=421.4 fresh at 2026-11-17T13:33:18.403+00:00
+Output format is unaligned.
+@@stats
+0|1|2026-11-17 13:31:22.297654+00|5005827|500633
+@@estimate
+Bitmap Heap Scan on orders  (cost=5240.21..69883.17 rows=455197 width=50)
+  Recheck Cond: (status = 'archived'::text)
+  ->  Bitmap Index Scan on orders_status_idx  (cost=0.00..5126.41 rows=455197 width=0)
+        Index Cond: (status = 'archived'::text)
+@@plan
+Index Scan using orders_customer_id_idx on orders  (cost=0.43..24.53 rows=1 width=29)
+  Index Cond: (customer_id = 648065)
+  Filter: (status = 'archived'::text)
+Timing is on.
+@@runs
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 0.126 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 0.031 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 0.094 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 0.100 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 0.110 ms
+
+### sample t=426.5 fresh at 2026-11-17T13:33:23.471+00:00
+Output format is unaligned.
+@@stats
+0|1|2026-11-17 13:31:22.297654+00|5005827|500633
+@@estimate
+Bitmap Heap Scan on orders  (cost=5240.21..69883.17 rows=455197 width=50)
+  Recheck Cond: (status = 'archived'::text)
+  ->  Bitmap Index Scan on orders_status_idx  (cost=0.00..5126.41 rows=455197 width=0)
+        Index Cond: (status = 'archived'::text)
+@@plan
+Index Scan using orders_customer_id_idx on orders  (cost=0.43..24.53 rows=1 width=29)
+  Index Cond: (customer_id = 648065)
+  Filter: (status = 'archived'::text)
+Timing is on.
+@@runs
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 0.194 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 0.038 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 0.024 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 0.045 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 0.372 ms
+
+### sample t=431.5 fresh at 2026-11-17T13:33:28.551+00:00
+Output format is unaligned.
+@@stats
+0|1|2026-11-17 13:31:22.297654+00|5005827|500633
+@@estimate
+Bitmap Heap Scan on orders  (cost=5240.21..69883.17 rows=455197 width=50)
+  Recheck Cond: (status = 'archived'::text)
+  ->  Bitmap Index Scan on orders_status_idx  (cost=0.00..5126.41 rows=455197 width=0)
+        Index Cond: (status = 'archived'::text)
+@@plan
+Index Scan using orders_customer_id_idx on orders  (cost=0.43..24.53 rows=1 width=29)
+  Index Cond: (customer_id = 648065)
+  Filter: (status = 'archived'::text)
+Timing is on.
+@@runs
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 0.152 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 0.066 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 0.033 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 0.022 ms
+123456|archived|10281|2025-01-16 17:13:36+00
+Time: 0.078 ms
+

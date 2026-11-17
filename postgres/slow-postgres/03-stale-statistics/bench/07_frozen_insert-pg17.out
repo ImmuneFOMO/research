@@ -1,0 +1,81 @@
+Timing is on.
+SET
+Time: 0.466 ms
+ setseed 
+---------
+ 
+(1 row)
+
+Time: 1.091 ms
+Time: 0.481 ms
+### 1. VACUUM (FREEZE): every page all-frozen
+VACUUM
+Time: 743.334 ms
+ relpages | relallvisible | reltuples | n_ins_since_vacuum | insert_threshold 
+----------+---------------+-----------+--------------------+------------------
+    53496 |         53496 |   5000000 |                  0 |          1001000
+(1 row)
+
+Time: 43.748 ms
+### 2. load October and November 2026: 400,000 orders in one INSERT
+INSERT 0 400000
+Time: 2849.712 ms (00:02.850)
+ pg_sleep 
+----------
+ 
+(1 row)
+
+Time: 1001.808 ms (00:01.002)
+           loaded_at           | n_ins_since_vacuum | n_mod_since_analyze | analyze_threshold 
+-------------------------------+--------------------+---------------------+-------------------
+ 2026-11-17 13:56:12.703073+00 |             400000 |              400000 |            500050
+(1 row)
+
+Time: 1.088 ms
+ relpages | relallvisible | reltuples | n_ins_since_vacuum | insert_threshold 
+----------+---------------+-----------+--------------------+------------------
+    53496 |         53496 |   5000000 |             400000 |          1001000
+(1 row)
+
+Time: 1.504 ms
+                                  QUERY PLAN                                  
+------------------------------------------------------------------------------
+ Seq Scan on orders  (cost=0.00..125003.16 rows=539 width=50)
+   Filter: (created_at >= '2026-10-01 00:00:00+00'::timestamp with time zone)
+(2 rows)
+
+Time: 0.356 ms
+### 3. wait up to 3 minutes for autovacuum
+DO
+Time: 180276.493 ms (03:00.276)
+            seen_at            | last_autovacuum | autovacuum_count | last_autoanalyze | autoanalyze_count | n_ins_since_vacuum | n_mod_since_analyze 
+-------------------------------+-----------------+------------------+------------------+-------------------+--------------------+---------------------
+ 2026-11-17 13:59:12.987184+00 |                 |                0 |                  |                 0 |             400000 |              400000
+(1 row)
+
+Time: 3.729 ms
+ relpages | reltuples 
+----------+-----------
+    53496 |   5000000
+(1 row)
+
+Time: 0.278 ms
+                            QUERY PLAN                            
+------------------------------------------------------------------
+ Seq Scan on orders  (cost=0.00..111532.53 rows=5388253 width=50)
+(1 row)
+
+Time: 4.316 ms
+                                  QUERY PLAN                                  
+------------------------------------------------------------------------------
+ Seq Scan on orders  (cost=0.00..125003.16 rows=539 width=50)
+   Filter: (created_at >= '2026-10-01 00:00:00+00'::timestamp with time zone)
+(2 rows)
+
+Time: 0.280 ms
+ since_oct 
+-----------
+    400000
+(1 row)
+
+Time: 221.768 ms
