@@ -1,0 +1,1566 @@
+{
+ "server_version": "17.7 (Homebrew)",
+ "index_bytes": {
+  "orders_pkey": 224632832,
+  "orders_status_created_idx": 319971328,
+  "orders_created_status_idx": 319512576,
+  "orders_status_idx": 69386240,
+  "orders_created_idx": 224641024,
+  "orders_c100_created_idx": 315441152,
+  "orders_c1000_created_idx": 315441152,
+  "orders_c10000_created_idx": 315441152,
+  "orders_c20000_created_idx": 315441152,
+  "orders_c50000_created_idx": 315441152,
+  "orders_c100000_created_idx": 315432960,
+  "orders_customer_created_idx": 315432960
+ },
+ "pg_stats": {
+  "status": {
+   "n_distinct": 4.0,
+   "correlation": 0.8651995
+  },
+  "created_at": {
+   "n_distinct": -1.0,
+   "correlation": 1.0
+  }
+ },
+ "cases": {
+  "status_created": {
+   "eq_range": {
+    "kept_indexes": [
+     "orders_status_created_idx"
+    ],
+    "settings": "",
+    "sql": "SELECT count(*), sum(amount_cents) FROM orders WHERE status = 'failed' AND created_at >= '2026-12-07' AND created_at < '2026-12-14'",
+    "plan": "                                                                                          QUERY PLAN                                                                                          \n----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------\n Aggregate  (cost=8617.02..8617.03 rows=1 width=16) (actual time=0.966..0.967 rows=1 loops=1)\n   Buffers: shared hit=1512\n   ->  Index Scan using orders_status_created_idx on orders  (cost=0.43..8598.34 rows=3736 width=4) (actual time=0.025..0.833 rows=4031 loops=1)\n         Index Cond: ((status = 'failed'::text) AND (created_at >= '2026-12-07 00:00:00+00'::timestamp with time zone) AND (created_at < '2026-12-14 00:00:00+00'::timestamp with time zone))\n         Buffers: shared hit=1512\n Planning Time: 0.040 ms\n Execution Time: 0.998 ms\n(7 rows)\n",
+    "nodes": [
+     {
+      "node": "Aggregate",
+      "buffers_hit": 1512
+     },
+     {
+      "node": "Index Scan using orders_status_created_idx on orders",
+      "buffers_hit": 1512
+     }
+    ],
+    "est_cost": 8617.03,
+    "execution_ms": 0.998,
+    "buffers_hit": 1512,
+    "index_searches": [],
+    "plain_ms": [
+     1.002,
+     1.053,
+     1.011,
+     1.122,
+     1.33,
+     1.138,
+     1.496
+    ],
+    "plain_ms_median": 1.122
+   },
+   "eq_range_count": {
+    "kept_indexes": [
+     "orders_status_created_idx"
+    ],
+    "settings": "",
+    "sql": "SELECT count(*) FROM orders WHERE status = 'failed' AND created_at >= '2026-12-07' AND created_at < '2026-12-14'",
+    "plan": "                                                                                          QUERY PLAN                                                                                          \n----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------\n Aggregate  (cost=153.84..153.84 rows=1 width=8) (actual time=0.275..0.276 rows=1 loops=1)\n   Buffers: shared hit=19\n   ->  Index Only Scan using orders_status_created_idx on orders  (cost=0.43..144.50 rows=3736 width=0) (actual time=0.022..0.184 rows=4031 loops=1)\n         Index Cond: ((status = 'failed'::text) AND (created_at >= '2026-12-07 00:00:00+00'::timestamp with time zone) AND (created_at < '2026-12-14 00:00:00+00'::timestamp with time zone))\n         Heap Fetches: 0\n         Buffers: shared hit=19\n Planning Time: 0.034 ms\n Execution Time: 0.284 ms\n(8 rows)\n",
+    "nodes": [
+     {
+      "node": "Aggregate",
+      "buffers_hit": 19
+     },
+     {
+      "node": "Index Only Scan using orders_status_created_idx on orders",
+      "buffers_hit": 19
+     }
+    ],
+    "est_cost": 153.84,
+    "execution_ms": 0.284,
+    "buffers_hit": 19,
+    "index_searches": [],
+    "plain_ms": [
+     0.318,
+     0.321,
+     0.277,
+     0.422,
+     0.364,
+     0.609,
+     0.335
+    ],
+    "plain_ms_median": 0.335
+   },
+   "eq_range_30d": {
+    "kept_indexes": [
+     "orders_status_created_idx"
+    ],
+    "settings": "",
+    "sql": "SELECT count(*), sum(amount_cents) FROM orders WHERE status = 'failed' AND created_at >= '2026-11-14' AND created_at < '2026-12-14'",
+    "plan": "                                                                                          QUERY PLAN                                                                                          \n----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------\n Aggregate  (cost=35214.47..35214.48 rows=1 width=16) (actual time=6.309..6.309 rows=1 loops=1)\n   Buffers: shared hit=6470\n   ->  Index Scan using orders_status_created_idx on orders  (cost=0.43..35131.80 rows=16534 width=4) (actual time=0.017..5.576 rows=17280 loops=1)\n         Index Cond: ((status = 'failed'::text) AND (created_at >= '2026-11-14 00:00:00+00'::timestamp with time zone) AND (created_at < '2026-12-14 00:00:00+00'::timestamp with time zone))\n         Buffers: shared hit=6470\n Planning Time: 0.043 ms\n Execution Time: 6.321 ms\n(7 rows)\n",
+    "nodes": [
+     {
+      "node": "Aggregate",
+      "buffers_hit": 6470
+     },
+     {
+      "node": "Index Scan using orders_status_created_idx on orders",
+      "buffers_hit": 6470
+     }
+    ],
+    "est_cost": 35214.48,
+    "execution_ms": 6.321,
+    "buffers_hit": 6470,
+    "index_searches": [],
+    "plain_ms": [
+     4.254,
+     4.649,
+     5.056,
+     5.129,
+     6.067,
+     5.636,
+     4.234
+    ],
+    "plain_ms_median": 5.056
+   },
+   "eq_range_90d": {
+    "kept_indexes": [
+     "orders_status_created_idx"
+    ],
+    "settings": "",
+    "sql": "SELECT count(*), sum(amount_cents) FROM orders WHERE status = 'failed' AND created_at >= '2026-09-15' AND created_at < '2026-12-14'",
+    "plan": "                                                                                             QUERY PLAN                                                                                             \n----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------\n Aggregate  (cost=72418.10..72418.11 rows=1 width=16) (actual time=16.961..16.961 rows=1 loops=1)\n   Buffers: shared hit=19402\n   ->  Bitmap Heap Scan on orders  (cost=1422.18..72168.01 rows=50019 width=4) (actual time=3.380..14.875 rows=51840 loops=1)\n         Recheck Cond: ((status = 'failed'::text) AND (created_at >= '2026-09-15 00:00:00+00'::timestamp with time zone) AND (created_at < '2026-12-14 00:00:00+00'::timestamp with time zone))\n         Heap Blocks: exact=19201\n         Buffers: shared hit=19402\n         ->  Bitmap Index Scan on orders_status_created_idx  (cost=0.00..1409.67 rows=50019 width=0) (actual time=1.834..1.834 rows=51840 loops=1)\n               Index Cond: ((status = 'failed'::text) AND (created_at >= '2026-09-15 00:00:00+00'::timestamp with time zone) AND (created_at < '2026-12-14 00:00:00+00'::timestamp with time zone))\n               Buffers: shared hit=201\n Planning Time: 0.045 ms\n Execution Time: 16.975 ms\n(11 rows)\n",
+    "nodes": [
+     {
+      "node": "Aggregate",
+      "buffers_hit": 19402
+     },
+     {
+      "node": "Bitmap Heap Scan on orders",
+      "buffers_hit": 19402
+     },
+     {
+      "node": "Bitmap Index Scan on orders_status_created_idx",
+      "buffers_hit": 201
+     }
+    ],
+    "est_cost": 72418.11,
+    "execution_ms": 16.975,
+    "buffers_hit": 19402,
+    "index_searches": [],
+    "plain_ms": [
+     16.868,
+     17.06,
+     16.532,
+     21.542,
+     19.486,
+     19.51,
+     16.298
+    ],
+    "plain_ms_median": 17.06
+   },
+   "eq": {
+    "kept_indexes": [
+     "orders_status_created_idx"
+    ],
+    "settings": "",
+    "sql": "SELECT count(*), sum(amount_cents) FROM orders WHERE status = 'pending'",
+    "plan": "                                                                    QUERY PLAN                                                                     \n---------------------------------------------------------------------------------------------------------------------------------------------------\n Aggregate  (cost=20025.27..20025.28 rows=1 width=16) (actual time=6.676..6.676 rows=1 loops=1)\n   Buffers: shared hit=10041\n   ->  Index Scan using orders_status_created_idx on orders  (cost=0.43..19980.27 rows=9000 width=4) (actual time=0.021..6.224 rows=10000 loops=1)\n         Index Cond: (status = 'pending'::text)\n         Buffers: shared hit=10041\n Planning Time: 0.047 ms\n Execution Time: 6.687 ms\n(7 rows)\n",
+    "nodes": [
+     {
+      "node": "Aggregate",
+      "buffers_hit": 10041
+     },
+     {
+      "node": "Index Scan using orders_status_created_idx on orders",
+      "buffers_hit": 10041
+     }
+    ],
+    "est_cost": 20025.28,
+    "execution_ms": 6.687,
+    "buffers_hit": 10041,
+    "index_searches": [],
+    "plain_ms": [
+     6.235,
+     7.265,
+     7.027,
+     6.532,
+     7.811,
+     7.088,
+     6.689
+    ],
+    "plain_ms_median": 7.027
+   },
+   "range": {
+    "kept_indexes": [
+     "orders_status_created_idx"
+    ],
+    "settings": "",
+    "sql": "SELECT count(*), sum(amount_cents) FROM orders WHERE created_at >= '2026-12-13' AND created_at < '2026-12-14'",
+    "plan": "                                                                         QUERY PLAN                                                                         \n------------------------------------------------------------------------------------------------------------------------------------------------------------\n Aggregate  (cost=224225.26..224225.27 rows=1 width=16) (actual time=387.466..387.466 rows=1 loops=1)\n   Buffers: shared hit=74075\n   ->  Seq Scan on orders  (cost=0.00..224076.88 rows=29677 width=4) (actual time=384.820..386.784 rows=28800 loops=1)\n         Filter: ((created_at >= '2026-12-13 00:00:00+00'::timestamp with time zone) AND (created_at < '2026-12-14 00:00:00+00'::timestamp with time zone))\n         Rows Removed by Filter: 9971200\n         Buffers: shared hit=74075\n Planning Time: 0.054 ms\n Execution Time: 387.480 ms\n(8 rows)\n",
+    "nodes": [
+     {
+      "node": "Aggregate",
+      "buffers_hit": 74075
+     },
+     {
+      "node": "Seq Scan on orders",
+      "buffers_hit": 74075
+     }
+    ],
+    "est_cost": 224225.27,
+    "execution_ms": 387.48,
+    "buffers_hit": 74075,
+    "index_searches": [],
+    "plain_ms": [
+     380.133,
+     385.842,
+     390.251,
+     382.52,
+     441.824,
+     431.476,
+     386.883
+    ],
+    "plain_ms_median": 386.883
+   },
+   "order": {
+    "kept_indexes": [
+     "orders_status_created_idx"
+    ],
+    "settings": "",
+    "sql": "SELECT id, amount_cents, created_at FROM orders WHERE status = 'failed' ORDER BY created_at DESC LIMIT 50",
+    "plan": "                                                                         QUERY PLAN                                                                          \n-------------------------------------------------------------------------------------------------------------------------------------------------------------\n Limit  (cost=0.43..46.84 rows=50 width=20) (actual time=0.012..0.022 rows=50 loops=1)\n   Buffers: shared hit=21\n   ->  Index Scan Backward using orders_status_created_idx on orders  (cost=0.43..178512.35 rows=192336 width=20) (actual time=0.012..0.020 rows=50 loops=1)\n         Index Cond: (status = 'failed'::text)\n         Buffers: shared hit=21\n Planning Time: 0.031 ms\n Execution Time: 0.028 ms\n(7 rows)\n",
+    "nodes": [
+     {
+      "node": "Limit",
+      "buffers_hit": 21
+     },
+     {
+      "node": "Index Scan Backward using orders_status_created_idx on orders",
+      "buffers_hit": 21
+     }
+    ],
+    "est_cost": 46.84,
+    "execution_ms": 0.028,
+    "buffers_hit": 21,
+    "index_searches": [],
+    "plain_ms": [
+     0.257,
+     0.227,
+     0.226,
+     0.367,
+     0.21,
+     0.537,
+     0.213
+    ],
+    "plain_ms_median": 0.227
+   },
+   "order_in": {
+    "kept_indexes": [
+     "orders_status_created_idx"
+    ],
+    "settings": "",
+    "sql": "SELECT id, amount_cents, created_at FROM orders WHERE status IN ('failed', 'pending') ORDER BY created_at DESC LIMIT 50",
+    "plan": "                                                                        QUERY PLAN                                                                         \n-----------------------------------------------------------------------------------------------------------------------------------------------------------\n Limit  (cost=156267.31..156267.44 rows=50 width=20) (actual time=385.453..385.456 rows=50 loops=1)\n   Buffers: shared hit=74885\n   ->  Sort  (cost=156267.31..156770.65 rows=201336 width=20) (actual time=385.452..385.454 rows=50 loops=1)\n         Sort Key: created_at DESC\n         Sort Method: top-N heapsort  Memory: 32kB\n         Buffers: shared hit=74885\n         ->  Bitmap Heap Scan on orders  (cost=4685.22..149579.07 rows=201336 width=20) (actual time=11.958..370.307 rows=210000 loops=1)\n               Recheck Cond: (status = ANY ('{failed,pending}'::text[]))\n               Rows Removed by Index Recheck: 4364627\n               Heap Blocks: exact=41050 lossy=33025\n               Buffers: shared hit=74885\n               ->  Bitmap Index Scan on orders_status_created_idx  (cost=0.00..4634.89 rows=201336 width=0) (actual time=8.202..8.202 rows=210000 loops=1)\n                     Index Cond: (status = ANY ('{failed,pending}'::text[]))\n                     Buffers: shared hit=810\n Planning Time: 0.048 ms\n Execution Time: 385.469 ms\n(16 rows)\n",
+    "nodes": [
+     {
+      "node": "Limit",
+      "buffers_hit": 74885
+     },
+     {
+      "node": "Sort",
+      "buffers_hit": 74885
+     },
+     {
+      "node": "Bitmap Heap Scan on orders",
+      "buffers_hit": 74885
+     },
+     {
+      "node": "Bitmap Index Scan on orders_status_created_idx",
+      "buffers_hit": 810
+     }
+    ],
+    "est_cost": 156267.44,
+    "execution_ms": 385.469,
+    "buffers_hit": 74885,
+    "index_searches": [],
+    "plain_ms": [
+     374.986,
+     375.7,
+     376.054,
+     390.58,
+     397.175,
+     387.902,
+     375.149
+    ],
+    "plain_ms_median": 376.054
+   }
+  },
+  "created_status": {
+   "eq_range": {
+    "kept_indexes": [
+     "orders_created_status_idx"
+    ],
+    "settings": "",
+    "sql": "SELECT count(*), sum(amount_cents) FROM orders WHERE status = 'failed' AND created_at >= '2026-12-07' AND created_at < '2026-12-14'",
+    "plan": "                                                                                          QUERY PLAN                                                                                          \n----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------\n Aggregate  (cost=11891.98..11891.99 rows=1 width=16) (actual time=5.067..5.067 rows=1 loops=1)\n   Buffers: shared hit=2280\n   ->  Index Scan using orders_created_status_idx on orders  (cost=0.43..11873.34 rows=3729 width=4) (actual time=0.014..4.942 rows=4031 loops=1)\n         Index Cond: ((created_at >= '2026-12-07 00:00:00+00'::timestamp with time zone) AND (created_at < '2026-12-14 00:00:00+00'::timestamp with time zone) AND (status = 'failed'::text))\n         Buffers: shared hit=2280\n Planning:\n   Buffers: shared hit=4\n Planning Time: 0.065 ms\n Execution Time: 5.081 ms\n(9 rows)\n",
+    "nodes": [
+     {
+      "node": "Aggregate",
+      "buffers_hit": 2280
+     },
+     {
+      "node": "Index Scan using orders_created_status_idx on orders",
+      "buffers_hit": 2280
+     }
+    ],
+    "est_cost": 11891.99,
+    "execution_ms": 5.081,
+    "buffers_hit": 2280,
+    "index_searches": [],
+    "plain_ms": [
+     6.328,
+     5.383,
+     5.244,
+     5.696,
+     8.723,
+     5.345,
+     5.671
+    ],
+    "plain_ms_median": 5.671
+   },
+   "eq_range_count": {
+    "kept_indexes": [
+     "orders_created_status_idx"
+    ],
+    "settings": "",
+    "sql": "SELECT count(*) FROM orders WHERE status = 'failed' AND created_at >= '2026-12-07' AND created_at < '2026-12-14'",
+    "plan": "                                                                                          QUERY PLAN                                                                                          \n----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------\n Aggregate  (cost=5498.72..5498.73 rows=1 width=8) (actual time=3.935..3.935 rows=1 loops=1)\n   Buffers: shared hit=787\n   ->  Index Only Scan using orders_created_status_idx on orders  (cost=0.43..5489.40 rows=3729 width=0) (actual time=0.010..3.851 rows=4031 loops=1)\n         Index Cond: ((created_at >= '2026-12-07 00:00:00+00'::timestamp with time zone) AND (created_at < '2026-12-14 00:00:00+00'::timestamp with time zone) AND (status = 'failed'::text))\n         Heap Fetches: 0\n         Buffers: shared hit=787\n Planning:\n   Buffers: shared hit=4\n Planning Time: 0.043 ms\n Execution Time: 3.942 ms\n(10 rows)\n",
+    "nodes": [
+     {
+      "node": "Aggregate",
+      "buffers_hit": 787
+     },
+     {
+      "node": "Index Only Scan using orders_created_status_idx on orders",
+      "buffers_hit": 787
+     }
+    ],
+    "est_cost": 5498.73,
+    "execution_ms": 3.942,
+    "buffers_hit": 787,
+    "index_searches": [],
+    "plain_ms": [
+     4.804,
+     4.291,
+     4.242,
+     4.772,
+     4.503,
+     4.294,
+     4.375
+    ],
+    "plain_ms_median": 4.375
+   },
+   "eq_range_30d": {
+    "kept_indexes": [
+     "orders_created_status_idx"
+    ],
+    "settings": "",
+    "sql": "SELECT count(*), sum(amount_cents) FROM orders WHERE status = 'failed' AND created_at >= '2026-11-14' AND created_at < '2026-12-14'",
+    "plan": "                                                                                          QUERY PLAN                                                                                          \n----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------\n Aggregate  (cost=50488.91..50488.92 rows=1 width=16) (actual time=22.134..22.135 rows=1 loops=1)\n   Buffers: shared hit=9762\n   ->  Index Scan using orders_created_status_idx on orders  (cost=0.43..50406.28 rows=16527 width=4) (actual time=0.009..21.536 rows=17280 loops=1)\n         Index Cond: ((created_at >= '2026-11-14 00:00:00+00'::timestamp with time zone) AND (created_at < '2026-12-14 00:00:00+00'::timestamp with time zone) AND (status = 'failed'::text))\n         Buffers: shared hit=9762\n Planning:\n   Buffers: shared hit=4\n Planning Time: 0.057 ms\n Execution Time: 22.146 ms\n(9 rows)\n",
+    "nodes": [
+     {
+      "node": "Aggregate",
+      "buffers_hit": 9762
+     },
+     {
+      "node": "Index Scan using orders_created_status_idx on orders",
+      "buffers_hit": 9762
+     }
+    ],
+    "est_cost": 50488.92,
+    "execution_ms": 22.146,
+    "buffers_hit": 9762,
+    "index_searches": [],
+    "plain_ms": [
+     25.126,
+     22.451,
+     22.854,
+     22.745,
+     22.826,
+     22.534,
+     22.775
+    ],
+    "plain_ms_median": 22.775
+   },
+   "eq_range_90d": {
+    "kept_indexes": [
+     "orders_created_status_idx"
+    ],
+    "settings": "",
+    "sql": "SELECT count(*), sum(amount_cents) FROM orders WHERE status = 'failed' AND created_at >= '2026-09-15' AND created_at < '2026-12-14'",
+    "plan": "                                                                                          QUERY PLAN                                                                                          \n----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------\n Aggregate  (cost=139467.07..139467.08 rows=1 width=16) (actual time=69.673..69.673 rows=1 loops=1)\n   Buffers: shared hit=29277\n   ->  Index Scan using orders_created_status_idx on orders  (cost=0.43..139217.00 rows=50013 width=4) (actual time=0.013..67.812 rows=51840 loops=1)\n         Index Cond: ((created_at >= '2026-09-15 00:00:00+00'::timestamp with time zone) AND (created_at < '2026-12-14 00:00:00+00'::timestamp with time zone) AND (status = 'failed'::text))\n         Buffers: shared hit=29277\n Planning:\n   Buffers: shared hit=4\n Planning Time: 0.057 ms\n Execution Time: 69.684 ms\n(9 rows)\n",
+    "nodes": [
+     {
+      "node": "Aggregate",
+      "buffers_hit": 29277
+     },
+     {
+      "node": "Index Scan using orders_created_status_idx on orders",
+      "buffers_hit": 29277
+     }
+    ],
+    "est_cost": 139467.08,
+    "execution_ms": 69.684,
+    "buffers_hit": 29277,
+    "index_searches": [],
+    "plain_ms": [
+     77.714,
+     64.945,
+     67.851,
+     68.431,
+     66.102,
+     66.088,
+     67.661
+    ],
+    "plain_ms_median": 67.661
+   },
+   "eq": {
+    "kept_indexes": [
+     "orders_created_status_idx"
+    ],
+    "settings": "",
+    "sql": "SELECT count(*), sum(amount_cents) FROM orders WHERE status = 'pending'",
+    "plan": "                                                     QUERY PLAN                                                     \n--------------------------------------------------------------------------------------------------------------------\n Aggregate  (cost=199121.56..199121.57 rows=1 width=16) (actual time=368.530..368.530 rows=1 loops=1)\n   Buffers: shared hit=74075\n   ->  Seq Scan on orders  (cost=0.00..199076.56 rows=9000 width=4) (actual time=0.043..368.028 rows=10000 loops=1)\n         Filter: (status = 'pending'::text)\n         Rows Removed by Filter: 9990000\n         Buffers: shared hit=74075\n Planning Time: 0.045 ms\n Execution Time: 368.542 ms\n(8 rows)\n",
+    "nodes": [
+     {
+      "node": "Aggregate",
+      "buffers_hit": 74075
+     },
+     {
+      "node": "Seq Scan on orders",
+      "buffers_hit": 74075
+     }
+    ],
+    "est_cost": 199121.57,
+    "execution_ms": 368.542,
+    "buffers_hit": 74075,
+    "index_searches": [],
+    "plain_ms": [
+     389.952,
+     376.122,
+     380.946,
+     369.342,
+     364.884,
+     374.135,
+     373.43
+    ],
+    "plain_ms_median": 374.135
+   },
+   "range": {
+    "kept_indexes": [
+     "orders_created_status_idx"
+    ],
+    "settings": "",
+    "sql": "SELECT count(*), sum(amount_cents) FROM orders WHERE created_at >= '2026-12-13' AND created_at < '2026-12-14'",
+    "plan": "                                                                           QUERY PLAN                                                                           \n----------------------------------------------------------------------------------------------------------------------------------------------------------------\n Aggregate  (cost=44460.68..44460.69 rows=1 width=16) (actual time=2.556..2.556 rows=1 loops=1)\n   Buffers: shared hit=329\n   ->  Index Scan using orders_created_status_idx on orders  (cost=0.43..44312.86 rows=29565 width=4) (actual time=0.005..1.619 rows=28800 loops=1)\n         Index Cond: ((created_at >= '2026-12-13 00:00:00+00'::timestamp with time zone) AND (created_at < '2026-12-14 00:00:00+00'::timestamp with time zone))\n         Buffers: shared hit=329\n Planning:\n   Buffers: shared hit=8\n Planning Time: 0.094 ms\n Execution Time: 2.569 ms\n(9 rows)\n",
+    "nodes": [
+     {
+      "node": "Aggregate",
+      "buffers_hit": 329
+     },
+     {
+      "node": "Index Scan using orders_created_status_idx on orders",
+      "buffers_hit": 329
+     }
+    ],
+    "est_cost": 44460.69,
+    "execution_ms": 2.569,
+    "buffers_hit": 329,
+    "index_searches": [],
+    "plain_ms": [
+     2.231,
+     2.249,
+     2.425,
+     2.876,
+     2.426,
+     2.387,
+     2.21
+    ],
+    "plain_ms_median": 2.387
+   },
+   "order": {
+    "kept_indexes": [
+     "orders_created_status_idx"
+    ],
+    "settings": "",
+    "sql": "SELECT id, amount_cents, created_at FROM orders WHERE status = 'failed' ORDER BY created_at DESC LIMIT 50",
+    "plan": "                                                                         QUERY PLAN                                                                          \n-------------------------------------------------------------------------------------------------------------------------------------------------------------\n Limit  (cost=0.43..94.90 rows=50 width=20) (actual time=0.009..0.073 rows=50 loops=1)\n   Buffers: shared hit=39\n   ->  Index Scan Backward using orders_created_status_idx on orders  (cost=0.43..363371.23 rows=192336 width=20) (actual time=0.009..0.070 rows=50 loops=1)\n         Index Cond: (status = 'failed'::text)\n         Buffers: shared hit=39\n Planning Time: 0.033 ms\n Execution Time: 0.092 ms\n(7 rows)\n",
+    "nodes": [
+     {
+      "node": "Limit",
+      "buffers_hit": 39
+     },
+     {
+      "node": "Index Scan Backward using orders_created_status_idx on orders",
+      "buffers_hit": 39
+     }
+    ],
+    "est_cost": 94.9,
+    "execution_ms": 0.092,
+    "buffers_hit": 39,
+    "index_searches": [],
+    "plain_ms": [
+     0.239,
+     0.298,
+     0.259,
+     0.222,
+     0.211,
+     0.275,
+     0.224
+    ],
+    "plain_ms_median": 0.239
+   },
+   "order_in": {
+    "kept_indexes": [
+     "orders_created_status_idx"
+    ],
+    "settings": "",
+    "sql": "SELECT id, amount_cents, created_at FROM orders WHERE status IN ('failed', 'pending') ORDER BY created_at DESC LIMIT 50",
+    "plan": "                                                                         QUERY PLAN                                                                          \n-------------------------------------------------------------------------------------------------------------------------------------------------------------\n Limit  (cost=0.43..90.71 rows=50 width=20) (actual time=0.045..0.621 rows=50 loops=1)\n   Buffers: shared hit=39\n   ->  Index Scan Backward using orders_created_status_idx on orders  (cost=0.43..363498.92 rows=201336 width=20) (actual time=0.045..0.619 rows=50 loops=1)\n         Index Cond: (status = ANY ('{failed,pending}'::text[]))\n         Buffers: shared hit=39\n Planning Time: 0.037 ms\n Execution Time: 0.627 ms\n(7 rows)\n",
+    "nodes": [
+     {
+      "node": "Limit",
+      "buffers_hit": 39
+     },
+     {
+      "node": "Index Scan Backward using orders_created_status_idx on orders",
+      "buffers_hit": 39
+     }
+    ],
+    "est_cost": 90.71,
+    "execution_ms": 0.627,
+    "buffers_hit": 39,
+    "index_searches": [],
+    "plain_ms": [
+     0.73,
+     0.884,
+     0.723,
+     0.811,
+     0.724,
+     0.864,
+     0.825
+    ],
+    "plain_ms_median": 0.811
+   }
+  },
+  "created_status_forced": {
+   "eq": {
+    "kept_indexes": [
+     "orders_created_status_idx"
+    ],
+    "settings": "SET LOCAL enable_seqscan = off;",
+    "sql": "SELECT count(*), sum(amount_cents) FROM orders WHERE status = 'pending'",
+    "plan": "                                                                      QUERY PLAN                                                                      \n------------------------------------------------------------------------------------------------------------------------------------------------------\n Aggregate  (cost=246036.50..246036.51 rows=1 width=16) (actual time=165.440..165.441 rows=1 loops=1)\n   Buffers: shared hit=48866\n   ->  Index Scan using orders_created_status_idx on orders  (cost=0.43..245991.50 rows=9000 width=4) (actual time=0.028..164.961 rows=10000 loops=1)\n         Index Cond: (status = 'pending'::text)\n         Buffers: shared hit=48866\n Planning Time: 0.039 ms\n Execution Time: 165.452 ms\n(7 rows)\n",
+    "nodes": [
+     {
+      "node": "Aggregate",
+      "buffers_hit": 48866
+     },
+     {
+      "node": "Index Scan using orders_created_status_idx on orders",
+      "buffers_hit": 48866
+     }
+    ],
+    "est_cost": 246036.51,
+    "execution_ms": 165.452,
+    "buffers_hit": 48866,
+    "index_searches": [],
+    "plain_ms": [
+     166.233,
+     162.493,
+     169.228,
+     176.154,
+     160.095,
+     160.026,
+     160.394
+    ],
+    "plain_ms_median": 162.493
+   }
+  },
+  "two_single": {
+   "eq_range": {
+    "kept_indexes": [
+     "orders_status_idx",
+     "orders_created_idx"
+    ],
+    "settings": "",
+    "sql": "SELECT count(*), sum(amount_cents) FROM orders WHERE status = 'failed' AND created_at >= '2026-12-07' AND created_at < '2026-12-14'",
+    "plan": "                                                                           QUERY PLAN                                                                           \n----------------------------------------------------------------------------------------------------------------------------------------------------------------\n Aggregate  (cost=7949.70..7949.71 rows=1 width=16) (actual time=14.127..14.127 rows=1 loops=1)\n   Buffers: shared hit=2047\n   ->  Index Scan using orders_created_idx on orders  (cost=0.43..7931.05 rows=3729 width=4) (actual time=0.014..13.994 rows=4031 loops=1)\n         Index Cond: ((created_at >= '2026-12-07 00:00:00+00'::timestamp with time zone) AND (created_at < '2026-12-14 00:00:00+00'::timestamp with time zone))\n         Filter: (status = 'failed'::text)\n         Rows Removed by Filter: 197569\n         Buffers: shared hit=2047\n Planning:\n   Buffers: shared hit=4\n Planning Time: 0.060 ms\n Execution Time: 14.138 ms\n(11 rows)\n",
+    "nodes": [
+     {
+      "node": "Aggregate",
+      "buffers_hit": 2047
+     },
+     {
+      "node": "Index Scan using orders_created_idx on orders",
+      "buffers_hit": 2047
+     }
+    ],
+    "est_cost": 7949.71,
+    "execution_ms": 14.138,
+    "buffers_hit": 2047,
+    "index_searches": [],
+    "plain_ms": [
+     14.465,
+     14.037,
+     13.939,
+     14.814,
+     13.935,
+     14.138,
+     13.953
+    ],
+    "plain_ms_median": 14.037
+   },
+   "eq_range_count": {
+    "kept_indexes": [
+     "orders_status_idx",
+     "orders_created_idx"
+    ],
+    "settings": "",
+    "sql": "SELECT count(*) FROM orders WHERE status = 'failed' AND created_at >= '2026-12-07' AND created_at < '2026-12-14'",
+    "plan": "                                                                           QUERY PLAN                                                                           \n----------------------------------------------------------------------------------------------------------------------------------------------------------------\n Aggregate  (cost=7940.37..7940.38 rows=1 width=8) (actual time=14.028..14.028 rows=1 loops=1)\n   Buffers: shared hit=2047\n   ->  Index Scan using orders_created_idx on orders  (cost=0.43..7931.05 rows=3729 width=0) (actual time=0.016..13.928 rows=4031 loops=1)\n         Index Cond: ((created_at >= '2026-12-07 00:00:00+00'::timestamp with time zone) AND (created_at < '2026-12-14 00:00:00+00'::timestamp with time zone))\n         Filter: (status = 'failed'::text)\n         Rows Removed by Filter: 197569\n         Buffers: shared hit=2047\n Planning:\n   Buffers: shared hit=4\n Planning Time: 0.066 ms\n Execution Time: 14.040 ms\n(11 rows)\n",
+    "nodes": [
+     {
+      "node": "Aggregate",
+      "buffers_hit": 2047
+     },
+     {
+      "node": "Index Scan using orders_created_idx on orders",
+      "buffers_hit": 2047
+     }
+    ],
+    "est_cost": 7940.38,
+    "execution_ms": 14.04,
+    "buffers_hit": 2047,
+    "index_searches": [],
+    "plain_ms": [
+     14.38,
+     14.066,
+     13.774,
+     14.262,
+     14.215,
+     13.769,
+     13.981
+    ],
+    "plain_ms_median": 14.066
+   },
+   "eq_range_30d": {
+    "kept_indexes": [
+     "orders_status_idx",
+     "orders_created_idx"
+    ],
+    "settings": "",
+    "sql": "SELECT count(*), sum(amount_cents) FROM orders WHERE status = 'failed' AND created_at >= '2026-11-14' AND created_at < '2026-12-14'",
+    "plan": "                                                                           QUERY PLAN                                                                           \n----------------------------------------------------------------------------------------------------------------------------------------------------------------\n Aggregate  (cost=35213.78..35213.79 rows=1 width=16) (actual time=64.976..64.976 rows=1 loops=1)\n   Buffers: shared hit=8764\n   ->  Index Scan using orders_created_idx on orders  (cost=0.43..35131.14 rows=16527 width=4) (actual time=0.012..64.395 rows=17280 loops=1)\n         Index Cond: ((created_at >= '2026-11-14 00:00:00+00'::timestamp with time zone) AND (created_at < '2026-12-14 00:00:00+00'::timestamp with time zone))\n         Filter: (status = 'failed'::text)\n         Rows Removed by Filter: 846720\n         Buffers: shared hit=8764\n Planning:\n   Buffers: shared hit=4\n Planning Time: 0.064 ms\n Execution Time: 64.987 ms\n(11 rows)\n",
+    "nodes": [
+     {
+      "node": "Aggregate",
+      "buffers_hit": 8764
+     },
+     {
+      "node": "Index Scan using orders_created_idx on orders",
+      "buffers_hit": 8764
+     }
+    ],
+    "est_cost": 35213.79,
+    "execution_ms": 64.987,
+    "buffers_hit": 8764,
+    "index_searches": [],
+    "plain_ms": [
+     59.862,
+     63.051,
+     59.043,
+     59.562,
+     59.078,
+     60.226,
+     58.497
+    ],
+    "plain_ms_median": 59.562
+   },
+   "eq_range_90d": {
+    "kept_indexes": [
+     "orders_status_idx",
+     "orders_created_idx"
+    ],
+    "settings": "",
+    "sql": "SELECT count(*), sum(amount_cents) FROM orders WHERE status = 'failed' AND created_at >= '2026-09-15' AND created_at < '2026-12-14'",
+    "plan": "                                                                         QUERY PLAN                                                                         \n------------------------------------------------------------------------------------------------------------------------------------------------------------\n Aggregate  (cost=80797.67..80797.68 rows=1 width=16) (actual time=61.283..61.283 rows=1 loops=1)\n   Buffers: shared hit=74245\n   ->  Index Scan using orders_status_idx on orders  (cost=0.43..80547.61 rows=50013 width=4) (actual time=43.504..59.998 rows=51840 loops=1)\n         Index Cond: (status = 'failed'::text)\n         Filter: ((created_at >= '2026-09-15 00:00:00+00'::timestamp with time zone) AND (created_at < '2026-12-14 00:00:00+00'::timestamp with time zone))\n         Rows Removed by Filter: 148160\n         Buffers: shared hit=74245\n Planning:\n   Buffers: shared hit=4\n Planning Time: 0.066 ms\n Execution Time: 61.294 ms\n(11 rows)\n",
+    "nodes": [
+     {
+      "node": "Aggregate",
+      "buffers_hit": 74245
+     },
+     {
+      "node": "Index Scan using orders_status_idx on orders",
+      "buffers_hit": 74245
+     }
+    ],
+    "est_cost": 80797.68,
+    "execution_ms": 61.294,
+    "buffers_hit": 74245,
+    "index_searches": [],
+    "plain_ms": [
+     58.826,
+     57.352,
+     56.626,
+     55.955,
+     59.0,
+     55.816,
+     56.476
+    ],
+    "plain_ms_median": 56.626
+   },
+   "eq": {
+    "kept_indexes": [
+     "orders_status_idx",
+     "orders_created_idx"
+    ],
+    "settings": "",
+    "sql": "SELECT count(*), sum(amount_cents) FROM orders WHERE status = 'pending'",
+    "plan": "                                                                QUERY PLAN                                                                \n------------------------------------------------------------------------------------------------------------------------------------------\n Aggregate  (cost=8820.86..8820.87 rows=1 width=16) (actual time=6.105..6.106 rows=1 loops=1)\n   Buffers: shared hit=10011\n   ->  Index Scan using orders_status_idx on orders  (cost=0.43..8775.86 rows=9000 width=4) (actual time=0.014..5.695 rows=10000 loops=1)\n         Index Cond: (status = 'pending'::text)\n         Buffers: shared hit=10011\n Planning Time: 0.036 ms\n Execution Time: 6.116 ms\n(7 rows)\n",
+    "nodes": [
+     {
+      "node": "Aggregate",
+      "buffers_hit": 10011
+     },
+     {
+      "node": "Index Scan using orders_status_idx on orders",
+      "buffers_hit": 10011
+     }
+    ],
+    "est_cost": 8820.87,
+    "execution_ms": 6.116,
+    "buffers_hit": 10011,
+    "index_searches": [],
+    "plain_ms": [
+     5.884,
+     6.764,
+     6.027,
+     6.958,
+     6.545,
+     6.492,
+     6.026
+    ],
+    "plain_ms_median": 6.492
+   },
+   "range": {
+    "kept_indexes": [
+     "orders_status_idx",
+     "orders_created_idx"
+    ],
+    "settings": "",
+    "sql": "SELECT count(*), sum(amount_cents) FROM orders WHERE created_at >= '2026-12-13' AND created_at < '2026-12-14'",
+    "plan": "                                                                           QUERY PLAN                                                                           \n----------------------------------------------------------------------------------------------------------------------------------------------------------------\n Aggregate  (cost=1289.56..1289.57 rows=1 width=16) (actual time=2.592..2.593 rows=1 loops=1)\n   Buffers: shared hit=295\n   ->  Index Scan using orders_created_idx on orders  (cost=0.43..1141.73 rows=29565 width=4) (actual time=0.022..1.629 rows=28800 loops=1)\n         Index Cond: ((created_at >= '2026-12-13 00:00:00+00'::timestamp with time zone) AND (created_at < '2026-12-14 00:00:00+00'::timestamp with time zone))\n         Buffers: shared hit=295\n Planning:\n   Buffers: shared hit=8\n Planning Time: 0.061 ms\n Execution Time: 2.607 ms\n(9 rows)\n",
+    "nodes": [
+     {
+      "node": "Aggregate",
+      "buffers_hit": 295
+     },
+     {
+      "node": "Index Scan using orders_created_idx on orders",
+      "buffers_hit": 295
+     }
+    ],
+    "est_cost": 1289.57,
+    "execution_ms": 2.607,
+    "buffers_hit": 295,
+    "index_searches": [],
+    "plain_ms": [
+     2.167,
+     2.168,
+     2.44,
+     2.452,
+     2.33,
+     2.235,
+     2.221
+    ],
+    "plain_ms_median": 2.235
+   },
+   "order": {
+    "kept_indexes": [
+     "orders_status_idx",
+     "orders_created_idx"
+    ],
+    "settings": "",
+    "sql": "SELECT id, amount_cents, created_at FROM orders WHERE status = 'failed' ORDER BY created_at DESC LIMIT 50",
+    "plan": "                                                                      QUERY PLAN                                                                      \n------------------------------------------------------------------------------------------------------------------------------------------------------\n Limit  (cost=0.43..93.70 rows=50 width=20) (actual time=0.005..0.158 rows=50 loops=1)\n   Buffers: shared hit=36\n   ->  Index Scan Backward using orders_created_idx on orders  (cost=0.43..358768.62 rows=192336 width=20) (actual time=0.005..0.156 rows=50 loops=1)\n         Filter: (status = 'failed'::text)\n         Rows Removed by Filter: 2382\n         Buffers: shared hit=36\n Planning Time: 0.019 ms\n Execution Time: 0.163 ms\n(8 rows)\n",
+    "nodes": [
+     {
+      "node": "Limit",
+      "buffers_hit": 36
+     },
+     {
+      "node": "Index Scan Backward using orders_created_idx on orders",
+      "buffers_hit": 36
+     }
+    ],
+    "est_cost": 93.7,
+    "execution_ms": 0.163,
+    "buffers_hit": 36,
+    "index_searches": [],
+    "plain_ms": [
+     0.292,
+     0.356,
+     0.38,
+     0.392,
+     0.315,
+     0.311,
+     0.378
+    ],
+    "plain_ms_median": 0.356
+   },
+   "order_in": {
+    "kept_indexes": [
+     "orders_status_idx",
+     "orders_created_idx"
+    ],
+    "settings": "",
+    "sql": "SELECT id, amount_cents, created_at FROM orders WHERE status IN ('failed', 'pending') ORDER BY created_at DESC LIMIT 50",
+    "plan": "                                                                      QUERY PLAN                                                                      \n------------------------------------------------------------------------------------------------------------------------------------------------------\n Limit  (cost=0.43..89.53 rows=50 width=20) (actual time=0.002..0.187 rows=50 loops=1)\n   Buffers: shared hit=33\n   ->  Index Scan Backward using orders_created_idx on orders  (cost=0.43..358768.62 rows=201336 width=20) (actual time=0.002..0.186 rows=50 loops=1)\n         Filter: (status = ANY ('{failed,pending}'::text[]))\n         Rows Removed by Filter: 2223\n         Buffers: shared hit=33\n Planning Time: 0.012 ms\n Execution Time: 0.191 ms\n(8 rows)\n",
+    "nodes": [
+     {
+      "node": "Limit",
+      "buffers_hit": 33
+     },
+     {
+      "node": "Index Scan Backward using orders_created_idx on orders",
+      "buffers_hit": 33
+     }
+    ],
+    "est_cost": 89.53,
+    "execution_ms": 0.191,
+    "buffers_hit": 33,
+    "index_searches": [],
+    "plain_ms": [
+     0.272,
+     0.321,
+     0.343,
+     0.535,
+     0.35,
+     0.301,
+     0.323
+    ],
+    "plain_ms_median": 0.323
+   }
+  },
+  "two_single_bitmap": {
+   "eq_range": {
+    "kept_indexes": [
+     "orders_status_idx",
+     "orders_created_idx"
+    ],
+    "settings": "SET LOCAL enable_indexscan = off;",
+    "sql": "SELECT count(*), sum(amount_cents) FROM orders WHERE status = 'failed' AND created_at >= '2026-12-07' AND created_at < '2026-12-14'",
+    "plan": "                                                                                           QUERY PLAN                                                                                           \n------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------\n Aggregate  (cost=18381.66..18381.67 rows=1 width=16) (actual time=12.744..12.745 rows=1 loops=1)\n   Buffers: shared hit=2218\n   ->  Bitmap Heap Scan on orders  (cost=6164.44..18363.02 rows=3729 width=4) (actual time=11.672..12.582 rows=4031 loops=1)\n         Recheck Cond: ((status = 'failed'::text) AND (created_at >= '2026-12-07 00:00:00+00'::timestamp with time zone) AND (created_at < '2026-12-14 00:00:00+00'::timestamp with time zone))\n         Heap Blocks: exact=1494\n         Buffers: shared hit=2218\n         ->  BitmapAnd  (cost=6164.44..6164.44 rows=3729 width=0) (actual time=11.480..11.480 rows=0 loops=1)\n               Buffers: shared hit=724\n               ->  Bitmap Index Scan on orders_status_idx  (cost=0.00..2094.95 rows=192336 width=0) (actual time=6.009..6.009 rows=200000 loops=1)\n                     Index Cond: (status = 'failed'::text)\n                     Buffers: shared hit=171\n               ->  Bitmap Index Scan on orders_created_idx  (cost=0.00..4067.38 rows=193894 width=0) (actual time=3.681..3.681 rows=201600 loops=1)\n                     Index Cond: ((created_at >= '2026-12-07 00:00:00+00'::timestamp with time zone) AND (created_at < '2026-12-14 00:00:00+00'::timestamp with time zone))\n                     Buffers: shared hit=553\n Planning:\n   Buffers: shared hit=4\n Planning Time: 0.128 ms\n Execution Time: 12.775 ms\n(18 rows)\n",
+    "nodes": [
+     {
+      "node": "Aggregate",
+      "buffers_hit": 2218
+     },
+     {
+      "node": "Bitmap Heap Scan on orders",
+      "buffers_hit": 2218
+     },
+     {
+      "node": "BitmapAnd",
+      "buffers_hit": 724
+     },
+     {
+      "node": "Bitmap Index Scan on orders_status_idx",
+      "buffers_hit": 171
+     },
+     {
+      "node": "Bitmap Index Scan on orders_created_idx",
+      "buffers_hit": 553
+     }
+    ],
+    "est_cost": 18381.67,
+    "execution_ms": 12.775,
+    "buffers_hit": 2218,
+    "index_searches": [],
+    "plain_ms": [
+     12.554,
+     12.717,
+     12.877,
+     12.605,
+     12.952,
+     12.513,
+     12.97
+    ],
+    "plain_ms_median": 12.717
+   },
+   "eq_range_30d": {
+    "kept_indexes": [
+     "orders_status_idx",
+     "orders_created_idx"
+    ],
+    "settings": "SET LOCAL enable_indexscan = off;",
+    "sql": "SELECT count(*), sum(amount_cents) FROM orders WHERE status = 'failed' AND created_at >= '2026-11-14' AND created_at < '2026-12-14'",
+    "plan": "                                                                                           QUERY PLAN                                                                                           \n------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------\n Aggregate  (cost=59987.34..59987.35 rows=1 width=16) (actual time=27.661..27.662 rows=1 loops=1)\n   Buffers: shared hit=8935\n   ->  Bitmap Heap Scan on orders  (cost=20124.66..59904.71 rows=16527 width=4) (actual time=23.283..26.985 rows=17280 loops=1)\n         Recheck Cond: ((status = 'failed'::text) AND (created_at >= '2026-11-14 00:00:00+00'::timestamp with time zone) AND (created_at < '2026-12-14 00:00:00+00'::timestamp with time zone))\n         Heap Blocks: exact=6401\n         Buffers: shared hit=8935\n         ->  BitmapAnd  (cost=20124.66..20124.66 rows=16527 width=0) (actual time=22.739..22.740 rows=0 loops=1)\n               Buffers: shared hit=2534\n               ->  Bitmap Index Scan on orders_status_idx  (cost=0.00..2094.95 rows=192336 width=0) (actual time=5.625..5.625 rows=200000 loops=1)\n                     Index Cond: (status = 'failed'::text)\n                     Buffers: shared hit=171\n               ->  Bitmap Index Scan on orders_created_idx  (cost=0.00..18021.19 rows=859276 width=0) (actual time=15.053..15.053 rows=864000 loops=1)\n                     Index Cond: ((created_at >= '2026-11-14 00:00:00+00'::timestamp with time zone) AND (created_at < '2026-12-14 00:00:00+00'::timestamp with time zone))\n                     Buffers: shared hit=2363\n Planning:\n   Buffers: shared hit=4\n Planning Time: 0.066 ms\n Execution Time: 27.677 ms\n(18 rows)\n",
+    "nodes": [
+     {
+      "node": "Aggregate",
+      "buffers_hit": 8935
+     },
+     {
+      "node": "Bitmap Heap Scan on orders",
+      "buffers_hit": 8935
+     },
+     {
+      "node": "BitmapAnd",
+      "buffers_hit": 2534
+     },
+     {
+      "node": "Bitmap Index Scan on orders_status_idx",
+      "buffers_hit": 171
+     },
+     {
+      "node": "Bitmap Index Scan on orders_created_idx",
+      "buffers_hit": 2363
+     }
+    ],
+    "est_cost": 59987.35,
+    "execution_ms": 27.677,
+    "buffers_hit": 8935,
+    "index_searches": [],
+    "plain_ms": [
+     28.517,
+     28.88,
+     28.599,
+     29.615,
+     27.947,
+     28.684,
+     28.309
+    ],
+    "plain_ms_median": 28.599
+   },
+   "eq_range_90d": {
+    "kept_indexes": [
+     "orders_status_idx",
+     "orders_created_idx"
+    ],
+    "settings": "SET LOCAL enable_indexscan = off;",
+    "sql": "SELECT count(*), sum(amount_cents) FROM orders WHERE status = 'failed' AND created_at >= '2026-09-15' AND created_at < '2026-12-14'",
+    "plan": "                                                                                           QUERY PLAN                                                                                           \n------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------\n Aggregate  (cost=127641.08..127641.09 rows=1 width=16) (actual time=107.675..107.675 rows=1 loops=1)\n   Buffers: shared hit=26457\n   ->  Bitmap Heap Scan on orders  (cost=56647.70..127391.01 rows=50013 width=4) (actual time=52.341..105.805 rows=51840 loops=1)\n         Recheck Cond: ((status = 'failed'::text) AND (created_at >= '2026-09-15 00:00:00+00'::timestamp with time zone) AND (created_at < '2026-12-14 00:00:00+00'::timestamp with time zone))\n         Rows Removed by Index Recheck: 713609\n         Heap Blocks: exact=13807 lossy=5394\n         Buffers: shared hit=26457\n         ->  BitmapAnd  (cost=56647.70..56647.70 rows=50013 width=0) (actual time=51.154..51.154 rows=0 loops=1)\n               Buffers: shared hit=7256\n               ->  Bitmap Index Scan on orders_status_idx  (cost=0.00..2094.95 rows=192336 width=0) (actual time=5.459..5.459 rows=200000 loops=1)\n                     Index Cond: (status = 'failed'::text)\n                     Buffers: shared hit=171\n               ->  Bitmap Index Scan on orders_created_idx  (cost=0.00..54527.49 rows=2600305 width=0) (actual time=43.800..43.800 rows=2592000 loops=1)\n                     Index Cond: ((created_at >= '2026-09-15 00:00:00+00'::timestamp with time zone) AND (created_at < '2026-12-14 00:00:00+00'::timestamp with time zone))\n                     Buffers: shared hit=7085\n Planning:\n   Buffers: shared hit=4\n Planning Time: 0.065 ms\n Execution Time: 107.691 ms\n(19 rows)\n",
+    "nodes": [
+     {
+      "node": "Aggregate",
+      "buffers_hit": 26457
+     },
+     {
+      "node": "Bitmap Heap Scan on orders",
+      "buffers_hit": 26457
+     },
+     {
+      "node": "BitmapAnd",
+      "buffers_hit": 7256
+     },
+     {
+      "node": "Bitmap Index Scan on orders_status_idx",
+      "buffers_hit": 171
+     },
+     {
+      "node": "Bitmap Index Scan on orders_created_idx",
+      "buffers_hit": 7085
+     }
+    ],
+    "est_cost": 127641.09,
+    "execution_ms": 107.691,
+    "buffers_hit": 26457,
+    "index_searches": [],
+    "plain_ms": [
+     107.313,
+     110.656,
+     109.561,
+     108.878,
+     109.262,
+     108.808,
+     111.017
+    ],
+    "plain_ms_median": 109.262
+   }
+  },
+  "skip_4": {
+   "range": {
+    "kept_indexes": [
+     "orders_status_created_idx"
+    ],
+    "settings": "",
+    "sql": "SELECT count(*), sum(amount_cents) FROM orders WHERE created_at >= '2026-12-13' AND created_at < '2026-12-14'",
+    "plan": "                                                                         QUERY PLAN                                                                         \n------------------------------------------------------------------------------------------------------------------------------------------------------------\n Aggregate  (cost=224225.26..224225.27 rows=1 width=16) (actual time=379.834..379.834 rows=1 loops=1)\n   Buffers: shared hit=74075\n   ->  Seq Scan on orders  (cost=0.00..224076.88 rows=29677 width=4) (actual time=377.254..379.161 rows=28800 loops=1)\n         Filter: ((created_at >= '2026-12-13 00:00:00+00'::timestamp with time zone) AND (created_at < '2026-12-14 00:00:00+00'::timestamp with time zone))\n         Rows Removed by Filter: 9971200\n         Buffers: shared hit=74075\n Planning Time: 0.043 ms\n Execution Time: 379.846 ms\n(8 rows)\n",
+    "nodes": [
+     {
+      "node": "Aggregate",
+      "buffers_hit": 74075
+     },
+     {
+      "node": "Seq Scan on orders",
+      "buffers_hit": 74075
+     }
+    ],
+    "est_cost": 224225.27,
+    "execution_ms": 379.846,
+    "buffers_hit": 74075,
+    "index_searches": [],
+    "plain_ms": [
+     386.498,
+     381.325,
+     389.952,
+     387.011,
+     389.126,
+     409.636,
+     403.242
+    ],
+    "plain_ms_median": 389.126
+   }
+  },
+  "skip_4_forced": {
+   "range": {
+    "kept_indexes": [
+     "orders_status_created_idx"
+    ],
+    "settings": "SET LOCAL enable_seqscan = off;",
+    "sql": "SELECT count(*), sum(amount_cents) FROM orders WHERE created_at >= '2026-12-13' AND created_at < '2026-12-14'",
+    "plan": "                                                                           QUERY PLAN                                                                           \n----------------------------------------------------------------------------------------------------------------------------------------------------------------\n Aggregate  (cost=314032.84..314032.85 rows=1 width=16) (actual time=175.560..175.560 rows=1 loops=1)\n   Buffers: shared hit=39535\n   ->  Index Scan using orders_status_created_idx on orders  (cost=0.43..313884.46 rows=29677 width=4) (actual time=3.520..174.462 rows=28800 loops=1)\n         Index Cond: ((created_at >= '2026-12-13 00:00:00+00'::timestamp with time zone) AND (created_at < '2026-12-14 00:00:00+00'::timestamp with time zone))\n         Buffers: shared hit=39535\n Planning Time: 0.047 ms\n Execution Time: 175.572 ms\n(7 rows)\n",
+    "nodes": [
+     {
+      "node": "Aggregate",
+      "buffers_hit": 39535
+     },
+     {
+      "node": "Index Scan using orders_status_created_idx on orders",
+      "buffers_hit": 39535
+     }
+    ],
+    "est_cost": 314032.85,
+    "execution_ms": 175.572,
+    "buffers_hit": 39535,
+    "index_searches": [],
+    "plain_ms": [
+     155.101,
+     157.708,
+     155.56,
+     150.231,
+     151.602,
+     151.124,
+     151.418
+    ],
+    "plain_ms_median": 151.602
+   }
+  },
+  "skip_100": {
+   "range": {
+    "kept_indexes": [
+     "orders_c100_created_idx"
+    ],
+    "settings": "",
+    "sql": "SELECT count(*), sum(amount_cents) FROM orders WHERE created_at >= '2026-12-13' AND created_at < '2026-12-14'",
+    "plan": "                                                                         QUERY PLAN                                                                         \n------------------------------------------------------------------------------------------------------------------------------------------------------------\n Aggregate  (cost=224225.26..224225.27 rows=1 width=16) (actual time=383.847..383.847 rows=1 loops=1)\n   Buffers: shared hit=74075\n   ->  Seq Scan on orders  (cost=0.00..224076.88 rows=29677 width=4) (actual time=381.111..383.135 rows=28800 loops=1)\n         Filter: ((created_at >= '2026-12-13 00:00:00+00'::timestamp with time zone) AND (created_at < '2026-12-14 00:00:00+00'::timestamp with time zone))\n         Rows Removed by Filter: 9971200\n         Buffers: shared hit=74075\n Planning Time: 0.053 ms\n Execution Time: 383.865 ms\n(8 rows)\n",
+    "nodes": [
+     {
+      "node": "Aggregate",
+      "buffers_hit": 74075
+     },
+     {
+      "node": "Seq Scan on orders",
+      "buffers_hit": 74075
+     }
+    ],
+    "est_cost": 224225.27,
+    "execution_ms": 383.865,
+    "buffers_hit": 74075,
+    "index_searches": [],
+    "plain_ms": [
+     384.812,
+     384.741,
+     381.956,
+     382.801,
+     386.701,
+     386.308,
+     380.857
+    ],
+    "plain_ms_median": 384.741
+   }
+  },
+  "skip_100_forced": {
+   "range": {
+    "kept_indexes": [
+     "orders_c100_created_idx"
+    ],
+    "settings": "SET LOCAL enable_seqscan = off;",
+    "sql": "SELECT count(*), sum(amount_cents) FROM orders WHERE created_at >= '2026-12-13' AND created_at < '2026-12-14'",
+    "plan": "                                                                              QUERY PLAN                                                                              \n----------------------------------------------------------------------------------------------------------------------------------------------------------------------\n Aggregate  (cost=310672.79..310672.80 rows=1 width=16) (actual time=105.866..105.867 rows=1 loops=1)\n   Buffers: shared hit=38531\n   ->  Bitmap Heap Scan on orders  (cost=254033.10..310524.41 rows=29677 width=4) (actual time=103.853..104.890 rows=28800 loops=1)\n         Recheck Cond: ((created_at >= '2026-12-13 00:00:00+00'::timestamp with time zone) AND (created_at < '2026-12-14 00:00:00+00'::timestamp with time zone))\n         Heap Blocks: exact=214\n         Buffers: shared hit=38531\n         ->  Bitmap Index Scan on orders_c100_created_idx  (cost=0.00..254025.68 rows=29677 width=0) (actual time=103.810..103.810 rows=28800 loops=1)\n               Index Cond: ((created_at >= '2026-12-13 00:00:00+00'::timestamp with time zone) AND (created_at < '2026-12-14 00:00:00+00'::timestamp with time zone))\n               Buffers: shared hit=38317\n Planning Time: 0.051 ms\n Execution Time: 105.887 ms\n(11 rows)\n",
+    "nodes": [
+     {
+      "node": "Aggregate",
+      "buffers_hit": 38531
+     },
+     {
+      "node": "Bitmap Heap Scan on orders",
+      "buffers_hit": 38531
+     },
+     {
+      "node": "Bitmap Index Scan on orders_c100_created_idx",
+      "buffers_hit": 38317
+     }
+    ],
+    "est_cost": 310672.8,
+    "execution_ms": 105.887,
+    "buffers_hit": 38531,
+    "index_searches": [],
+    "plain_ms": [
+     101.449,
+     103.749,
+     100.874,
+     102.948,
+     102.151,
+     103.793,
+     104.255
+    ],
+    "plain_ms_median": 102.948
+   }
+  },
+  "skip_1000": {
+   "range": {
+    "kept_indexes": [
+     "orders_c1000_created_idx"
+    ],
+    "settings": "",
+    "sql": "SELECT count(*), sum(amount_cents) FROM orders WHERE created_at >= '2026-12-13' AND created_at < '2026-12-14'",
+    "plan": "                                                                         QUERY PLAN                                                                         \n------------------------------------------------------------------------------------------------------------------------------------------------------------\n Aggregate  (cost=224225.26..224225.27 rows=1 width=16) (actual time=383.010..383.010 rows=1 loops=1)\n   Buffers: shared hit=74075\n   ->  Seq Scan on orders  (cost=0.00..224076.88 rows=29677 width=4) (actual time=380.449..382.316 rows=28800 loops=1)\n         Filter: ((created_at >= '2026-12-13 00:00:00+00'::timestamp with time zone) AND (created_at < '2026-12-14 00:00:00+00'::timestamp with time zone))\n         Rows Removed by Filter: 9971200\n         Buffers: shared hit=74075\n Planning Time: 0.042 ms\n Execution Time: 383.021 ms\n(8 rows)\n",
+    "nodes": [
+     {
+      "node": "Aggregate",
+      "buffers_hit": 74075
+     },
+     {
+      "node": "Seq Scan on orders",
+      "buffers_hit": 74075
+     }
+    ],
+    "est_cost": 224225.27,
+    "execution_ms": 383.021,
+    "buffers_hit": 74075,
+    "index_searches": [],
+    "plain_ms": [
+     383.506,
+     393.053,
+     386.5,
+     400.553,
+     383.907,
+     386.321,
+     381.473
+    ],
+    "plain_ms_median": 386.321
+   }
+  },
+  "skip_1000_forced": {
+   "range": {
+    "kept_indexes": [
+     "orders_c1000_created_idx"
+    ],
+    "settings": "SET LOCAL enable_seqscan = off;",
+    "sql": "SELECT count(*), sum(amount_cents) FROM orders WHERE created_at >= '2026-12-13' AND created_at < '2026-12-14'",
+    "plan": "                                                                              QUERY PLAN                                                                              \n----------------------------------------------------------------------------------------------------------------------------------------------------------------------\n Aggregate  (cost=310672.79..310672.80 rows=1 width=16) (actual time=105.480..105.481 rows=1 loops=1)\n   Buffers: shared hit=38531\n   ->  Bitmap Heap Scan on orders  (cost=254033.10..310524.41 rows=29677 width=4) (actual time=103.571..104.549 rows=28800 loops=1)\n         Recheck Cond: ((created_at >= '2026-12-13 00:00:00+00'::timestamp with time zone) AND (created_at < '2026-12-14 00:00:00+00'::timestamp with time zone))\n         Heap Blocks: exact=214\n         Buffers: shared hit=38531\n         ->  Bitmap Index Scan on orders_c1000_created_idx  (cost=0.00..254025.68 rows=29677 width=0) (actual time=103.549..103.549 rows=28800 loops=1)\n               Index Cond: ((created_at >= '2026-12-13 00:00:00+00'::timestamp with time zone) AND (created_at < '2026-12-14 00:00:00+00'::timestamp with time zone))\n               Buffers: shared hit=38317\n Planning Time: 0.041 ms\n Execution Time: 105.493 ms\n(11 rows)\n",
+    "nodes": [
+     {
+      "node": "Aggregate",
+      "buffers_hit": 38531
+     },
+     {
+      "node": "Bitmap Heap Scan on orders",
+      "buffers_hit": 38531
+     },
+     {
+      "node": "Bitmap Index Scan on orders_c1000_created_idx",
+      "buffers_hit": 38317
+     }
+    ],
+    "est_cost": 310672.8,
+    "execution_ms": 105.493,
+    "buffers_hit": 38531,
+    "index_searches": [],
+    "plain_ms": [
+     113.133,
+     123.178,
+     107.14,
+     102.301,
+     102.325,
+     106.311,
+     104.294
+    ],
+    "plain_ms_median": 106.311
+   }
+  },
+  "skip_10000": {
+   "range": {
+    "kept_indexes": [
+     "orders_c10000_created_idx"
+    ],
+    "settings": "",
+    "sql": "SELECT count(*), sum(amount_cents) FROM orders WHERE created_at >= '2026-12-13' AND created_at < '2026-12-14'",
+    "plan": "                                                                         QUERY PLAN                                                                         \n------------------------------------------------------------------------------------------------------------------------------------------------------------\n Aggregate  (cost=224225.26..224225.27 rows=1 width=16) (actual time=391.901..391.901 rows=1 loops=1)\n   Buffers: shared hit=74075\n   ->  Seq Scan on orders  (cost=0.00..224076.88 rows=29677 width=4) (actual time=389.284..391.161 rows=28800 loops=1)\n         Filter: ((created_at >= '2026-12-13 00:00:00+00'::timestamp with time zone) AND (created_at < '2026-12-14 00:00:00+00'::timestamp with time zone))\n         Rows Removed by Filter: 9971200\n         Buffers: shared hit=74075\n Planning Time: 0.047 ms\n Execution Time: 391.914 ms\n(8 rows)\n",
+    "nodes": [
+     {
+      "node": "Aggregate",
+      "buffers_hit": 74075
+     },
+     {
+      "node": "Seq Scan on orders",
+      "buffers_hit": 74075
+     }
+    ],
+    "est_cost": 224225.27,
+    "execution_ms": 391.914,
+    "buffers_hit": 74075,
+    "index_searches": [],
+    "plain_ms": [
+     389.928,
+     379.009,
+     383.846,
+     380.545,
+     381.862,
+     386.622,
+     393.564
+    ],
+    "plain_ms_median": 383.846
+   }
+  },
+  "skip_10000_forced": {
+   "range": {
+    "kept_indexes": [
+     "orders_c10000_created_idx"
+    ],
+    "settings": "SET LOCAL enable_seqscan = off;",
+    "sql": "SELECT count(*), sum(amount_cents) FROM orders WHERE created_at >= '2026-12-13' AND created_at < '2026-12-14'",
+    "plan": "                                                                              QUERY PLAN                                                                              \n----------------------------------------------------------------------------------------------------------------------------------------------------------------------\n Aggregate  (cost=310672.79..310672.80 rows=1 width=16) (actual time=109.526..109.527 rows=1 loops=1)\n   Buffers: shared hit=38531\n   ->  Bitmap Heap Scan on orders  (cost=254033.10..310524.41 rows=29677 width=4) (actual time=107.452..108.443 rows=28800 loops=1)\n         Recheck Cond: ((created_at >= '2026-12-13 00:00:00+00'::timestamp with time zone) AND (created_at < '2026-12-14 00:00:00+00'::timestamp with time zone))\n         Heap Blocks: exact=214\n         Buffers: shared hit=38531\n         ->  Bitmap Index Scan on orders_c10000_created_idx  (cost=0.00..254025.68 rows=29677 width=0) (actual time=107.431..107.431 rows=28800 loops=1)\n               Index Cond: ((created_at >= '2026-12-13 00:00:00+00'::timestamp with time zone) AND (created_at < '2026-12-14 00:00:00+00'::timestamp with time zone))\n               Buffers: shared hit=38317\n Planning Time: 0.043 ms\n Execution Time: 109.538 ms\n(11 rows)\n",
+    "nodes": [
+     {
+      "node": "Aggregate",
+      "buffers_hit": 38531
+     },
+     {
+      "node": "Bitmap Heap Scan on orders",
+      "buffers_hit": 38531
+     },
+     {
+      "node": "Bitmap Index Scan on orders_c10000_created_idx",
+      "buffers_hit": 38317
+     }
+    ],
+    "est_cost": 310672.8,
+    "execution_ms": 109.538,
+    "buffers_hit": 38531,
+    "index_searches": [],
+    "plain_ms": [
+     113.709,
+     220.162,
+     223.862,
+     116.492,
+     124.016,
+     118.561,
+     116.724
+    ],
+    "plain_ms_median": 118.561
+   }
+  },
+  "skip_20000": {
+   "range": {
+    "kept_indexes": [
+     "orders_c20000_created_idx"
+    ],
+    "settings": "",
+    "sql": "SELECT count(*), sum(amount_cents) FROM orders WHERE created_at >= '2026-12-13' AND created_at < '2026-12-14'",
+    "plan": "                                                                         QUERY PLAN                                                                         \n------------------------------------------------------------------------------------------------------------------------------------------------------------\n Aggregate  (cost=224225.26..224225.27 rows=1 width=16) (actual time=404.098..404.099 rows=1 loops=1)\n   Buffers: shared hit=74075\n   ->  Seq Scan on orders  (cost=0.00..224076.88 rows=29677 width=4) (actual time=401.269..403.315 rows=28800 loops=1)\n         Filter: ((created_at >= '2026-12-13 00:00:00+00'::timestamp with time zone) AND (created_at < '2026-12-14 00:00:00+00'::timestamp with time zone))\n         Rows Removed by Filter: 9971200\n         Buffers: shared hit=74075\n Planning Time: 0.048 ms\n Execution Time: 404.111 ms\n(8 rows)\n",
+    "nodes": [
+     {
+      "node": "Aggregate",
+      "buffers_hit": 74075
+     },
+     {
+      "node": "Seq Scan on orders",
+      "buffers_hit": 74075
+     }
+    ],
+    "est_cost": 224225.27,
+    "execution_ms": 404.111,
+    "buffers_hit": 74075,
+    "index_searches": [],
+    "plain_ms": [
+     723.215,
+     410.67,
+     383.396,
+     378.182,
+     380.902,
+     386.263,
+     406.568
+    ],
+    "plain_ms_median": 386.263
+   }
+  },
+  "skip_20000_forced": {
+   "range": {
+    "kept_indexes": [
+     "orders_c20000_created_idx"
+    ],
+    "settings": "SET LOCAL enable_seqscan = off;",
+    "sql": "SELECT count(*), sum(amount_cents) FROM orders WHERE created_at >= '2026-12-13' AND created_at < '2026-12-14'",
+    "plan": "                                                                              QUERY PLAN                                                                              \n----------------------------------------------------------------------------------------------------------------------------------------------------------------------\n Aggregate  (cost=310672.79..310672.80 rows=1 width=16) (actual time=109.345..109.346 rows=1 loops=1)\n   Buffers: shared hit=38531\n   ->  Bitmap Heap Scan on orders  (cost=254033.10..310524.41 rows=29677 width=4) (actual time=107.004..108.098 rows=28800 loops=1)\n         Recheck Cond: ((created_at >= '2026-12-13 00:00:00+00'::timestamp with time zone) AND (created_at < '2026-12-14 00:00:00+00'::timestamp with time zone))\n         Heap Blocks: exact=214\n         Buffers: shared hit=38531\n         ->  Bitmap Index Scan on orders_c20000_created_idx  (cost=0.00..254025.68 rows=29677 width=0) (actual time=106.981..106.981 rows=28800 loops=1)\n               Index Cond: ((created_at >= '2026-12-13 00:00:00+00'::timestamp with time zone) AND (created_at < '2026-12-14 00:00:00+00'::timestamp with time zone))\n               Buffers: shared hit=38317\n Planning Time: 0.045 ms\n Execution Time: 109.358 ms\n(11 rows)\n",
+    "nodes": [
+     {
+      "node": "Aggregate",
+      "buffers_hit": 38531
+     },
+     {
+      "node": "Bitmap Heap Scan on orders",
+      "buffers_hit": 38531
+     },
+     {
+      "node": "Bitmap Index Scan on orders_c20000_created_idx",
+      "buffers_hit": 38317
+     }
+    ],
+    "est_cost": 310672.8,
+    "execution_ms": 109.358,
+    "buffers_hit": 38531,
+    "index_searches": [],
+    "plain_ms": [
+     109.446,
+     109.154,
+     112.516,
+     116.431,
+     118.309,
+     102.027,
+     132.227
+    ],
+    "plain_ms_median": 112.516
+   }
+  },
+  "skip_50000": {
+   "range": {
+    "kept_indexes": [
+     "orders_c50000_created_idx"
+    ],
+    "settings": "",
+    "sql": "SELECT count(*), sum(amount_cents) FROM orders WHERE created_at >= '2026-12-13' AND created_at < '2026-12-14'",
+    "plan": "                                                                         QUERY PLAN                                                                         \n------------------------------------------------------------------------------------------------------------------------------------------------------------\n Aggregate  (cost=224225.26..224225.27 rows=1 width=16) (actual time=2323.388..2323.388 rows=1 loops=1)\n   Buffers: shared hit=74075\n   ->  Seq Scan on orders  (cost=0.00..224076.88 rows=29677 width=4) (actual time=2320.050..2322.581 rows=28800 loops=1)\n         Filter: ((created_at >= '2026-12-13 00:00:00+00'::timestamp with time zone) AND (created_at < '2026-12-14 00:00:00+00'::timestamp with time zone))\n         Rows Removed by Filter: 9971200\n         Buffers: shared hit=74075\n Planning Time: 0.084 ms\n Execution Time: 2323.416 ms\n(8 rows)\n",
+    "nodes": [
+     {
+      "node": "Aggregate",
+      "buffers_hit": 74075
+     },
+     {
+      "node": "Seq Scan on orders",
+      "buffers_hit": 74075
+     }
+    ],
+    "est_cost": 224225.27,
+    "execution_ms": 2323.416,
+    "buffers_hit": 74075,
+    "index_searches": [],
+    "plain_ms": [
+     1506.816,
+     2172.145,
+     2266.364,
+     3094.519,
+     5870.821,
+     3495.56,
+     4460.791
+    ],
+    "plain_ms_median": 3094.519
+   }
+  },
+  "skip_50000_forced": {
+   "range": {
+    "kept_indexes": [
+     "orders_c50000_created_idx"
+    ],
+    "settings": "SET LOCAL enable_seqscan = off;",
+    "sql": "SELECT count(*), sum(amount_cents) FROM orders WHERE created_at >= '2026-12-13' AND created_at < '2026-12-14'",
+    "plan": "                                                                              QUERY PLAN                                                                              \n----------------------------------------------------------------------------------------------------------------------------------------------------------------------\n Aggregate  (cost=310672.79..310672.80 rows=1 width=16) (actual time=679.211..679.211 rows=1 loops=1)\n   Buffers: shared hit=38531\n   ->  Bitmap Heap Scan on orders  (cost=254033.10..310524.41 rows=29677 width=4) (actual time=674.496..678.045 rows=28800 loops=1)\n         Recheck Cond: ((created_at >= '2026-12-13 00:00:00+00'::timestamp with time zone) AND (created_at < '2026-12-14 00:00:00+00'::timestamp with time zone))\n         Heap Blocks: exact=214\n         Buffers: shared hit=38531\n         ->  Bitmap Index Scan on orders_c50000_created_idx  (cost=0.00..254025.68 rows=29677 width=0) (actual time=674.472..674.472 rows=28800 loops=1)\n               Index Cond: ((created_at >= '2026-12-13 00:00:00+00'::timestamp with time zone) AND (created_at < '2026-12-14 00:00:00+00'::timestamp with time zone))\n               Buffers: shared hit=38317\n Planning Time: 0.059 ms\n Execution Time: 679.227 ms\n(11 rows)\n",
+    "nodes": [
+     {
+      "node": "Aggregate",
+      "buffers_hit": 38531
+     },
+     {
+      "node": "Bitmap Heap Scan on orders",
+      "buffers_hit": 38531
+     },
+     {
+      "node": "Bitmap Index Scan on orders_c50000_created_idx",
+      "buffers_hit": 38317
+     }
+    ],
+    "est_cost": 310672.8,
+    "execution_ms": 679.227,
+    "buffers_hit": 38531,
+    "index_searches": [],
+    "plain_ms": [
+     663.575,
+     931.66,
+     288.742,
+     682.913,
+     153.859,
+     130.704,
+     125.814
+    ],
+    "plain_ms_median": 288.742
+   }
+  },
+  "skip_100000": {
+   "range": {
+    "kept_indexes": [
+     "orders_c100000_created_idx"
+    ],
+    "settings": "",
+    "sql": "SELECT count(*), sum(amount_cents) FROM orders WHERE created_at >= '2026-12-13' AND created_at < '2026-12-14'",
+    "plan": "                                                                         QUERY PLAN                                                                         \n------------------------------------------------------------------------------------------------------------------------------------------------------------\n Aggregate  (cost=224225.26..224225.27 rows=1 width=16) (actual time=426.407..426.407 rows=1 loops=1)\n   Buffers: shared hit=74075\n   ->  Seq Scan on orders  (cost=0.00..224076.88 rows=29677 width=4) (actual time=423.761..425.715 rows=28800 loops=1)\n         Filter: ((created_at >= '2026-12-13 00:00:00+00'::timestamp with time zone) AND (created_at < '2026-12-14 00:00:00+00'::timestamp with time zone))\n         Rows Removed by Filter: 9971200\n         Buffers: shared hit=74075\n Planning Time: 0.052 ms\n Execution Time: 426.421 ms\n(8 rows)\n",
+    "nodes": [
+     {
+      "node": "Aggregate",
+      "buffers_hit": 74075
+     },
+     {
+      "node": "Seq Scan on orders",
+      "buffers_hit": 74075
+     }
+    ],
+    "est_cost": 224225.27,
+    "execution_ms": 426.421,
+    "buffers_hit": 74075,
+    "index_searches": [],
+    "plain_ms": [
+     401.209,
+     431.718,
+     442.497,
+     413.896,
+     453.147,
+     480.393,
+     532.72
+    ],
+    "plain_ms_median": 442.497
+   }
+  },
+  "skip_100000_forced": {
+   "range": {
+    "kept_indexes": [
+     "orders_c100000_created_idx"
+    ],
+    "settings": "SET LOCAL enable_seqscan = off;",
+    "sql": "SELECT count(*), sum(amount_cents) FROM orders WHERE created_at >= '2026-12-13' AND created_at < '2026-12-14'",
+    "plan": "                                                                              QUERY PLAN                                                                              \n----------------------------------------------------------------------------------------------------------------------------------------------------------------------\n Aggregate  (cost=310668.79..310668.80 rows=1 width=16) (actual time=126.318..126.318 rows=1 loops=1)\n   Buffers: shared hit=38531\n   ->  Bitmap Heap Scan on orders  (cost=254029.10..310520.41 rows=29677 width=4) (actual time=123.761..124.999 rows=28800 loops=1)\n         Recheck Cond: ((created_at >= '2026-12-13 00:00:00+00'::timestamp with time zone) AND (created_at < '2026-12-14 00:00:00+00'::timestamp with time zone))\n         Heap Blocks: exact=214\n         Buffers: shared hit=38531\n         ->  Bitmap Index Scan on orders_c100000_created_idx  (cost=0.00..254021.68 rows=29677 width=0) (actual time=123.734..123.734 rows=28800 loops=1)\n               Index Cond: ((created_at >= '2026-12-13 00:00:00+00'::timestamp with time zone) AND (created_at < '2026-12-14 00:00:00+00'::timestamp with time zone))\n               Buffers: shared hit=38317\n Planning Time: 0.056 ms\n Execution Time: 126.343 ms\n(11 rows)\n",
+    "nodes": [
+     {
+      "node": "Aggregate",
+      "buffers_hit": 38531
+     },
+     {
+      "node": "Bitmap Heap Scan on orders",
+      "buffers_hit": 38531
+     },
+     {
+      "node": "Bitmap Index Scan on orders_c100000_created_idx",
+      "buffers_hit": 38317
+     }
+    ],
+    "est_cost": 310668.8,
+    "execution_ms": 126.343,
+    "buffers_hit": 38531,
+    "index_searches": [],
+    "plain_ms": [
+     126.446,
+     120.072,
+     110.453,
+     118.978,
+     132.11,
+     122.891,
+     160.674
+    ],
+    "plain_ms_median": 122.891
+   }
+  },
+  "skip_200000": {
+   "range": {
+    "kept_indexes": [
+     "orders_customer_created_idx"
+    ],
+    "settings": "",
+    "sql": "SELECT count(*), sum(amount_cents) FROM orders WHERE created_at >= '2026-12-13' AND created_at < '2026-12-14'",
+    "plan": "                                                                         QUERY PLAN                                                                         \n------------------------------------------------------------------------------------------------------------------------------------------------------------\n Aggregate  (cost=224225.26..224225.27 rows=1 width=16) (actual time=415.407..415.408 rows=1 loops=1)\n   Buffers: shared hit=74075\n   ->  Seq Scan on orders  (cost=0.00..224076.88 rows=29677 width=4) (actual time=412.692..414.688 rows=28800 loops=1)\n         Filter: ((created_at >= '2026-12-13 00:00:00+00'::timestamp with time zone) AND (created_at < '2026-12-14 00:00:00+00'::timestamp with time zone))\n         Rows Removed by Filter: 9971200\n         Buffers: shared hit=74075\n Planning Time: 0.070 ms\n Execution Time: 415.425 ms\n(8 rows)\n",
+    "nodes": [
+     {
+      "node": "Aggregate",
+      "buffers_hit": 74075
+     },
+     {
+      "node": "Seq Scan on orders",
+      "buffers_hit": 74075
+     }
+    ],
+    "est_cost": 224225.27,
+    "execution_ms": 415.425,
+    "buffers_hit": 74075,
+    "index_searches": [],
+    "plain_ms": [
+     476.303,
+     471.012,
+     496.012,
+     444.318,
+     445.522,
+     448.069,
+     444.305
+    ],
+    "plain_ms_median": 448.069
+   }
+  },
+  "skip_200000_forced": {
+   "range": {
+    "kept_indexes": [
+     "orders_customer_created_idx"
+    ],
+    "settings": "SET LOCAL enable_seqscan = off;",
+    "sql": "SELECT count(*), sum(amount_cents) FROM orders WHERE created_at >= '2026-12-13' AND created_at < '2026-12-14'",
+    "plan": "                                                                              QUERY PLAN                                                                              \n----------------------------------------------------------------------------------------------------------------------------------------------------------------------\n Aggregate  (cost=310668.79..310668.80 rows=1 width=16) (actual time=106.358..106.359 rows=1 loops=1)\n   Buffers: shared hit=38531\n   ->  Bitmap Heap Scan on orders  (cost=254029.10..310520.41 rows=29677 width=4) (actual time=104.510..105.447 rows=28800 loops=1)\n         Recheck Cond: ((created_at >= '2026-12-13 00:00:00+00'::timestamp with time zone) AND (created_at < '2026-12-14 00:00:00+00'::timestamp with time zone))\n         Heap Blocks: exact=214\n         Buffers: shared hit=38531\n         ->  Bitmap Index Scan on orders_customer_created_idx  (cost=0.00..254021.68 rows=29677 width=0) (actual time=104.490..104.490 rows=28800 loops=1)\n               Index Cond: ((created_at >= '2026-12-13 00:00:00+00'::timestamp with time zone) AND (created_at < '2026-12-14 00:00:00+00'::timestamp with time zone))\n               Buffers: shared hit=38317\n Planning Time: 0.041 ms\n Execution Time: 106.370 ms\n(11 rows)\n",
+    "nodes": [
+     {
+      "node": "Aggregate",
+      "buffers_hit": 38531
+     },
+     {
+      "node": "Bitmap Heap Scan on orders",
+      "buffers_hit": 38531
+     },
+     {
+      "node": "Bitmap Index Scan on orders_customer_created_idx",
+      "buffers_hit": 38317
+     }
+    ],
+    "est_cost": 310668.8,
+    "execution_ms": 106.37,
+    "buffers_hit": 38531,
+    "index_searches": [],
+    "plain_ms": [
+     105.008,
+     104.303,
+     105.309,
+     105.032,
+     105.651,
+     104.683,
+     105.626
+    ],
+    "plain_ms_median": 105.032
+   }
+  }
+ }
+}

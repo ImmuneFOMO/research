@@ -1,0 +1,20 @@
+Timing is on.
+CREATE INDEX
+Time: 7352.293 ms (00:07.352)
+CREATE INDEX
+Time: 7280.380 ms (00:07.280)
+CREATE INDEX
+Time: 7102.540 ms (00:07.103)
+CREATE INDEX
+Time: 11165.366 ms (00:11.165)
+ANALYZE
+Time: 107.955 ms
+           relname           |  size  |   bytes   
+-----------------------------+--------+-----------
+ orders_c10000_created_idx   | 301 MB | 315441152
+ orders_c1000_created_idx    | 301 MB | 315441152
+ orders_c100_created_idx     | 301 MB | 315441152
+ orders_customer_created_idx | 301 MB | 315432960
+(4 rows)
+
+Time: 3.799 ms

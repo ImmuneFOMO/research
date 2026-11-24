@@ -1,0 +1,43 @@
+Timing is on.
+CREATE INDEX
+Time: 19652.456 ms (00:19.652)
+CREATE INDEX
+Time: 10623.778 ms (00:10.624)
+CREATE INDEX
+Time: 10158.560 ms (00:10.159)
+CREATE INDEX
+Time: 10579.274 ms (00:10.579)
+CREATE INDEX
+Time: 15550.655 ms (00:15.551)
+CREATE INDEX
+Time: 18213.420 ms (00:18.213)
+CREATE INDEX
+Time: 12016.616 ms (00:12.017)
+ANALYZE
+Time: 135.460 ms
+           relname           |  size  |   bytes   
+-----------------------------+--------+-----------
+ orders_c100000_created_idx  | 301 MB | 315432960
+ orders_c10000_created_idx   | 301 MB | 315441152
+ orders_c1000_created_idx    | 301 MB | 315441152
+ orders_c100_created_idx     | 301 MB | 315441152
+ orders_c20000_created_idx   | 301 MB | 315441152
+ orders_c50000_created_idx   | 301 MB | 315441152
+ orders_customer_created_idx | 301 MB | 315432960
+(7 rows)
+
+Time: 2.968 ms
+         tablename          |   attname   | n_distinct 
+----------------------------+-------------+------------
+ orders                     | created_at  |         -1
+ orders                     | status      |          4
+ orders_c100_created_idx    | expr        |        100
+ orders_c1000_created_idx   | expr        |       1000
+ orders_c10000_created_idx  | expr        |      10007
+ orders_c20000_created_idx  | expr        |      20115
+ orders_c50000_created_idx  | expr        |      48944
+ orders_c100000_created_idx | expr        |      98415
+ orders                     | customer_id |     199768
+(9 rows)
+
+Time: 12.239 ms

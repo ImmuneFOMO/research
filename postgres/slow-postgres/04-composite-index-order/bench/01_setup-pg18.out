@@ -1,0 +1,58 @@
+Timing is on.
+SET
+Time: 0.170 ms
+ setseed 
+---------
+ 
+(1 row)
+
+Time: 1.027 ms
+psql:01_setup.sql:7: NOTICE:  table "orders" does not exist, skipping
+DROP TABLE
+Time: 0.293 ms
+CREATE TABLE
+Time: 7.689 ms
+INSERT 0 10000000
+Time: 55147.951 ms (00:55.148)
+CREATE INDEX
+Time: 17051.133 ms (00:17.051)
+CREATE INDEX
+Time: 11363.793 ms (00:11.364)
+CREATE INDEX
+Time: 8582.476 ms (00:08.582)
+CREATE INDEX
+Time: 5167.556 ms (00:05.168)
+VACUUM
+Time: 617.591 ms
+          relname          | relpages | reltuples |  size  |   bytes   
+---------------------------+----------+-----------+--------+-----------
+ orders                    |    74075 |  10000125 | 579 MB | 606822400
+ orders_created_idx        |    27422 |  10000125 | 214 MB | 224641024
+ orders_created_status_idx |    39003 |  10000125 | 305 MB | 319512576
+ orders_pkey               |    27421 |  10000125 | 214 MB | 224632832
+ orders_status_created_idx |    39059 |  10000125 | 305 MB | 319971328
+ orders_status_idx         |     8470 |  10000125 | 66 MB  |  69386240
+(6 rows)
+
+Time: 6.950 ms
+  status  |  count  
+----------+---------
+ paid     | 9290000
+ refunded |  500000
+ failed   |  200000
+ pending  |   10000
+(4 rows)
+
+Time: 958.040 ms
+          min           |          max           
+------------------------+------------------------
+ 2026-01-01 00:00:03+00 | 2026-12-14 05:20:00+00
+(1 row)
+
+Time: 1.064 ms
+ amount_sum  |    weighted_sum    
+-------------+--------------------
+ 99990179221 | 499935886161046842
+(1 row)
+
+Time: 1129.943 ms (00:01.130)
