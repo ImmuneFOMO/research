@@ -1,6 +1,6 @@
-# Postgres planned for 1 row and read 463,418: stale statistics after a backfill
+# How Stale PostgreSQL Statistics Made a Query 580 Times Slower
 
-Code and raw numbers for part 3 of Slow Postgres. The article link goes here once it's live.
+Code and raw numbers for part 3 of Slow Postgres. The article is [on HackerNoon](https://hackernoon.com/how-stale-postgresql-statistics-made-a-query-580-times-slower).
 
 ![The endpoint query timed every 5 seconds around a backfill](charts/hero.svg)
 
