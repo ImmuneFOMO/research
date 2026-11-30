@@ -13,4 +13,8 @@ The benchmarks behind my articles. Each folder has the code, the setup and the r
 
 More parts are on the way.
 
+## LLMs
+
+- What's the Best Decision Model? I Benchmarked 17 Against GPT-6.1 and Claude ([code](llm/decision-models))
+
 All my articles are on [fomo.moe](https://fomo.moe).

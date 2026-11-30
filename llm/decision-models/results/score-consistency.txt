@@ -1,0 +1,29 @@
+Option-order consistency: pooled same-ID pairs across tasks; errors excluded; missing counted separately.
+model | pairs | same choice [Wilson 95%] | accuracy original/shuffle | mean TV | mean |p(top) diff| | errors/missing
+anthropic/claude-haiku-5.5 | 89 | 0.753 [0.654, 0.831] | 0.663/0.652 | 0.215 | 0.089 | 11/0
+anthropic/claude-sonnet-5.5 | 59 | 0.797 [0.677, 0.880] | 0.797/0.831 | 0.168 | 0.095 | 1/40
+anthropic-direct/claude-haiku-5.5 | 94 | 0.766 [0.671, 0.840] | 0.723/0.681 | 0.217 | 0.101 | 6/0
+anthropic-direct/claude-sonnet-5.5 | 100 | 0.850 [0.767, 0.907] | 0.800/0.830 | 0.169 | 0.084 | 0/0
+baseten/bison-1 | 100 | 0.960 [0.902, 0.984] | 0.880/0.900 | 0.048 | 0.032 | 0/0
+baseten/elephant-1 | 100 | 0.950 [0.888, 0.978] | 0.830/0.860 | 0.052 | 0.037 | 0/0
+baseten/groundhog-1 | 100 | 0.910 [0.838, 0.952] | 0.860/0.820 | 0.077 | 0.049 | 0/0
+baseten/joey-1 | 100 | 0.880 [0.802, 0.930] | 0.710/0.730 | 0.063 | 0.042 | 0/0
+baseten/mammoth-1 | 100 | 0.970 [0.915, 0.990] | 0.890/0.900 | 0.041 | 0.031 | 0/0
+celeris/celeris-1.1-decision | 100 | 0.880 [0.802, 0.930] | 0.880/0.840 | 0.121 | 0.086 | 0/0
+cloudflare/clef | 100 | 0.880 [0.802, 0.930] | 0.750/0.780 | 0.134 | 0.086 | 0/0
+deepseek/deepseek-v4.1-flash | 96 | 0.781 [0.689, 0.852] | 0.667/0.656 | 0.230 | 0.131 | 4/0
+google/gemini-3.1-flash-lite | 99 | 0.788 [0.697, 0.857] | 0.737/0.747 | 0.251 | 0.102 | 1/0
+google/gemini-decision-1 | 100 | 0.880 [0.802, 0.930] | 0.810/0.780 | 0.102 | 0.072 | 0/0
+liquid/d1.2 | 100 | 0.950 [0.888, 0.978] | 0.900/0.890 | 0.059 | 0.046 | 0/0
+liquid/d1.2-ultra | 100 | 0.890 [0.814, 0.937] | 0.870/0.870 | 0.070 | 0.051 | 0/0
+liquid-direct/d1.2-ultra | 100 | 0.890 [0.814, 0.937] | 0.870/0.870 | 0.068 | 0.050 | 0/0
+microsoft/microsoft-decision-1.1 | 100 | 0.890 [0.814, 0.937] | 0.840/0.830 | 0.078 | 0.054 | 0/0
+nace-ai/drex-max | 100 | 0.890 [0.814, 0.937] | 0.860/0.850 | 0.119 | 0.082 | 0/0
+openai/gpt-6-luna | 99 | 0.768 [0.675, 0.840] | 0.687/0.657 | 0.260 | 0.072 | 1/0
+openai/gpt-6-luna-decisions | 99 | 0.808 [0.720, 0.874] | 0.768/0.717 | 0.195 | 0.137 | 1/0
+openai/gpt-6.1-terra | 60 | 0.933 [0.841, 0.974] | 0.800/0.783 | 0.095 | 0.034 | 0/40
+perplexity/pplx-decider-flash-v1.3:free | 100 | 0.980 [0.930, 0.994] | 0.830/0.840 | 0.048 | 0.038 | 0/0
+perplexity/pplx-decider-v1.3:free | 100 | 0.940 [0.875, 0.972] | 0.860/0.820 | 0.052 | 0.035 | 0/0
+subq/subq-snap-1.2 | 100 | 1.000 [0.963, 1.000] | 0.860/0.860 | 0.000 | 0.000 | 0/0
+typesafe/jev-1.14 | 100 | 0.930 [0.863, 0.966] | 0.850/0.800 | 0.076 | 0.052 | 0/0
+Wrote ./results/consistency.csv (26 rows)

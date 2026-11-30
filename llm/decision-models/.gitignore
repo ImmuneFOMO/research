@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+article/
+out/
+data/*
+!data/README.md
+results/*
+!results/score-test.txt
+!results/score-consistency.txt
+!results/summary-test.csv
