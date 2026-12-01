@@ -1,6 +1,6 @@
 # What's the Best Decision Model? I Benchmarked 17 Against GPT-6.1 and Claude
 
-The article link goes here once it's live.
+The article is [on Medium](https://medium.com/@Anatolii_Zhadan/whats-the-best-decision-model-i-benchmarked-17-against-gpt-6-1-and-claude-9f723186daed).
 
 A fixed-choice benchmark for developers choosing the small decision step inside an agent. Runs were made from a Mac against hosted APIs on November 30, 2026. No inference server ran locally.
 
