@@ -1,6 +1,6 @@
 # Postgres 18 skip scan turns 393 ms into 2.4 ms for one column order only
 
-Code and raw numbers for part 4 of Slow Postgres. The article link goes here once it's live.
+Code and raw numbers for part 4 of Slow Postgres. The article is [on HackerNoon](https://hackernoon.com/postgres-18-skip-scan-turns-393-ms-into-24-ms-for-one-column-order-only).
 
 ![Five queries against (status, created_at) and (created_at, status) on PostgreSQL 18](charts/hero.svg)
 
