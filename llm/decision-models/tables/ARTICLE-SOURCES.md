@@ -12,6 +12,7 @@ The title counts 17 distinct decision models (18 routes). The dek and cover use 
 | p ≥ 0.9 and p ≥ 0.95 accuracy, accepted counts and coverage | `selective.csv`, overall rows, threshold 0.9 or 0.95 |
 | When2Call, MMLU-Pro and click task accuracy | `per_task.csv`, respective task rows |
 | Accepted-click accuracy and counts | `selective.csv`, mind2web, threshold 0.9 |
+| Equal-coverage accuracy, AURC, right/wrong shares and dropped answers at p ≥ 0.9 | `coverage.csv` (713 shared items); chart from `coverage_curve.csv` |
 | Repeated choices | `determinism.csv`: identical_choice_pct, items_expected, expected_runs |
 | Shuffled option choices and identical SubQ probabilities | `consistency.csv`: n_pairs, same_choice_rate, mean_tv |
 | Direct versus routed Liquid and Claude time | `summary-test.csv`, Liquid, liquid-direct, anthropic and anthropic-direct MEAN rows: p50_latency_ms |

@@ -167,12 +167,11 @@ def reliability(all_rows, split):
     plt.close(fig)
 
 
-def tables(split):
+def load(split):
     gold = {(task, r['id']): r for task in bench.TASKS
             for r in read_rows(ROOT / 'data' / f'{task}.{split}.jsonl')}
     all_rows = {}
-    per_task, bias, selective, paired = [], [], [], []
-    for model, backend in bench.MODELS.items():
+    for model in bench.MODELS:
         if "~" in model:
             continue
         rows = [r for task in bench.TASKS for r in read_rows(bench.result_path(ROOT/'results', model, task, split))
@@ -184,6 +183,14 @@ def tables(split):
                 raise ValueError(f'{model}: result item absent from {split} data: {key}')
             r['correct'] = r.get('choice') == gold[key]['answer']
         all_rows[model] = rows
+    return gold, all_rows
+
+
+def tables(split):
+    gold, all_rows = load(split)
+    per_task, bias, selective, paired = [], [], [], []
+    for model, rows in all_rows.items():
+        backend = bench.MODELS[model]
         for task in (*bench.TASKS, 'overall'):
             subset = rows if task == 'overall' else [r for r in rows if r['task'] == task]
             label = dict(split=split, model=model, kind='LLM' if bench.backend_kind(backend) == 'chat' else 'decision', task=task)
@@ -371,6 +378,73 @@ def fastmode(split):
     return output
 
 
+def ranked(ps):
+    """(p, correct) pairs as tie groups, most confident first: [(p, n, n_correct)]."""
+    groups = {}
+    for p, z in ps:
+        n, k = groups.get(p, (0, 0))
+        groups[p] = (n + 1, k + z)
+    return [(p, *groups[p]) for p in sorted(groups, reverse=True)]
+
+
+def top_accuracy(ps, k):
+    """Accuracy of the k most confident answers; a tie group cut at k counts at its mean accuracy."""
+    kept = right = 0
+    for _, n, z in ranked(ps):
+        take = min(n, k - kept)
+        kept, right = kept + take, right + z * take / n
+        if kept == k:
+            break
+    return right / k
+
+
+def aurc(ps):
+    """Area under the risk-coverage curve: mean error rate of the top-k answers over every k."""
+    kept = err = total = 0
+    for _, n, z in ranked(ps):
+        for j in range(1, n + 1):
+            total += (err + (n - z) * j / n) / (kept + j)
+        kept, err = kept + n, err + n - z
+    return total / len(ps)
+
+
+COVERAGE_MODELS = ['subq/subq-snap-1.2', 'baseten/bison-1', 'liquid/d1.2-ultra',
+                   'openai/gpt-6.1-terra', 'anthropic-direct/claude-sonnet-5.5']
+
+
+def coverage(split):
+    """Equal-coverage comparison on the items every model answered (the paired all_models set)."""
+    _, all_rows = load(split)
+    common = common_items(all_rows)
+    out, curve = [], []
+    for model, rows in all_rows.items():
+        ps = [(r['probs'][r['choice']], int(r['correct'])) for r in dedupe(rows)
+              if valid(r) and (r['task'], r['id']) in common]
+        n, right = len(ps), sum(z for _, z in ps)
+        row = dict(split=split, model=model, kind='LLM' if bench.backend_kind(bench.MODELS[model]) == 'chat' else 'decision', n=n)
+        for c in (50, 70, 80, 90, 100):
+            k = round(n * c / 100)
+            row[f'acc_at_{c}'] = top_accuracy(ps, k)
+            row[f'lost_right_at_{c}'] = (right - top_accuracy(ps, k) * k) / n
+        row['aurc'] = aurc(ps)
+        kept = [z for p, z in ps if p >= .9]
+        dropped = [z for p, z in ps if p < .9]
+        row.update(coverage_p90=len(kept) / n, acc_p90=mean(kept), right_of_all_p90=sum(kept) / n,
+                   wrong_of_all_p90=(len(kept) - sum(kept)) / n, dropped_p90=len(dropped),
+                   dropped_right_p90=sum(dropped), dropped_acc_p90=mean(dropped))
+        out.append(row)
+        curve += [dict(split=split, model=model, coverage=c / 100, accuracy=top_accuracy(ps, round(n * c / 100)))
+                  for c in range(20, 101, 2)]
+    write_table('coverage_curve', curve, markdown=False)
+    write_table('coverage', out, f'Split: {split}. Snapshot {bench.now()}. Same {len(common)} items for every model '
+                '(the all_models overall set in paired.md). acc_at_N: accuracy of each model\'s own N% most confident '
+                'answers, ranked by the probability of the chosen option; a tie group cut at the boundary counts at its '
+                'mean accuracy. lost_right_at_N: correct answers outside that N%, as a share of all items. aurc: mean '
+                'error rate of the top-k answers over every k, lower is better. *_p90: answers with p >= 0.9; '
+                'right/wrong_of_all are shares of all items; dropped_acc_p90 is accuracy among the answers below 0.9.')
+    print(f'{split}: coverage table written on {len(common)} shared items')
+
+
 def selftest():
     lo, hi = bench.wilson(0, 1)
     assert math.isclose(lo, 0, abs_tol=1e-15) and math.isclose(hi, .7934506856227626)
@@ -409,6 +483,9 @@ def selftest():
     assert json.loads(result['fast_service_tier_counts']) == {'priority': 1, 'unknown': 1}
     empty = fastmode_stats([], fast, [])
     assert empty['n_pairs'] == 0 and empty['extrapolated_p50_latency_ms'] is None
+    ps = [(.9, 1), (.9, 0), (.5, 1), (1.0, 1)]
+    assert top_accuracy(ps, 1) == 1 and top_accuracy(ps, 2) == .75 and top_accuracy(ps, 4) == .75
+    assert abs(aurc([(1, 1), (.5, 0)]) - .25) < 1e-12 and aurc([(.5, 1), (.5, 0)]) == .5
     print('selftest: passed (Wilson, paired intersection, deduplication, position bias, calibration)')
 
 
@@ -420,12 +497,16 @@ if __name__ == '__main__':
     fast = commands.add_parser('fastmode')
     fast.add_argument('--split', choices=('dev', 'test'), default='test')
     commands.add_parser('repeat')
+    cv = commands.add_parser('coverage')
+    cv.add_argument('--split', choices=('dev', 'test'), default='test')
     commands.add_parser('selftest')
     args = parser.parse_args()
     if args.command == 'tables':
         tables(args.split)
     elif args.command == 'fastmode':
         fastmode(args.split)
+    elif args.command == 'coverage':
+        coverage(args.split)
     elif args.command == 'repeat':
         repeat()
     else:

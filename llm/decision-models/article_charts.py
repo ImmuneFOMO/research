@@ -74,6 +74,34 @@ def tool_choice():
     save(fig, 'tool-choice.png')
 
 
+def coverage():
+    curve, summary = rows('coverage_curve.csv'), {r['model']: r for r in rows('coverage.csv')}
+    models = [('subq/subq-snap-1.2', 'SubQ', GREEN, '-'), ('baseten/bison-1', 'Bison', GREEN, '--'),
+              ('liquid/d1.2-ultra', 'Liquid ultra', GREEN, ':'), ('openai/gpt-6.1-terra', 'Terra', GREY, '-'),
+              ('anthropic-direct/claude-sonnet-5.5', 'Sonnet', GREY, '--')]
+    fig, ax = plt.subplots(figsize=(7, 7.4))
+    fig.subplots_adjust(left=.13, right=.95, top=.8, bottom=.2)
+    fig.text(.05, .96, 'Same coverage, same items', fontsize=24, weight='bold', va='top')
+    fig.text(.05, .895, "Accuracy of each model's most confident answers", fontsize=15, color='#555e59', va='top')
+    for model, name, color, style in models:
+        pts = [(float(r['coverage']) * 100, float(r['accuracy']) * 100) for r in curve if r['model'] == model and float(r['coverage']) >= .3]
+        ax.plot(*zip(*pts), color=color, ls=style, lw=2.6, label=name)
+        s = summary[model]
+        ax.plot(float(s['coverage_p90']) * 100, float(s['acc_p90']) * 100, 'o', color=color, ms=8, mec='white', mew=1.5)
+    ax.set_xlim(30, 100)
+    ax.set_ylim(80, 100.5)
+    ax.set_xticks(range(40, 101, 10), [f'{x}%' for x in range(40, 101, 10)], fontsize=14)
+    ax.set_yticks([85, 90, 95, 100], ['85%', '90%', '95%', '100%'])
+    ax.grid(axis='y', color='#e6e6e6')
+    ax.tick_params(length=0)
+    ax.set_xlabel('Coverage: share of items the model acts on', fontsize=14, color='#555e59')
+    ax.legend(frameon=False, fontsize=14, loc='lower left')
+    n = summary['subq/subq-snap-1.2']['n']
+    fig.text(.05, .04, f'{n} test items every model answered · dots: answers with p ≥ 0.9\nTies at a cutoff count at their mean accuracy · 2026-11-30', fontsize=11, color=GREY)
+    save(fig, 'coverage.png')
+
+
 if __name__ == '__main__':
     threshold()
     tool_choice()
+    coverage()

@@ -15,7 +15,7 @@ A fixed-choice benchmark for developers choosing the small decision step inside 
 
 Four tasks, normally 400 items each: BANKING10, When2Call, MMLU-Pro and Mind2Web. Eighteen decision endpoints (seventeen models, Liquid ultra via two routes) and six chat baselines. Terra used 800 items; the direct Claude runs used 1,600 each (1,598 valid for Sonnet, 1,566 for Haiku). The all-model valid intersection contains 713 items. Claude used the Anthropic API with thinking off and default sampling because Claude 5.5 rejects temperature. Other chat models used OpenRouter, reasoning off and temperature zero where supported.
 
-`tables/summary-test.csv` contains operational accuracy (failures count as wrong) and valid-only accuracy. Its MEAN rows weight the four tasks equally. Cost and latency there are means of task-level costs and p50s. `tables/per_task.csv` and `tables/selective.csv` overall rows instead pool valid items; do not interchange these aggregates. Paired overall rows pool only shared valid items. Wilson intervals ignore clustering and do not establish tied ranks. Claude costs are Anthropic list-price estimates. `tables/fastmode.md` records small paired priority-tier samples (43-97 items) and extrapolated full-run cost and latency; full fast-run accuracy was not measured. Selection curves compare each model's own run, with different denominators for the stronger chat baselines.
+`tables/summary-test.csv` contains operational accuracy (failures count as wrong) and valid-only accuracy. Its MEAN rows weight the four tasks equally. Cost and latency there are means of task-level costs and p50s. `tables/per_task.csv` and `tables/selective.csv` overall rows instead pool valid items; do not interchange these aggregates. Paired overall rows pool only shared valid items. Wilson intervals ignore clustering and do not establish tied ranks. Claude costs are Anthropic list-price estimates. `tables/fastmode.md` records small paired priority-tier samples (43-97 items) and extrapolated full-run cost and latency; full fast-run accuracy was not measured. Selection curves compare each model's own run, with different denominators for the stronger chat baselines. `tables/coverage.md` compares every model at equal coverage on the same 713 shared items (each model keeps its most confident N%), with AURC and the p ≥ 0.9 cutoff counted against all items; `tables/coverage_curve.csv` feeds `charts/coverage.png`.
 
 Mind2Web is the oracle-candidate track: one positive plus nine random negatives. When2Call's pinned test has tool/clarification/refusal positives, but direct answers only as distractors. A planned moderation task was not run because WildGuard access was gated. Neither accepted-click accuracy nor tool-choice accuracy measures end-to-end agent success.
 
@@ -58,6 +58,7 @@ cp results/summary.csv results/summary-test.csv
 uv run --with httpx bench.py score --consistency > results/score-consistency.txt
 uv run --with httpx --with matplotlib analyze.py tables --split test
 uv run --with httpx --with matplotlib analyze.py fastmode --split test
+uv run --with httpx --with matplotlib analyze.py coverage --split test
 cp article/tables/* tables/
 uv run --with matplotlib chart.py --split test
 uv run --with matplotlib article_charts.py
