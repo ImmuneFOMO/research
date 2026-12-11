@@ -1,0 +1,50 @@
+SET
+SET
+### 1. One marketplace import: 500 orders with one created_at
+       created_at       | count |   min   |   max   
+------------------------+-------+---------+---------
+ 2026-12-10 18:00:00+00 |   500 | 4950000 | 4950499
+(1 row)
+
+### 2. Every page, 50 at a time, with three cursors
+CREATE TABLE
+NOTICE:  created_at < cursor: 99100 pages, 4955000 rows returned, 45000 of 5000000 orders never returned, 2320 ms
+NOTICE:  created_at <= cursor: page 1013 is the same 50 rows as page 1012, ids 4950499 to 4950450, created_at 2026-12-10 18:00:00+00; it never gets past them
+NOTICE:  created_at <= cursor: 1012 pages, 50600 rows returned, 49551 distinct, 1049 returned twice
+DO
+NOTICE:  (created_at, id) < cursor: 100000 pages, 5000000 rows returned, 0 of 5000000 orders never returned, 3559 ms
+### 3. The first 2,000 pages (100,000 orders) with OFFSET and with keyset, every column fetched
+NOTICE:  OFFSET: 100000 rows in 5276 ms
+NOTICE:  keyset: 100000 rows in 103 ms
+DO
+### 4. OFFSET while orders come in: 20 new orders between page 1 and page 2
+BEGIN
+SELECT 50
+INSERT 0 20
+ offset_page2_rows_already_on_page1 
+------------------------------------
+                                 20
+(1 row)
+
+ keyset_page2_rows_already_on_page1 
+------------------------------------
+                                  0
+(1 row)
+
+ROLLBACK
+### 5. OFFSET while orders go away: 20 orders from page 1 deleted before page 2
+BEGIN
+SELECT 50
+SELECT 50
+DELETE 20
+ offset_page2_rows_never_shown 
+-------------------------------
+                            20
+(1 row)
+
+ keyset_page2_rows_never_shown 
+-------------------------------
+                             0
+(1 row)
+
+ROLLBACK

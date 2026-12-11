@@ -1,0 +1,106 @@
+Timing is on.
+SET
+Time: 0.125 ms
+ setseed 
+---------
+ 
+(1 row)
+
+Time: 0.427 ms
+DROP TABLE
+Time: 0.132 ms
+NOTICE:  table "orders" does not exist, skipping
+CREATE TABLE
+Time: 2.136 ms
+INSERT 0 5000000
+Time: 11744.072 ms (00:11.744)
+CREATE INDEX
+Time: 1320.120 ms (00:01.320)
+CREATE INDEX
+Time: 1862.148 ms (00:01.862)
+CREATE INDEX
+Time: 1655.456 ms (00:01.655)
+CREATE INDEX
+Time: 202.937 ms
+ALTER TABLE
+Time: 0.367 ms
+VACUUM
+Time: 6442.561 ms (00:06.443)
+         relname         | relpages | reltuples |  size  
+-------------------------+----------+-----------+--------
+ orders                  |    41480 |   5000000 | 324 MB
+ orders_country_idx      |     4233 |   5000000 | 33 MB
+ orders_created_id_idx   |    19228 |   5000000 | 150 MB
+ orders_paid_created_idx |       79 |     28090 | 632 kB
+ orders_pkey             |    13712 |   5000000 | 107 MB
+ orders_status_idx       |     4301 |   5000000 | 34 MB
+(6 rows)
+
+Time: 0.920 ms
+ country |  count  |  pct  
+---------+---------+-------
+ US      | 2000000 | 40.00
+ GB      | 1000000 | 20.00
+ DE      |  750000 | 15.00
+ FR      |  500000 | 10.00
+ ES      |  350000 |  7.00
+ NL      |  200000 |  4.00
+ PL      |  100000 |  2.00
+ PT      |   50000 |  1.00
+ IE      |   25000 |  0.50
+ AT      |   15000 |  0.30
+ BE      |    5000 |  0.10
+ NO      |    2500 |  0.05
+ MT      |    1000 |  0.02
+ IS      |    1000 |  0.02
+ LU      |     500 |  0.01
+(15 rows)
+
+Time: 359.618 ms
+  status   |  count  |  pct   |          min           |          max           
+-----------+---------+--------+------------------------+------------------------
+ delivered | 4510496 | 90.210 | 2026-01-01 00:00:00+00 | 2026-11-30 05:20:00+00
+ refunded  |  191936 |  3.839 | 2026-01-01 00:00:00+00 | 2026-11-30 05:17:54+00
+ shipped   |  169344 |  3.387 | 2026-11-30 05:20:06+00 | 2026-12-12 05:20:00+00
+ cancelled |  100000 |  2.000 | 2026-01-01 00:00:00+00 | 2026-12-14 05:15:42+00
+ paid      |   27930 |  0.559 | 2026-12-12 05:20:06+00 | 2026-12-14 04:50:00+00
+ pending   |     294 |  0.006 | 2026-12-14 04:50:06+00 | 2026-12-14 05:20:00+00
+(6 rows)
+
+Time: 667.627 ms
+ orders_sharing_a_timestamp | timestamps 
+----------------------------+------------
+                      49999 |        100
+(1 row)
+
+Time: 1142.908 ms (00:01.143)
+  attname   | n_distinct | correlation 
+------------+------------+-------------
+ country    |         15 |  0.23967609
+ created_at | -0.9834396 |           1
+ status     |          6 |   0.8928567
+(3 rows)
+
+Time: 1.597 ms
+                  most_common_vals                   |                         most_common_freqs                         
+-----------------------------------------------------+-------------------------------------------------------------------
+ {delivered,refunded,shipped,cancelled,paid,pending} | {0.90191567,0.038354333,0.034031667,0.020019334,0.005618,6.1e-05}
+(1 row)
+
+Time: 0.386 ms
+              name               | setting 
+---------------------------------+---------
+ data_checksums                  | off
+ effective_io_concurrency        | 1
+ jit                             | off
+ max_parallel_workers_per_gather | 0
+ shared_buffers                  | 131072
+(5 rows)
+
+Time: 1.061 ms
+                                                       version                                                        
+----------------------------------------------------------------------------------------------------------------------
+ PostgreSQL 17.12 (Debian 17.12-1.pgdg13+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit
+(1 row)
+
+Time: 0.081 ms

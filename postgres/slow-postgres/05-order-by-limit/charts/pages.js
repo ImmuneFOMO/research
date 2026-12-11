@@ -1,0 +1,37 @@
+const { C, text, line, svg } = require('./common');
+const fs = require('fs');
+const r = JSON.parse(fs.readFileSync('../bench/bench-pg19.json')).cases.pages;
+const pages = Object.keys(r).filter(k => k.startsWith('offset_')).map(k => +k.slice(7));
+const series = k => pages.map(p => ({ p, ms: r[`${k}_${p}`].plain_ms_median }));
+const L = 110, R = 730, T = 280, B = 840, LX0 = 0, LX1 = 5, LY0 = Math.log10(0.02), LY1 = Math.log10(500);
+const X = p => L + (Math.log10(p) - LX0) / (LX1 - LX0) * (R - L);
+const Y = ms => B - (Math.log10(ms) - LY0) / (LY1 - LY0) * (B - T);
+const fmt = n => n.toLocaleString('en-US');
+let b = '';
+b += text(40, 66, 'OFFSET pays for every page before it', { size: 44, weight: 500 });
+b += text(40, 120, '50 orders per page, newest first, 5 million orders,', { size: 28, fill: C.gray });
+b += text(40, 156, 'plain query time, median of 45, PostgreSQL 19.0', { size: 28, fill: C.gray });
+[0.1, 1, 10, 100].forEach(v => {
+  b += line(L, Y(v), R, Y(v), { stroke: '#E4E4E4', sw: 1.5 });
+  b += text(L - 14, Y(v) + 9, v < 1 ? String(v) : v, { size: 26, fill: C.gray, anchor: 'end' });
+});
+b += line(L, B, R, B, { stroke: C.gray, sw: 2 });
+b += text(L - 14, T - 20, 'ms', { size: 26, fill: C.gray, anchor: 'end' });
+[1, 10, 100, 1000, 10000, 100000].forEach(p => {
+  b += line(X(p), B, X(p), B + 10, { stroke: C.gray, sw: 2 });
+  b += text(X(p), B + 44, fmt(p), { size: 26, fill: C.gray, anchor: 'middle' });
+});
+b += text((L + R) / 2, B + 90, 'page number (log scale)', { size: 26, fill: C.gray, anchor: 'middle' });
+const d = s => s.map((p, i) => (i ? 'L' : 'M') + X(p.p).toFixed(1) + ' ' + Y(p.ms).toFixed(1)).join(' ');
+const off = series('offset'), def = series('deferred'), key = series('keyset');
+b += `<path d="${d(def)}" fill="none" stroke="${C.silver}" stroke-width="4" stroke-linejoin="round" stroke-dasharray="12 8"/>`;
+b += `<path d="${d(off)}" fill="none" stroke="${C.ink}" stroke-width="5" stroke-linejoin="round"/>`;
+b += `<path d="${d(key)}" fill="none" stroke="${C.ink}" stroke-width="11" stroke-linejoin="round" stroke-linecap="round"/>`;
+b += `<path d="${d(key)}" fill="none" stroke="${C.lime}" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>`;
+const end = s => s[s.length - 1], LX = R + 18, ms = v => v >= 10 ? Math.round(v) + ' ms' : v.toFixed(1) + ' ms';
+b += text(LX, Y(end(off).ms) - 10, 'OFFSET', { size: 26, weight: 700 }) + text(LX, Y(end(off).ms) + 22, ms(end(off).ms), { size: 26 });
+b += text(LX, Y(end(def).ms) + 60, 'OFFSET on', { size: 26, fill: C.gray }) + text(LX, Y(end(def).ms) + 92, 'the index only', { size: 26, fill: C.gray });
+b += text(LX, Y(end(def).ms) + 124, ms(end(def).ms), { size: 26, fill: C.gray });
+b += text(LX, Y(end(key).ms) - 84, 'keyset', { size: 26, weight: 700 }) + text(LX, Y(end(key).ms) - 52, `${Math.min(...key.map(k => k.ms)).toFixed(2)} to`, { size: 26 });
+b += text(LX, Y(end(key).ms) - 20, `${Math.max(...key.map(k => k.ms)).toFixed(2)} ms`, { size: 26 });
+fs.writeFileSync('pages.svg', svg(1000, B + 120, b));

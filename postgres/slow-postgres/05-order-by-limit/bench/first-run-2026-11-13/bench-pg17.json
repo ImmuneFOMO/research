@@ -1,0 +1,4947 @@
+{
+ "server_version": "17.12 (Debian 17.12-1.pgdg13+1)",
+ "index_bytes": {
+  "orders_pkey": 112328704,
+  "orders_created_id_idx": 157515776,
+  "orders_country_idx": 34676736,
+  "orders_status_idx": 35233792,
+  "orders_paid_created_idx": 647168
+ },
+ "cursors": {
+  "1": [
+   "infinity",
+   0
+  ],
+  "10": [
+   "2026-12-14 04:35:06+00",
+   "4999551"
+  ],
+  "100": [
+   "2026-12-13 21:05:06+00",
+   "4995051"
+  ],
+  "1000": [
+   "2026-12-10 18:00:00+00",
+   "4950051"
+  ],
+  "10000": [
+   "2026-11-09 12:00:00+00",
+   "4500051"
+  ],
+  "50000": [
+   "2026-06-23 14:40:00+00",
+   "2500051"
+  ],
+  "100000": [
+   "2026-01-01 00:00:00+00",
+   "51"
+  ]
+ },
+ "cases": {
+  "no_index": {
+   "latest": {
+    "kept_indexes": [],
+    "settings": "",
+    "sql": "SELECT id, country, status, amount_cents, created_at FROM orders ORDER BY created_at DESC LIMIT 50",
+    "plan": "                                                          QUERY PLAN                                                           \n-------------------------------------------------------------------------------------------------------------------------------\n Limit  (cost=257576.40..257576.53 rows=50 width=32) (actual time=651.898..651.904 rows=50 loops=1)\n   Buffers: shared hit=41480\n   ->  Sort  (cost=257576.40..270076.40 rows=5000000 width=32) (actual time=651.896..651.898 rows=50 loops=1)\n         Sort Key: created_at DESC\n         Sort Method: top-N heapsort  Memory: 28kB\n         Buffers: shared hit=41480\n         ->  Seq Scan on orders  (cost=0.00..91480.00 rows=5000000 width=32) (actual time=0.007..203.487 rows=5000000 loops=1)\n               Buffers: shared hit=41480\n Planning Time: 0.068 ms\n Execution Time: 651.922 ms\n(10 rows)\n",
+    "nodes": [
+     {
+      "node": "Limit",
+      "cost": [
+       257576.4,
+       257576.53
+      ],
+      "est_rows": 50,
+      "rows": 50.0,
+      "loops": 1,
+      "buffers_hit": 41480
+     },
+     {
+      "node": "Sort",
+      "cost": [
+       257576.4,
+       270076.4
+      ],
+      "est_rows": 5000000,
+      "rows": 50.0,
+      "loops": 1,
+      "buffers_hit": 41480
+     },
+     {
+      "node": "Seq Scan on orders",
+      "cost": [
+       0.0,
+       91480.0
+      ],
+      "est_rows": 5000000,
+      "rows": 5000000.0,
+      "loops": 1,
+      "buffers_hit": 41480
+     }
+    ],
+    "execution_ms": 651.922,
+    "buffers_hit": 41480,
+    "plain_ms": [
+     434.942,
+     437.038,
+     430.715,
+     423.251,
+     420.464,
+     417.914,
+     416.742,
+     418.664,
+     417.349,
+     408.996,
+     415.199,
+     423.322,
+     420.281,
+     416.804,
+     418.354
+    ],
+    "plain_ms_median": 418.664
+   }
+  },
+  "sort_only": {
+   "latest": {
+    "kept_indexes": [
+     "orders_created_id_idx"
+    ],
+    "settings": "",
+    "sql": "SELECT id, country, status, amount_cents, created_at FROM orders ORDER BY created_at DESC LIMIT 50",
+    "plan": "                                                                        QUERY PLAN                                                                        \n----------------------------------------------------------------------------------------------------------------------------------------------------------\n Limit  (cost=0.43..2.91 rows=50 width=32) (actual time=0.005..0.012 rows=50 loops=1)\n   Buffers: shared hit=6\n   ->  Index Scan Backward using orders_created_id_idx on orders  (cost=0.43..247836.62 rows=5000000 width=32) (actual time=0.005..0.009 rows=50 loops=1)\n         Buffers: shared hit=6\n Planning Time: 0.010 ms\n Execution Time: 0.016 ms\n(6 rows)\n",
+    "nodes": [
+     {
+      "node": "Limit",
+      "cost": [
+       0.43,
+       2.91
+      ],
+      "est_rows": 50,
+      "rows": 50.0,
+      "loops": 1,
+      "buffers_hit": 6
+     },
+     {
+      "node": "Index Scan Backward using orders_created_id_idx on orders",
+      "cost": [
+       0.43,
+       247836.62
+      ],
+      "est_rows": 5000000,
+      "rows": 50.0,
+      "loops": 1,
+      "buffers_hit": 6
+     }
+    ],
+    "execution_ms": 0.016,
+    "buffers_hit": 6,
+    "plain_ms": [
+     0.065,
+     0.145,
+     0.044,
+     0.042,
+     0.053,
+     0.033,
+     0.032,
+     0.1,
+     0.042,
+     0.038,
+     0.033,
+     0.053,
+     0.035,
+     0.031,
+     0.031
+    ],
+    "plain_ms_median": 0.042
+   },
+   "latest_nulls_last": {
+    "kept_indexes": [
+     "orders_created_id_idx"
+    ],
+    "settings": "",
+    "sql": "SELECT id, country, status, amount_cents, created_at FROM orders ORDER BY created_at DESC NULLS LAST LIMIT 50",
+    "plan": "                                                          QUERY PLAN                                                           \n-------------------------------------------------------------------------------------------------------------------------------\n Limit  (cost=257576.40..257576.53 rows=50 width=32) (actual time=624.801..624.808 rows=50 loops=1)\n   Buffers: shared hit=41480\n   ->  Sort  (cost=257576.40..270076.40 rows=5000000 width=32) (actual time=624.798..624.801 rows=50 loops=1)\n         Sort Key: created_at DESC NULLS LAST\n         Sort Method: top-N heapsort  Memory: 28kB\n         Buffers: shared hit=41480\n         ->  Seq Scan on orders  (cost=0.00..91480.00 rows=5000000 width=32) (actual time=0.010..195.283 rows=5000000 loops=1)\n               Buffers: shared hit=41480\n Planning Time: 0.100 ms\n Execution Time: 624.832 ms\n(10 rows)\n",
+    "nodes": [
+     {
+      "node": "Limit",
+      "cost": [
+       257576.4,
+       257576.53
+      ],
+      "est_rows": 50,
+      "rows": 50.0,
+      "loops": 1,
+      "buffers_hit": 41480
+     },
+     {
+      "node": "Sort",
+      "cost": [
+       257576.4,
+       270076.4
+      ],
+      "est_rows": 5000000,
+      "rows": 50.0,
+      "loops": 1,
+      "buffers_hit": 41480
+     },
+     {
+      "node": "Seq Scan on orders",
+      "cost": [
+       0.0,
+       91480.0
+      ],
+      "est_rows": 5000000,
+      "rows": 5000000.0,
+      "loops": 1,
+      "buffers_hit": 41480
+     }
+    ],
+    "execution_ms": 624.832,
+    "buffers_hit": 41480,
+    "plain_ms": [
+     410.514,
+     406.246,
+     406.75,
+     409.639,
+     408.076,
+     417.255,
+     415.667,
+     418.46,
+     420.804,
+     416.518,
+     409.255,
+     405.839,
+     415.638,
+     416.193,
+     412.916
+    ],
+    "plain_ms_median": 412.916
+   },
+   "queue_oldest": {
+    "kept_indexes": [
+     "orders_created_id_idx"
+    ],
+    "settings": "",
+    "sql": "SELECT id, country, amount_cents, created_at FROM orders WHERE status = 'paid' ORDER BY created_at LIMIT 50",
+    "plan": "                                                                    QUERY PLAN                                                                     \n---------------------------------------------------------------------------------------------------------------------------------------------------\n Limit  (cost=0.43..468.61 rows=50 width=23) (actual time=325.079..325.088 rows=50 loops=1)\n   Buffers: shared hit=60317\n   ->  Index Scan using orders_created_id_idx on orders  (cost=0.43..260336.62 rows=27803 width=23) (actual time=325.078..325.083 rows=50 loops=1)\n         Filter: (status = 'paid'::text)\n         Rows Removed by Filter: 4971201\n         Buffers: shared hit=60317\n Planning Time: 0.071 ms\n Execution Time: 325.119 ms\n(8 rows)\n",
+    "nodes": [
+     {
+      "node": "Limit",
+      "cost": [
+       0.43,
+       468.61
+      ],
+      "est_rows": 50,
+      "rows": 50.0,
+      "loops": 1,
+      "buffers_hit": 60317
+     },
+     {
+      "node": "Index Scan using orders_created_id_idx on orders",
+      "cost": [
+       0.43,
+       260336.62
+      ],
+      "est_rows": 27803,
+      "rows": 50.0,
+      "loops": 1,
+      "buffers_hit": 60317,
+      "removed_by_filter": 4971201
+     }
+    ],
+    "execution_ms": 325.119,
+    "buffers_hit": 60317,
+    "plain_ms": [
+     313.864,
+     316.301,
+     314.638,
+     316.292,
+     319.693,
+     315.453,
+     311.889,
+     314.123,
+     317.305,
+     308.272,
+     314.713,
+     314.882,
+     315.502,
+     315.556,
+     318.631
+    ],
+    "plain_ms_median": 315.453
+   },
+   "queue_newest": {
+    "kept_indexes": [
+     "orders_created_id_idx"
+    ],
+    "settings": "",
+    "sql": "SELECT id, country, amount_cents, created_at FROM orders WHERE status = 'paid' ORDER BY created_at DESC LIMIT 50",
+    "plan": "                                                                       QUERY PLAN                                                                       \n--------------------------------------------------------------------------------------------------------------------------------------------------------\n Limit  (cost=0.43..468.61 rows=50 width=23) (actual time=0.046..0.054 rows=50 loops=1)\n   Buffers: shared hit=10\n   ->  Index Scan Backward using orders_created_id_idx on orders  (cost=0.43..260336.62 rows=27803 width=23) (actual time=0.045..0.050 rows=50 loops=1)\n         Filter: (status = 'paid'::text)\n         Rows Removed by Filter: 301\n         Buffers: shared hit=10\n Planning Time: 0.093 ms\n Execution Time: 0.066 ms\n(8 rows)\n",
+    "nodes": [
+     {
+      "node": "Limit",
+      "cost": [
+       0.43,
+       468.61
+      ],
+      "est_rows": 50,
+      "rows": 50.0,
+      "loops": 1,
+      "buffers_hit": 10
+     },
+     {
+      "node": "Index Scan Backward using orders_created_id_idx on orders",
+      "cost": [
+       0.43,
+       260336.62
+      ],
+      "est_rows": 27803,
+      "rows": 50.0,
+      "loops": 1,
+      "buffers_hit": 10,
+      "removed_by_filter": 301
+     }
+    ],
+    "execution_ms": 0.066,
+    "buffers_hit": 10,
+    "plain_ms": [
+     0.149,
+     0.116,
+     0.072,
+     0.065,
+     0.063,
+     0.058,
+     0.058,
+     0.109,
+     0.07,
+     0.129,
+     0.067,
+     0.095,
+     0.059,
+     0.058,
+     0.079
+    ],
+    "plain_ms_median": 0.07
+   },
+   "country_US": {
+    "kept_indexes": [
+     "orders_created_id_idx"
+    ],
+    "settings": "",
+    "sql": "SELECT id, status, amount_cents, created_at FROM orders WHERE country = 'US' ORDER BY created_at DESC LIMIT 50",
+    "plan": "                                                                        QUERY PLAN                                                                        \n----------------------------------------------------------------------------------------------------------------------------------------------------------\n Limit  (cost=0.43..6.94 rows=50 width=29) (actual time=0.003..0.017 rows=50 loops=1)\n   Buffers: shared hit=6\n   ->  Index Scan Backward using orders_created_id_idx on orders  (cost=0.43..260336.62 rows=2001533 width=29) (actual time=0.003..0.014 rows=50 loops=1)\n         Filter: (country = 'US'::text)\n         Rows Removed by Filter: 75\n         Buffers: shared hit=6\n Planning Time: 0.017 ms\n Execution Time: 0.021 ms\n(8 rows)\n",
+    "nodes": [
+     {
+      "node": "Limit",
+      "cost": [
+       0.43,
+       6.94
+      ],
+      "est_rows": 50,
+      "rows": 50.0,
+      "loops": 1,
+      "buffers_hit": 6
+     },
+     {
+      "node": "Index Scan Backward using orders_created_id_idx on orders",
+      "cost": [
+       0.43,
+       260336.62
+      ],
+      "est_rows": 2001533,
+      "rows": 50.0,
+      "loops": 1,
+      "buffers_hit": 6,
+      "removed_by_filter": 75
+     }
+    ],
+    "execution_ms": 0.021,
+    "buffers_hit": 6,
+    "plain_ms": [
+     0.077,
+     0.047,
+     0.057,
+     0.361,
+     0.07,
+     0.05,
+     0.048,
+     0.047,
+     0.05,
+     0.052,
+     0.059,
+     0.048,
+     0.047,
+     0.109,
+     0.081
+    ],
+    "plain_ms_median": 0.052
+   },
+   "country_GB": {
+    "kept_indexes": [
+     "orders_created_id_idx"
+    ],
+    "settings": "",
+    "sql": "SELECT id, status, amount_cents, created_at FROM orders WHERE country = 'GB' ORDER BY created_at DESC LIMIT 50",
+    "plan": "                                                                       QUERY PLAN                                                                        \n---------------------------------------------------------------------------------------------------------------------------------------------------------\n Limit  (cost=0.43..13.46 rows=50 width=29) (actual time=0.003..0.022 rows=50 loops=1)\n   Buffers: shared hit=7\n   ->  Index Scan Backward using orders_created_id_idx on orders  (cost=0.43..260336.62 rows=999095 width=29) (actual time=0.003..0.019 rows=50 loops=1)\n         Filter: (country = 'GB'::text)\n         Rows Removed by Filter: 198\n         Buffers: shared hit=7\n Planning Time: 0.012 ms\n Execution Time: 0.025 ms\n(8 rows)\n",
+    "nodes": [
+     {
+      "node": "Limit",
+      "cost": [
+       0.43,
+       13.46
+      ],
+      "est_rows": 50,
+      "rows": 50.0,
+      "loops": 1,
+      "buffers_hit": 7
+     },
+     {
+      "node": "Index Scan Backward using orders_created_id_idx on orders",
+      "cost": [
+       0.43,
+       260336.62
+      ],
+      "est_rows": 999095,
+      "rows": 50.0,
+      "loops": 1,
+      "buffers_hit": 7,
+      "removed_by_filter": 198
+     }
+    ],
+    "execution_ms": 0.025,
+    "buffers_hit": 7,
+    "plain_ms": [
+     0.054,
+     0.063,
+     0.047,
+     0.049,
+     0.056,
+     0.057,
+     0.054,
+     0.05,
+     0.055,
+     0.046,
+     0.045,
+     0.045,
+     0.048,
+     0.047,
+     0.052
+    ],
+    "plain_ms_median": 0.05
+   },
+   "country_DE": {
+    "kept_indexes": [
+     "orders_created_id_idx"
+    ],
+    "settings": "",
+    "sql": "SELECT id, status, amount_cents, created_at FROM orders WHERE country = 'DE' ORDER BY created_at DESC LIMIT 50",
+    "plan": "                                                                       QUERY PLAN                                                                        \n---------------------------------------------------------------------------------------------------------------------------------------------------------\n Limit  (cost=0.43..17.77 rows=50 width=29) (actual time=0.008..0.037 rows=50 loops=1)\n   Buffers: shared hit=10\n   ->  Index Scan Backward using orders_created_id_idx on orders  (cost=0.43..260336.62 rows=750587 width=29) (actual time=0.008..0.034 rows=50 loops=1)\n         Filter: (country = 'DE'::text)\n         Rows Removed by Filter: 283\n         Buffers: shared hit=10\n Planning Time: 0.034 ms\n Execution Time: 0.045 ms\n(8 rows)\n",
+    "nodes": [
+     {
+      "node": "Limit",
+      "cost": [
+       0.43,
+       17.77
+      ],
+      "est_rows": 50,
+      "rows": 50.0,
+      "loops": 1,
+      "buffers_hit": 10
+     },
+     {
+      "node": "Index Scan Backward using orders_created_id_idx on orders",
+      "cost": [
+       0.43,
+       260336.62
+      ],
+      "est_rows": 750587,
+      "rows": 50.0,
+      "loops": 1,
+      "buffers_hit": 10,
+      "removed_by_filter": 283
+     }
+    ],
+    "execution_ms": 0.045,
+    "buffers_hit": 10,
+    "plain_ms": [
+     0.053,
+     0.054,
+     0.053,
+     0.052,
+     0.053,
+     0.053,
+     0.058,
+     0.063,
+     0.053,
+     0.117,
+     0.082,
+     0.06,
+     0.059,
+     0.068,
+     0.068
+    ],
+    "plain_ms_median": 0.058
+   },
+   "country_FR": {
+    "kept_indexes": [
+     "orders_created_id_idx"
+    ],
+    "settings": "",
+    "sql": "SELECT id, status, amount_cents, created_at FROM orders WHERE country = 'FR' ORDER BY created_at DESC LIMIT 50",
+    "plan": "                                                                       QUERY PLAN                                                                        \n---------------------------------------------------------------------------------------------------------------------------------------------------------\n Limit  (cost=0.43..26.46 rows=50 width=29) (actual time=0.003..0.040 rows=50 loops=1)\n   Buffers: shared hit=11\n   ->  Index Scan Backward using orders_created_id_idx on orders  (cost=0.43..260336.62 rows=500082 width=29) (actual time=0.003..0.037 rows=50 loops=1)\n         Filter: (country = 'FR'::text)\n         Rows Removed by Filter: 434\n         Buffers: shared hit=11\n Planning Time: 0.016 ms\n Execution Time: 0.044 ms\n(8 rows)\n",
+    "nodes": [
+     {
+      "node": "Limit",
+      "cost": [
+       0.43,
+       26.46
+      ],
+      "est_rows": 50,
+      "rows": 50.0,
+      "loops": 1,
+      "buffers_hit": 11
+     },
+     {
+      "node": "Index Scan Backward using orders_created_id_idx on orders",
+      "cost": [
+       0.43,
+       260336.62
+      ],
+      "est_rows": 500082,
+      "rows": 50.0,
+      "loops": 1,
+      "buffers_hit": 11,
+      "removed_by_filter": 434
+     }
+    ],
+    "execution_ms": 0.044,
+    "buffers_hit": 11,
+    "plain_ms": [
+     0.067,
+     0.066,
+     0.067,
+     0.095,
+     0.134,
+     0.073,
+     0.067,
+     0.068,
+     0.067,
+     0.207,
+     0.077,
+     0.064,
+     0.062,
+     0.069,
+     0.06
+    ],
+    "plain_ms_median": 0.067
+   },
+   "country_ES": {
+    "kept_indexes": [
+     "orders_created_id_idx"
+    ],
+    "settings": "",
+    "sql": "SELECT id, status, amount_cents, created_at FROM orders WHERE country = 'ES' ORDER BY created_at DESC LIMIT 50",
+    "plan": "                                                                       QUERY PLAN                                                                        \n---------------------------------------------------------------------------------------------------------------------------------------------------------\n Limit  (cost=0.43..37.69 rows=50 width=29) (actual time=0.002..0.048 rows=50 loops=1)\n   Buffers: shared hit=15\n   ->  Index Scan Backward using orders_created_id_idx on orders  (cost=0.43..260336.62 rows=349382 width=29) (actual time=0.002..0.045 rows=50 loops=1)\n         Filter: (country = 'ES'::text)\n         Rows Removed by Filter: 660\n         Buffers: shared hit=15\n Planning Time: 0.009 ms\n Execution Time: 0.053 ms\n(8 rows)\n",
+    "nodes": [
+     {
+      "node": "Limit",
+      "cost": [
+       0.43,
+       37.69
+      ],
+      "est_rows": 50,
+      "rows": 50.0,
+      "loops": 1,
+      "buffers_hit": 15
+     },
+     {
+      "node": "Index Scan Backward using orders_created_id_idx on orders",
+      "cost": [
+       0.43,
+       260336.62
+      ],
+      "est_rows": 349382,
+      "rows": 50.0,
+      "loops": 1,
+      "buffers_hit": 15,
+      "removed_by_filter": 660
+     }
+    ],
+    "execution_ms": 0.053,
+    "buffers_hit": 15,
+    "plain_ms": [
+     0.085,
+     0.083,
+     0.074,
+     0.073,
+     0.087,
+     0.073,
+     0.076,
+     0.073,
+     0.072,
+     0.072,
+     0.079,
+     0.074,
+     0.076,
+     0.081,
+     0.072
+    ],
+    "plain_ms_median": 0.074
+   },
+   "country_NL": {
+    "kept_indexes": [
+     "orders_created_id_idx"
+    ],
+    "settings": "",
+    "sql": "SELECT id, status, amount_cents, created_at FROM orders WHERE country = 'NL' ORDER BY created_at DESC LIMIT 50",
+    "plan": "                                                                       QUERY PLAN                                                                        \n---------------------------------------------------------------------------------------------------------------------------------------------------------\n Limit  (cost=0.43..65.55 rows=50 width=29) (actual time=0.001..0.075 rows=50 loops=1)\n   Buffers: shared hit=22\n   ->  Index Scan Backward using orders_created_id_idx on orders  (cost=0.43..260336.62 rows=199903 width=29) (actual time=0.001..0.073 rows=50 loops=1)\n         Filter: (country = 'NL'::text)\n         Rows Removed by Filter: 1164\n         Buffers: shared hit=22\n Planning Time: 0.006 ms\n Execution Time: 0.078 ms\n(8 rows)\n",
+    "nodes": [
+     {
+      "node": "Limit",
+      "cost": [
+       0.43,
+       65.55
+      ],
+      "est_rows": 50,
+      "rows": 50.0,
+      "loops": 1,
+      "buffers_hit": 22
+     },
+     {
+      "node": "Index Scan Backward using orders_created_id_idx on orders",
+      "cost": [
+       0.43,
+       260336.62
+      ],
+      "est_rows": 199903,
+      "rows": 50.0,
+      "loops": 1,
+      "buffers_hit": 22,
+      "removed_by_filter": 1164
+     }
+    ],
+    "execution_ms": 0.078,
+    "buffers_hit": 22,
+    "plain_ms": [
+     0.105,
+     0.104,
+     0.099,
+     0.099,
+     0.099,
+     0.098,
+     0.101,
+     0.099,
+     0.101,
+     0.099,
+     0.102,
+     0.1,
+     0.099,
+     0.13,
+     0.147
+    ],
+    "plain_ms_median": 0.1
+   },
+   "country_PL": {
+    "kept_indexes": [
+     "orders_created_id_idx"
+    ],
+    "settings": "",
+    "sql": "SELECT id, status, amount_cents, created_at FROM orders WHERE country = 'PL' ORDER BY created_at DESC LIMIT 50",
+    "plan": "                                                                       QUERY PLAN                                                                       \n--------------------------------------------------------------------------------------------------------------------------------------------------------\n Limit  (cost=0.43..131.45 rows=50 width=29) (actual time=0.002..0.147 rows=50 loops=1)\n   Buffers: shared hit=41\n   ->  Index Scan Backward using orders_created_id_idx on orders  (cost=0.43..260336.62 rows=99355 width=29) (actual time=0.002..0.144 rows=50 loops=1)\n         Filter: (country = 'PL'::text)\n         Rows Removed by Filter: 2376\n         Buffers: shared hit=41\n Planning Time: 0.007 ms\n Execution Time: 0.160 ms\n(8 rows)\n",
+    "nodes": [
+     {
+      "node": "Limit",
+      "cost": [
+       0.43,
+       131.45
+      ],
+      "est_rows": 50,
+      "rows": 50.0,
+      "loops": 1,
+      "buffers_hit": 41
+     },
+     {
+      "node": "Index Scan Backward using orders_created_id_idx on orders",
+      "cost": [
+       0.43,
+       260336.62
+      ],
+      "est_rows": 99355,
+      "rows": 50.0,
+      "loops": 1,
+      "buffers_hit": 41,
+      "removed_by_filter": 2376
+     }
+    ],
+    "execution_ms": 0.16,
+    "buffers_hit": 41,
+    "plain_ms": [
+     0.176,
+     0.18,
+     0.177,
+     0.193,
+     0.178,
+     0.178,
+     0.182,
+     0.211,
+     0.177,
+     0.175,
+     0.182,
+     0.176,
+     0.175,
+     0.175,
+     0.18
+    ],
+    "plain_ms_median": 0.178
+   },
+   "country_PT": {
+    "kept_indexes": [
+     "orders_created_id_idx"
+    ],
+    "settings": "",
+    "sql": "SELECT id, status, amount_cents, created_at FROM orders WHERE country = 'PT' ORDER BY created_at DESC LIMIT 50",
+    "plan": "                                                                       QUERY PLAN                                                                       \n--------------------------------------------------------------------------------------------------------------------------------------------------------\n Limit  (cost=0.43..260.33 rows=50 width=29) (actual time=0.007..0.289 rows=50 loops=1)\n   Buffers: shared hit=78\n   ->  Index Scan Backward using orders_created_id_idx on orders  (cost=0.43..260336.62 rows=50085 width=29) (actual time=0.006..0.286 rows=50 loops=1)\n         Filter: (country = 'PT'::text)\n         Rows Removed by Filter: 4876\n         Buffers: shared hit=78\n Planning Time: 0.006 ms\n Execution Time: 0.291 ms\n(8 rows)\n",
+    "nodes": [
+     {
+      "node": "Limit",
+      "cost": [
+       0.43,
+       260.33
+      ],
+      "est_rows": 50,
+      "rows": 50.0,
+      "loops": 1,
+      "buffers_hit": 78
+     },
+     {
+      "node": "Index Scan Backward using orders_created_id_idx on orders",
+      "cost": [
+       0.43,
+       260336.62
+      ],
+      "est_rows": 50085,
+      "rows": 50.0,
+      "loops": 1,
+      "buffers_hit": 78,
+      "removed_by_filter": 4876
+     }
+    ],
+    "execution_ms": 0.291,
+    "buffers_hit": 78,
+    "plain_ms": [
+     0.326,
+     0.341,
+     0.322,
+     0.329,
+     0.321,
+     0.327,
+     0.327,
+     0.334,
+     0.331,
+     0.34,
+     0.333,
+     0.336,
+     0.342,
+     0.331,
+     0.34
+    ],
+    "plain_ms_median": 0.331
+   },
+   "country_IE": {
+    "kept_indexes": [
+     "orders_created_id_idx"
+    ],
+    "settings": "",
+    "sql": "SELECT id, status, amount_cents, created_at FROM orders WHERE country = 'IE' ORDER BY created_at DESC LIMIT 50",
+    "plan": "                                                                       QUERY PLAN                                                                       \n--------------------------------------------------------------------------------------------------------------------------------------------------------\n Limit  (cost=0.43..522.32 rows=50 width=29) (actual time=0.005..0.589 rows=50 loops=1)\n   Buffers: shared hit=156\n   ->  Index Scan Backward using orders_created_id_idx on orders  (cost=0.43..260336.62 rows=24942 width=29) (actual time=0.005..0.586 rows=50 loops=1)\n         Filter: (country = 'IE'::text)\n         Rows Removed by Filter: 9965\n         Buffers: shared hit=156\n Planning Time: 0.007 ms\n Execution Time: 0.592 ms\n(8 rows)\n",
+    "nodes": [
+     {
+      "node": "Limit",
+      "cost": [
+       0.43,
+       522.32
+      ],
+      "est_rows": 50,
+      "rows": 50.0,
+      "loops": 1,
+      "buffers_hit": 156
+     },
+     {
+      "node": "Index Scan Backward using orders_created_id_idx on orders",
+      "cost": [
+       0.43,
+       260336.62
+      ],
+      "est_rows": 24942,
+      "rows": 50.0,
+      "loops": 1,
+      "buffers_hit": 156,
+      "removed_by_filter": 9965
+     }
+    ],
+    "execution_ms": 0.592,
+    "buffers_hit": 156,
+    "plain_ms": [
+     0.652,
+     0.649,
+     0.649,
+     0.637,
+     0.634,
+     0.623,
+     0.643,
+     0.695,
+     0.64,
+     0.628,
+     0.715,
+     0.633,
+     0.616,
+     0.63,
+     0.61
+    ],
+    "plain_ms_median": 0.637
+   },
+   "country_AT": {
+    "kept_indexes": [
+     "orders_created_id_idx"
+    ],
+    "settings": "",
+    "sql": "SELECT id, status, amount_cents, created_at FROM orders WHERE country = 'AT' ORDER BY created_at DESC LIMIT 50",
+    "plan": "                                                                       QUERY PLAN                                                                       \n--------------------------------------------------------------------------------------------------------------------------------------------------------\n Limit  (cost=0.43..865.74 rows=50 width=29) (actual time=0.023..0.972 rows=50 loops=1)\n   Buffers: shared hit=243\n   ->  Index Scan Backward using orders_created_id_idx on orders  (cost=0.43..260336.62 rows=15043 width=29) (actual time=0.023..0.969 rows=50 loops=1)\n         Filter: (country = 'AT'::text)\n         Rows Removed by Filter: 15799\n         Buffers: shared hit=243\n Planning Time: 0.008 ms\n Execution Time: 0.975 ms\n(8 rows)\n",
+    "nodes": [
+     {
+      "node": "Limit",
+      "cost": [
+       0.43,
+       865.74
+      ],
+      "est_rows": 50,
+      "rows": 50.0,
+      "loops": 1,
+      "buffers_hit": 243
+     },
+     {
+      "node": "Index Scan Backward using orders_created_id_idx on orders",
+      "cost": [
+       0.43,
+       260336.62
+      ],
+      "est_rows": 15043,
+      "rows": 50.0,
+      "loops": 1,
+      "buffers_hit": 243,
+      "removed_by_filter": 15799
+     }
+    ],
+    "execution_ms": 0.975,
+    "buffers_hit": 243,
+    "plain_ms": [
+     0.954,
+     0.972,
+     0.967,
+     0.962,
+     0.965,
+     0.975,
+     0.967,
+     0.964,
+     1.182,
+     1.129,
+     0.977,
+     0.977,
+     0.986,
+     0.95,
+     0.946
+    ],
+    "plain_ms_median": 0.967
+   },
+   "country_BE": {
+    "kept_indexes": [
+     "orders_created_id_idx"
+    ],
+    "settings": "",
+    "sql": "SELECT id, status, amount_cents, created_at FROM orders WHERE country = 'BE' ORDER BY created_at DESC LIMIT 50",
+    "plan": "                                                                      QUERY PLAN                                                                       \n-------------------------------------------------------------------------------------------------------------------------------------------------------\n Limit  (cost=0.43..2615.30 rows=50 width=29) (actual time=0.027..3.138 rows=50 loops=1)\n   Buffers: shared hit=770\n   ->  Index Scan Backward using orders_created_id_idx on orders  (cost=0.43..260336.62 rows=4978 width=29) (actual time=0.027..3.135 rows=50 loops=1)\n         Filter: (country = 'BE'::text)\n         Rows Removed by Filter: 50715\n         Buffers: shared hit=770\n Planning Time: 0.016 ms\n Execution Time: 3.143 ms\n(8 rows)\n",
+    "nodes": [
+     {
+      "node": "Limit",
+      "cost": [
+       0.43,
+       2615.3
+      ],
+      "est_rows": 50,
+      "rows": 50.0,
+      "loops": 1,
+      "buffers_hit": 770
+     },
+     {
+      "node": "Index Scan Backward using orders_created_id_idx on orders",
+      "cost": [
+       0.43,
+       260336.62
+      ],
+      "est_rows": 4978,
+      "rows": 50.0,
+      "loops": 1,
+      "buffers_hit": 770,
+      "removed_by_filter": 50715
+     }
+    ],
+    "execution_ms": 3.143,
+    "buffers_hit": 770,
+    "plain_ms": [
+     3.048,
+     3.005,
+     2.982,
+     3.015,
+     3.062,
+     3.03,
+     2.999,
+     4.14,
+     3.061,
+     3.077,
+     3.093,
+     3.04,
+     3.039,
+     3.012,
+     3.006
+    ],
+    "plain_ms_median": 3.039
+   },
+   "country_NO": {
+    "kept_indexes": [
+     "orders_created_id_idx"
+    ],
+    "settings": "",
+    "sql": "SELECT id, status, amount_cents, created_at FROM orders WHERE country = 'NO' ORDER BY created_at DESC LIMIT 50",
+    "plan": "                                                                      QUERY PLAN                                                                       \n-------------------------------------------------------------------------------------------------------------------------------------------------------\n Limit  (cost=0.43..5228.07 rows=50 width=29) (actual time=0.114..6.462 rows=50 loops=1)\n   Buffers: shared hit=1469\n   ->  Index Scan Backward using orders_created_id_idx on orders  (cost=0.43..260336.62 rows=2490 width=29) (actual time=0.114..6.458 rows=50 loops=1)\n         Filter: (country = 'NO'::text)\n         Rows Removed by Filter: 97135\n         Buffers: shared hit=1469\n Planning Time: 0.042 ms\n Execution Time: 6.473 ms\n(8 rows)\n",
+    "nodes": [
+     {
+      "node": "Limit",
+      "cost": [
+       0.43,
+       5228.07
+      ],
+      "est_rows": 50,
+      "rows": 50.0,
+      "loops": 1,
+      "buffers_hit": 1469
+     },
+     {
+      "node": "Index Scan Backward using orders_created_id_idx on orders",
+      "cost": [
+       0.43,
+       260336.62
+      ],
+      "est_rows": 2490,
+      "rows": 50.0,
+      "loops": 1,
+      "buffers_hit": 1469,
+      "removed_by_filter": 97135
+     }
+    ],
+    "execution_ms": 6.473,
+    "buffers_hit": 1469,
+    "plain_ms": [
+     5.763,
+     5.611,
+     5.554,
+     5.808,
+     5.692,
+     5.655,
+     5.893,
+     5.738,
+     5.814,
+     6.011,
+     5.904,
+     6.013,
+     6.176,
+     6.291,
+     6.085
+    ],
+    "plain_ms_median": 5.814
+   },
+   "country_IS": {
+    "kept_indexes": [
+     "orders_created_id_idx"
+    ],
+    "settings": "",
+    "sql": "SELECT id, status, amount_cents, created_at FROM orders WHERE country = 'IS' ORDER BY created_at DESC LIMIT 50",
+    "plan": "                                                                       QUERY PLAN                                                                       \n--------------------------------------------------------------------------------------------------------------------------------------------------------\n Limit  (cost=0.43..12888.36 rows=50 width=29) (actual time=0.091..17.652 rows=50 loops=1)\n   Buffers: shared hit=3794\n   ->  Index Scan Backward using orders_created_id_idx on orders  (cost=0.43..260336.62 rows=1010 width=29) (actual time=0.090..17.646 rows=50 loops=1)\n         Filter: (country = 'IS'::text)\n         Rows Removed by Filter: 248543\n         Buffers: shared hit=3794\n Planning Time: 0.051 ms\n Execution Time: 17.667 ms\n(8 rows)\n",
+    "nodes": [
+     {
+      "node": "Limit",
+      "cost": [
+       0.43,
+       12888.36
+      ],
+      "est_rows": 50,
+      "rows": 50.0,
+      "loops": 1,
+      "buffers_hit": 3794
+     },
+     {
+      "node": "Index Scan Backward using orders_created_id_idx on orders",
+      "cost": [
+       0.43,
+       260336.62
+      ],
+      "est_rows": 1010,
+      "rows": 50.0,
+      "loops": 1,
+      "buffers_hit": 3794,
+      "removed_by_filter": 248543
+     }
+    ],
+    "execution_ms": 17.667,
+    "buffers_hit": 3794,
+    "plain_ms": [
+     16.482,
+     16.904,
+     17.14,
+     17.747,
+     17.099,
+     16.984,
+     17.085,
+     17.326,
+     17.862,
+     17.61,
+     17.079,
+     17.216,
+     17.296,
+     17.203,
+     17.559
+    ],
+    "plain_ms_median": 17.203
+   },
+   "country_LU": {
+    "kept_indexes": [
+     "orders_created_id_idx"
+    ],
+    "settings": "",
+    "sql": "SELECT id, status, amount_cents, created_at FROM orders WHERE country = 'LU' ORDER BY created_at DESC LIMIT 50",
+    "plan": "                                                                      QUERY PLAN                                                                       \n-------------------------------------------------------------------------------------------------------------------------------------------------------\n Limit  (cost=0.43..26839.21 rows=50 width=29) (actual time=0.447..34.795 rows=50 loops=1)\n   Buffers: shared hit=7631\n   ->  Index Scan Backward using orders_created_id_idx on orders  (cost=0.43..260336.62 rows=485 width=29) (actual time=0.446..34.790 rows=50 loops=1)\n         Filter: (country = 'LU'::text)\n         Rows Removed by Filter: 488346\n         Buffers: shared hit=7631\n Planning Time: 0.053 ms\n Execution Time: 34.811 ms\n(8 rows)\n",
+    "nodes": [
+     {
+      "node": "Limit",
+      "cost": [
+       0.43,
+       26839.21
+      ],
+      "est_rows": 50,
+      "rows": 50.0,
+      "loops": 1,
+      "buffers_hit": 7631
+     },
+     {
+      "node": "Index Scan Backward using orders_created_id_idx on orders",
+      "cost": [
+       0.43,
+       260336.62
+      ],
+      "est_rows": 485,
+      "rows": 50.0,
+      "loops": 1,
+      "buffers_hit": 7631,
+      "removed_by_filter": 488346
+     }
+    ],
+    "execution_ms": 34.811,
+    "buffers_hit": 7631,
+    "plain_ms": [
+     34.091,
+     33.249,
+     34.093,
+     34.462,
+     33.738,
+     33.971,
+     34.711,
+     34.072,
+     33.765,
+     34.599,
+     34.092,
+     34.108,
+     34.744,
+     34.23,
+     34.632
+    ],
+    "plain_ms_median": 34.093
+   }
+  },
+  "filter_only": {
+   "queue_oldest": {
+    "kept_indexes": [
+     "orders_country_idx",
+     "orders_status_idx"
+    ],
+    "settings": "",
+    "sql": "SELECT id, country, amount_cents, created_at FROM orders WHERE status = 'paid' ORDER BY created_at LIMIT 50",
+    "plan": "                                                                    QUERY PLAN                                                                     \n---------------------------------------------------------------------------------------------------------------------------------------------------\n Limit  (cost=18561.07..18561.20 rows=50 width=23) (actual time=4.127..4.131 rows=50 loops=1)\n   Buffers: shared hit=239\n   ->  Sort  (cost=18561.07..18630.58 rows=27803 width=23) (actual time=4.127..4.128 rows=50 loops=1)\n         Sort Key: created_at\n         Sort Method: top-N heapsort  Memory: 28kB\n         Buffers: shared hit=239\n         ->  Index Scan using orders_status_idx on orders  (cost=0.43..17637.48 rows=27803 width=23) (actual time=0.014..2.230 rows=27930 loops=1)\n               Index Cond: (status = 'paid'::text)\n               Buffers: shared hit=239\n Planning Time: 0.038 ms\n Execution Time: 4.141 ms\n(11 rows)\n",
+    "nodes": [
+     {
+      "node": "Limit",
+      "cost": [
+       18561.07,
+       18561.2
+      ],
+      "est_rows": 50,
+      "rows": 50.0,
+      "loops": 1,
+      "buffers_hit": 239
+     },
+     {
+      "node": "Sort",
+      "cost": [
+       18561.07,
+       18630.58
+      ],
+      "est_rows": 27803,
+      "rows": 50.0,
+      "loops": 1,
+      "buffers_hit": 239
+     },
+     {
+      "node": "Index Scan using orders_status_idx on orders",
+      "cost": [
+       0.43,
+       17637.48
+      ],
+      "est_rows": 27803,
+      "rows": 27930.0,
+      "loops": 1,
+      "buffers_hit": 239
+     }
+    ],
+    "execution_ms": 4.141,
+    "buffers_hit": 239,
+    "plain_ms": [
+     3.028,
+     2.999,
+     2.964,
+     3.039,
+     3.029,
+     2.978,
+     3.076,
+     3.133,
+     3.014,
+     3.218,
+     3.204,
+     3.085,
+     3.111,
+     3.085,
+     3.034
+    ],
+    "plain_ms_median": 3.039
+   },
+   "queue_newest": {
+    "kept_indexes": [
+     "orders_country_idx",
+     "orders_status_idx"
+    ],
+    "settings": "",
+    "sql": "SELECT id, country, amount_cents, created_at FROM orders WHERE status = 'paid' ORDER BY created_at DESC LIMIT 50",
+    "plan": "                                                                    QUERY PLAN                                                                     \n---------------------------------------------------------------------------------------------------------------------------------------------------\n Limit  (cost=18561.07..18561.20 rows=50 width=23) (actual time=5.260..5.265 rows=50 loops=1)\n   Buffers: shared hit=239\n   ->  Sort  (cost=18561.07..18630.58 rows=27803 width=23) (actual time=5.260..5.262 rows=50 loops=1)\n         Sort Key: created_at DESC\n         Sort Method: top-N heapsort  Memory: 32kB\n         Buffers: shared hit=239\n         ->  Index Scan using orders_status_idx on orders  (cost=0.43..17637.48 rows=27803 width=23) (actual time=0.012..2.235 rows=27930 loops=1)\n               Index Cond: (status = 'paid'::text)\n               Buffers: shared hit=239\n Planning Time: 0.051 ms\n Execution Time: 5.278 ms\n(11 rows)\n",
+    "nodes": [
+     {
+      "node": "Limit",
+      "cost": [
+       18561.07,
+       18561.2
+      ],
+      "est_rows": 50,
+      "rows": 50.0,
+      "loops": 1,
+      "buffers_hit": 239
+     },
+     {
+      "node": "Sort",
+      "cost": [
+       18561.07,
+       18630.58
+      ],
+      "est_rows": 27803,
+      "rows": 50.0,
+      "loops": 1,
+      "buffers_hit": 239
+     },
+     {
+      "node": "Index Scan using orders_status_idx on orders",
+      "cost": [
+       0.43,
+       17637.48
+      ],
+      "est_rows": 27803,
+      "rows": 27930.0,
+      "loops": 1,
+      "buffers_hit": 239
+     }
+    ],
+    "execution_ms": 5.278,
+    "buffers_hit": 239,
+    "plain_ms": [
+     4.22,
+     4.158,
+     4.085,
+     4.187,
+     4.181,
+     4.175,
+     4.265,
+     4.293,
+     4.32,
+     4.227,
+     4.159,
+     4.303,
+     4.365,
+     4.331,
+     4.324
+    ],
+    "plain_ms_median": 4.227
+   },
+   "country_US": {
+    "kept_indexes": [
+     "orders_country_idx",
+     "orders_status_idx"
+    ],
+    "settings": "",
+    "sql": "SELECT id, status, amount_cents, created_at FROM orders WHERE country = 'US' ORDER BY created_at DESC LIMIT 50",
+    "plan": "                                                                       QUERY PLAN                                                                        \n---------------------------------------------------------------------------------------------------------------------------------------------------------\n Limit  (cost=155280.96..155281.09 rows=50 width=29) (actual time=472.504..472.510 rows=50 loops=1)\n   Buffers: shared hit=43167\n   ->  Sort  (cost=155280.96..160284.80 rows=2001533 width=29) (actual time=472.502..472.505 rows=50 loops=1)\n         Sort Key: created_at DESC\n         Sort Method: top-N heapsort  Memory: 28kB\n         Buffers: shared hit=43167\n         ->  Bitmap Heap Scan on orders  (cost=22292.31..88791.48 rows=2001533 width=29) (actual time=31.555..230.016 rows=2000000 loops=1)\n               Recheck Cond: (country = 'US'::text)\n               Heap Blocks: exact=41480\n               Buffers: shared hit=43167\n               ->  Bitmap Index Scan on orders_country_idx  (cost=0.00..21791.93 rows=2001533 width=0) (actual time=27.296..27.296 rows=2000000 loops=1)\n                     Index Cond: (country = 'US'::text)\n                     Buffers: shared hit=1687\n Planning Time: 0.107 ms\n Execution Time: 472.534 ms\n(15 rows)\n",
+    "nodes": [
+     {
+      "node": "Limit",
+      "cost": [
+       155280.96,
+       155281.09
+      ],
+      "est_rows": 50,
+      "rows": 50.0,
+      "loops": 1,
+      "buffers_hit": 43167
+     },
+     {
+      "node": "Sort",
+      "cost": [
+       155280.96,
+       160284.8
+      ],
+      "est_rows": 2001533,
+      "rows": 50.0,
+      "loops": 1,
+      "buffers_hit": 43167
+     },
+     {
+      "node": "Bitmap Heap Scan on orders",
+      "cost": [
+       22292.31,
+       88791.48
+      ],
+      "est_rows": 2001533,
+      "rows": 2000000.0,
+      "loops": 1,
+      "buffers_hit": 43167
+     },
+     {
+      "node": "Bitmap Index Scan on orders_country_idx",
+      "cost": [
+       0.0,
+       21791.93
+      ],
+      "est_rows": 2001533,
+      "rows": 2000000.0,
+      "loops": 1,
+      "buffers_hit": 1687
+     }
+    ],
+    "execution_ms": 472.534,
+    "buffers_hit": 43167,
+    "plain_ms": [
+     405.291,
+     385.565,
+     380.998,
+     381.976,
+     381.92,
+     382.747,
+     381.721,
+     392.211,
+     384.349,
+     393.519,
+     392.833,
+     405.896,
+     400.445,
+     402.15,
+     408.294
+    ],
+    "plain_ms_median": 392.211
+   },
+   "country_GB": {
+    "kept_indexes": [
+     "orders_country_idx",
+     "orders_status_idx"
+    ],
+    "settings": "",
+    "sql": "SELECT id, status, amount_cents, created_at FROM orders WHERE country = 'GB' ORDER BY created_at DESC LIMIT 50",
+    "plan": "                                                                       QUERY PLAN                                                                       \n--------------------------------------------------------------------------------------------------------------------------------------------------------\n Limit  (cost=98285.32..98285.45 rows=50 width=29) (actual time=285.820..285.826 rows=50 loops=1)\n   Buffers: shared hit=42325\n   ->  Sort  (cost=98285.32..100783.06 rows=999095 width=29) (actual time=285.818..285.821 rows=50 loops=1)\n         Sort Key: created_at DESC\n         Sort Method: top-N heapsort  Memory: 28kB\n         Buffers: shared hit=42325\n         ->  Bitmap Heap Scan on orders  (cost=11127.42..65096.11 rows=999095 width=29) (actual time=20.709..165.501 rows=1000000 loops=1)\n               Recheck Cond: (country = 'GB'::text)\n               Heap Blocks: exact=41480\n               Buffers: shared hit=42325\n               ->  Bitmap Index Scan on orders_country_idx  (cost=0.00..10877.65 rows=999095 width=0) (actual time=16.355..16.356 rows=1000000 loops=1)\n                     Index Cond: (country = 'GB'::text)\n                     Buffers: shared hit=845\n Planning Time: 0.095 ms\n Execution Time: 285.851 ms\n(15 rows)\n",
+    "nodes": [
+     {
+      "node": "Limit",
+      "cost": [
+       98285.32,
+       98285.45
+      ],
+      "est_rows": 50,
+      "rows": 50.0,
+      "loops": 1,
+      "buffers_hit": 42325
+     },
+     {
+      "node": "Sort",
+      "cost": [
+       98285.32,
+       100783.06
+      ],
+      "est_rows": 999095,
+      "rows": 50.0,
+      "loops": 1,
+      "buffers_hit": 42325
+     },
+     {
+      "node": "Bitmap Heap Scan on orders",
+      "cost": [
+       11127.42,
+       65096.11
+      ],
+      "est_rows": 999095,
+      "rows": 1000000.0,
+      "loops": 1,
+      "buffers_hit": 42325
+     },
+     {
+      "node": "Bitmap Index Scan on orders_country_idx",
+      "cost": [
+       0.0,
+       10877.65
+      ],
+      "est_rows": 999095,
+      "rows": 1000000.0,
+      "loops": 1,
+      "buffers_hit": 845
+     }
+    ],
+    "execution_ms": 285.851,
+    "buffers_hit": 42325,
+    "plain_ms": [
+     248.655,
+     248.578,
+     247.166,
+     250.677,
+     247.4,
+     244.35,
+     245.023,
+     249.401,
+     245.663,
+     248.214,
+     249.885,
+     251.367,
+     245.986,
+     271.298,
+     257.314
+    ],
+    "plain_ms_median": 248.578
+   },
+   "country_DE": {
+    "kept_indexes": [
+     "orders_country_idx",
+     "orders_status_idx"
+    ],
+    "settings": "",
+    "sql": "SELECT id, status, amount_cents, created_at FROM orders WHERE country = 'DE' ORDER BY created_at DESC LIMIT 50",
+    "plan": "                                                                      QUERY PLAN                                                                      \n------------------------------------------------------------------------------------------------------------------------------------------------------\n Limit  (cost=84157.78..84157.90 rows=50 width=29) (actual time=228.999..229.005 rows=50 loops=1)\n   Buffers: shared hit=42115\n   ->  Sort  (cost=84157.78..86034.25 rows=750587 width=29) (actual time=228.998..229.000 rows=50 loops=1)\n         Sort Key: created_at DESC\n         Sort Method: top-N heapsort  Memory: 30kB\n         Buffers: shared hit=42115\n         ->  Bitmap Heap Scan on orders  (cost=8361.48..59223.82 rows=750587 width=29) (actual time=17.410..141.040 rows=750000 loops=1)\n               Recheck Cond: (country = 'DE'::text)\n               Heap Blocks: exact=41480\n               Buffers: shared hit=42115\n               ->  Bitmap Index Scan on orders_country_idx  (cost=0.00..8173.84 rows=750587 width=0) (actual time=13.157..13.157 rows=750000 loops=1)\n                     Index Cond: (country = 'DE'::text)\n                     Buffers: shared hit=635\n Planning Time: 0.083 ms\n Execution Time: 229.026 ms\n(15 rows)\n",
+    "nodes": [
+     {
+      "node": "Limit",
+      "cost": [
+       84157.78,
+       84157.9
+      ],
+      "est_rows": 50,
+      "rows": 50.0,
+      "loops": 1,
+      "buffers_hit": 42115
+     },
+     {
+      "node": "Sort",
+      "cost": [
+       84157.78,
+       86034.25
+      ],
+      "est_rows": 750587,
+      "rows": 50.0,
+      "loops": 1,
+      "buffers_hit": 42115
+     },
+     {
+      "node": "Bitmap Heap Scan on orders",
+      "cost": [
+       8361.48,
+       59223.82
+      ],
+      "est_rows": 750587,
+      "rows": 750000.0,
+      "loops": 1,
+      "buffers_hit": 42115
+     },
+     {
+      "node": "Bitmap Index Scan on orders_country_idx",
+      "cost": [
+       0.0,
+       8173.84
+      ],
+      "est_rows": 750587,
+      "rows": 750000.0,
+      "loops": 1,
+      "buffers_hit": 635
+     }
+    ],
+    "execution_ms": 229.026,
+    "buffers_hit": 42115,
+    "plain_ms": [
+     204.865,
+     201.597,
+     203.833,
+     206.036,
+     202.824,
+     204.932,
+     203.308,
+     205.63,
+     200.977,
+     197.428,
+     199.981,
+     198.387,
+     198.841,
+     202.698,
+     202.469
+    ],
+    "plain_ms_median": 202.698
+   },
+   "country_FR": {
+    "kept_indexes": [
+     "orders_country_idx",
+     "orders_status_idx"
+    ],
+    "settings": "",
+    "sql": "SELECT id, status, amount_cents, created_at FROM orders WHERE country = 'FR' ORDER BY created_at DESC LIMIT 50",
+    "plan": "                                                                     QUERY PLAN                                                                     \n----------------------------------------------------------------------------------------------------------------------------------------------------\n Limit  (cost=69915.46..69915.58 rows=50 width=29) (actual time=162.388..162.395 rows=50 loops=1)\n   Buffers: shared hit=41904\n   ->  Sort  (cost=69915.46..71165.66 rows=500082 width=29) (actual time=162.387..162.390 rows=50 loops=1)\n         Sort Key: created_at DESC\n         Sort Method: top-N heapsort  Memory: 32kB\n         Buffers: shared hit=41904\n         ->  Bitmap Heap Scan on orders  (cost=5572.07..53303.09 rows=500082 width=29) (actual time=13.871..104.791 rows=500000 loops=1)\n               Recheck Cond: (country = 'FR'::text)\n               Heap Blocks: exact=41480\n               Buffers: shared hit=41904\n               ->  Bitmap Index Scan on orders_country_idx  (cost=0.00..5447.05 rows=500082 width=0) (actual time=9.636..9.636 rows=500000 loops=1)\n                     Index Cond: (country = 'FR'::text)\n                     Buffers: shared hit=424\n Planning Time: 0.078 ms\n Execution Time: 162.415 ms\n(15 rows)\n",
+    "nodes": [
+     {
+      "node": "Limit",
+      "cost": [
+       69915.46,
+       69915.58
+      ],
+      "est_rows": 50,
+      "rows": 50.0,
+      "loops": 1,
+      "buffers_hit": 41904
+     },
+     {
+      "node": "Sort",
+      "cost": [
+       69915.46,
+       71165.66
+      ],
+      "est_rows": 500082,
+      "rows": 50.0,
+      "loops": 1,
+      "buffers_hit": 41904
+     },
+     {
+      "node": "Bitmap Heap Scan on orders",
+      "cost": [
+       5572.07,
+       53303.09
+      ],
+      "est_rows": 500082,
+      "rows": 500000.0,
+      "loops": 1,
+      "buffers_hit": 41904
+     },
+     {
+      "node": "Bitmap Index Scan on orders_country_idx",
+      "cost": [
+       0.0,
+       5447.05
+      ],
+      "est_rows": 500082,
+      "rows": 500000.0,
+      "loops": 1,
+      "buffers_hit": 424
+     }
+    ],
+    "execution_ms": 162.415,
+    "buffers_hit": 41904,
+    "plain_ms": [
+     147.847,
+     148.872,
+     153.627,
+     148.251,
+     147.749,
+     147.102,
+     147.587,
+     150.647,
+     155.36,
+     152.114,
+     149.598,
+     147.584,
+     149.742,
+     145.21,
+     147.052
+    ],
+    "plain_ms_median": 148.251
+   },
+   "country_ES": {
+    "kept_indexes": [
+     "orders_country_idx",
+     "orders_status_idx"
+    ],
+    "settings": "",
+    "sql": "SELECT id, status, amount_cents, created_at FROM orders WHERE country = 'ES' ORDER BY created_at DESC LIMIT 50",
+    "plan": "                                                                     QUERY PLAN                                                                     \n----------------------------------------------------------------------------------------------------------------------------------------------------\n Limit  (cost=61345.64..61345.76 rows=50 width=29) (actual time=127.316..127.323 rows=50 loops=1)\n   Buffers: shared hit=41777\n   ->  Sort  (cost=61345.64..62219.09 rows=349382 width=29) (actual time=127.315..127.318 rows=50 loops=1)\n         Sort Key: created_at DESC\n         Sort Method: top-N heapsort  Memory: 32kB\n         Buffers: shared hit=41777\n         ->  Bitmap Heap Scan on orders  (cost=3892.14..49739.42 rows=349382 width=29) (actual time=12.069..86.365 rows=350000 loops=1)\n               Recheck Cond: (country = 'ES'::text)\n               Heap Blocks: exact=41480\n               Buffers: shared hit=41777\n               ->  Bitmap Index Scan on orders_country_idx  (cost=0.00..3804.80 rows=349382 width=0) (actual time=8.026..8.026 rows=350000 loops=1)\n                     Index Cond: (country = 'ES'::text)\n                     Buffers: shared hit=297\n Planning Time: 0.078 ms\n Execution Time: 127.343 ms\n(15 rows)\n",
+    "nodes": [
+     {
+      "node": "Limit",
+      "cost": [
+       61345.64,
+       61345.76
+      ],
+      "est_rows": 50,
+      "rows": 50.0,
+      "loops": 1,
+      "buffers_hit": 41777
+     },
+     {
+      "node": "Sort",
+      "cost": [
+       61345.64,
+       62219.09
+      ],
+      "est_rows": 349382,
+      "rows": 50.0,
+      "loops": 1,
+      "buffers_hit": 41777
+     },
+     {
+      "node": "Bitmap Heap Scan on orders",
+      "cost": [
+       3892.14,
+       49739.42
+      ],
+      "est_rows": 349382,
+      "rows": 350000.0,
+      "loops": 1,
+      "buffers_hit": 41777
+     },
+     {
+      "node": "Bitmap Index Scan on orders_country_idx",
+      "cost": [
+       0.0,
+       3804.8
+      ],
+      "est_rows": 349382,
+      "rows": 350000.0,
+      "loops": 1,
+      "buffers_hit": 297
+     }
+    ],
+    "execution_ms": 127.343,
+    "buffers_hit": 41777,
+    "plain_ms": [
+     113.092,
+     113.791,
+     114.945,
+     113.083,
+     115.31,
+     113.541,
+     112.528,
+     112.212,
+     112.97,
+     114.668,
+     114.305,
+     114.221,
+     113.369,
+     112.342,
+     112.474
+    ],
+    "plain_ms_median": 113.369
+   },
+   "country_NL": {
+    "kept_indexes": [
+     "orders_country_idx",
+     "orders_status_idx"
+    ],
+    "settings": "",
+    "sql": "SELECT id, status, amount_cents, created_at FROM orders WHERE country = 'NL' ORDER BY created_at DESC LIMIT 50",
+    "plan": "                                                                     QUERY PLAN                                                                     \n----------------------------------------------------------------------------------------------------------------------------------------------------\n Limit  (cost=52849.10..52849.23 rows=50 width=29) (actual time=91.141..91.147 rows=50 loops=1)\n   Buffers: shared hit=41652\n   ->  Sort  (cost=52849.10..53348.86 rows=199903 width=29) (actual time=91.139..91.142 rows=50 loops=1)\n         Sort Key: created_at DESC\n         Sort Method: top-N heapsort  Memory: 32kB\n         Buffers: shared hit=41652\n         ->  Bitmap Heap Scan on orders  (cost=2229.68..46208.47 rows=199903 width=29) (actual time=9.988..66.858 rows=200000 loops=1)\n               Recheck Cond: (country = 'NL'::text)\n               Heap Blocks: exact=41480\n               Buffers: shared hit=41652\n               ->  Bitmap Index Scan on orders_country_idx  (cost=0.00..2179.70 rows=199903 width=0) (actual time=5.813..5.813 rows=200000 loops=1)\n                     Index Cond: (country = 'NL'::text)\n                     Buffers: shared hit=172\n Planning Time: 0.083 ms\n Execution Time: 91.167 ms\n(15 rows)\n",
+    "nodes": [
+     {
+      "node": "Limit",
+      "cost": [
+       52849.1,
+       52849.23
+      ],
+      "est_rows": 50,
+      "rows": 50.0,
+      "loops": 1,
+      "buffers_hit": 41652
+     },
+     {
+      "node": "Sort",
+      "cost": [
+       52849.1,
+       53348.86
+      ],
+      "est_rows": 199903,
+      "rows": 50.0,
+      "loops": 1,
+      "buffers_hit": 41652
+     },
+     {
+      "node": "Bitmap Heap Scan on orders",
+      "cost": [
+       2229.68,
+       46208.47
+      ],
+      "est_rows": 199903,
+      "rows": 200000.0,
+      "loops": 1,
+      "buffers_hit": 41652
+     },
+     {
+      "node": "Bitmap Index Scan on orders_country_idx",
+      "cost": [
+       0.0,
+       2179.7
+      ],
+      "est_rows": 199903,
+      "rows": 200000.0,
+      "loops": 1,
+      "buffers_hit": 172
+     }
+    ],
+    "execution_ms": 91.167,
+    "buffers_hit": 41652,
+    "plain_ms": [
+     82.919,
+     81.815,
+     81.391,
+     82.067,
+     81.814,
+     82.561,
+     81.166,
+     82.322,
+     83.235,
+     85.629,
+     84.488,
+     83.902,
+     83.956,
+     83.839,
+     82.797
+    ],
+    "plain_ms_median": 82.797
+   },
+   "country_PL": {
+    "kept_indexes": [
+     "orders_country_idx",
+     "orders_status_idx"
+    ],
+    "settings": "",
+    "sql": "SELECT id, status, amount_cents, created_at FROM orders WHERE country = 'PL' ORDER BY created_at DESC LIMIT 50",
+    "plan": "                                                                    QUERY PLAN                                                                     \n---------------------------------------------------------------------------------------------------------------------------------------------------\n Limit  (cost=47132.87..47133.00 rows=50 width=29) (actual time=63.722..63.728 rows=50 loops=1)\n   Buffers: shared hit=41567\n   ->  Sort  (cost=47132.87..47381.26 rows=99355 width=29) (actual time=63.720..63.723 rows=50 loops=1)\n         Sort Key: created_at DESC\n         Sort Method: top-N heapsort  Memory: 32kB\n         Buffers: shared hit=41567\n         ->  Bitmap Heap Scan on orders  (cost=1110.43..43832.37 rows=99355 width=29) (actual time=9.255..51.445 rows=100000 loops=1)\n               Recheck Cond: (country = 'PL'::text)\n               Heap Blocks: exact=41480\n               Buffers: shared hit=41567\n               ->  Bitmap Index Scan on orders_country_idx  (cost=0.00..1085.59 rows=99355 width=0) (actual time=4.863..4.863 rows=100000 loops=1)\n                     Index Cond: (country = 'PL'::text)\n                     Buffers: shared hit=87\n Planning Time: 0.108 ms\n Execution Time: 63.753 ms\n(15 rows)\n",
+    "nodes": [
+     {
+      "node": "Limit",
+      "cost": [
+       47132.87,
+       47133.0
+      ],
+      "est_rows": 50,
+      "rows": 50.0,
+      "loops": 1,
+      "buffers_hit": 41567
+     },
+     {
+      "node": "Sort",
+      "cost": [
+       47132.87,
+       47381.26
+      ],
+      "est_rows": 99355,
+      "rows": 50.0,
+      "loops": 1,
+      "buffers_hit": 41567
+     },
+     {
+      "node": "Bitmap Heap Scan on orders",
+      "cost": [
+       1110.43,
+       43832.37
+      ],
+      "est_rows": 99355,
+      "rows": 100000.0,
+      "loops": 1,
+      "buffers_hit": 41567
+     },
+     {
+      "node": "Bitmap Index Scan on orders_country_idx",
+      "cost": [
+       0.0,
+       1085.59
+      ],
+      "est_rows": 99355,
+      "rows": 100000.0,
+      "loops": 1,
+      "buffers_hit": 87
+     }
+    ],
+    "execution_ms": 63.753,
+    "buffers_hit": 41567,
+    "plain_ms": [
+     60.565,
+     60.804,
+     61.534,
+     60.142,
+     59.35,
+     60.238,
+     60.641,
+     61.587,
+     61.81,
+     61.589,
+     60.972,
+     60.257,
+     59.216,
+     59.779,
+     60.861
+    ],
+    "plain_ms_median": 60.641
+   },
+   "country_PT": {
+    "kept_indexes": [
+     "orders_country_idx",
+     "orders_status_idx"
+    ],
+    "settings": "",
+    "sql": "SELECT id, status, amount_cents, created_at FROM orders WHERE country = 'PT' ORDER BY created_at DESC LIMIT 50",
+    "plan": "                                                                   QUERY PLAN                                                                    \n-------------------------------------------------------------------------------------------------------------------------------------------------\n Limit  (cost=46476.28..46476.41 rows=50 width=29) (actual time=45.871..45.877 rows=50 loops=1)\n   Buffers: shared hit=40612\n   ->  Sort  (cost=46476.28..46601.49 rows=50085 width=29) (actual time=45.869..45.872 rows=50 loops=1)\n         Sort Key: created_at DESC\n         Sort Method: top-N heapsort  Memory: 32kB\n         Buffers: shared hit=40612\n         ->  Bitmap Heap Scan on orders  (cost=560.59..44812.49 rows=50085 width=29) (actual time=8.153..39.510 rows=50000 loops=1)\n               Recheck Cond: (country = 'PT'::text)\n               Heap Blocks: exact=40567\n               Buffers: shared hit=40612\n               ->  Bitmap Index Scan on orders_country_idx  (cost=0.00..548.07 rows=50085 width=0) (actual time=3.969..3.970 rows=50000 loops=1)\n                     Index Cond: (country = 'PT'::text)\n                     Buffers: shared hit=45\n Planning Time: 0.104 ms\n Execution Time: 45.901 ms\n(15 rows)\n",
+    "nodes": [
+     {
+      "node": "Limit",
+      "cost": [
+       46476.28,
+       46476.41
+      ],
+      "est_rows": 50,
+      "rows": 50.0,
+      "loops": 1,
+      "buffers_hit": 40612
+     },
+     {
+      "node": "Sort",
+      "cost": [
+       46476.28,
+       46601.49
+      ],
+      "est_rows": 50085,
+      "rows": 50.0,
+      "loops": 1,
+      "buffers_hit": 40612
+     },
+     {
+      "node": "Bitmap Heap Scan on orders",
+      "cost": [
+       560.59,
+       44812.49
+      ],
+      "est_rows": 50085,
+      "rows": 50000.0,
+      "loops": 1,
+      "buffers_hit": 40612
+     },
+     {
+      "node": "Bitmap Index Scan on orders_country_idx",
+      "cost": [
+       0.0,
+       548.07
+      ],
+      "est_rows": 50085,
+      "rows": 50000.0,
+      "loops": 1,
+      "buffers_hit": 45
+     }
+    ],
+    "execution_ms": 45.901,
+    "buffers_hit": 40612,
+    "plain_ms": [
+     43.942,
+     43.552,
+     44.351,
+     44.265,
+     44.692,
+     45.66,
+     45.516,
+     47.604,
+     46.558,
+     45.475,
+     45.285,
+     46.459,
+     46.63,
+     45.193,
+     43.969
+    ],
+    "plain_ms_median": 45.285
+   },
+   "country_IE": {
+    "kept_indexes": [
+     "orders_country_idx",
+     "orders_status_idx"
+    ],
+    "settings": "",
+    "sql": "SELECT id, status, amount_cents, created_at FROM orders WHERE country = 'IE' ORDER BY created_at DESC LIMIT 50",
+    "plan": "                                                                   QUERY PLAN                                                                    \n-------------------------------------------------------------------------------------------------------------------------------------------------\n Limit  (cost=39012.40..39012.53 rows=50 width=29) (actual time=25.694..25.700 rows=50 loops=1)\n   Buffers: shared hit=22404\n   ->  Sort  (cost=39012.40..39074.76 rows=24942 width=29) (actual time=25.692..25.695 rows=50 loops=1)\n         Sort Key: created_at DESC\n         Sort Method: top-N heapsort  Memory: 32kB\n         Buffers: shared hit=22404\n         ->  Bitmap Heap Scan on orders  (cost=281.73..38183.85 rows=24942 width=29) (actual time=3.511..22.230 rows=25000 loops=1)\n               Recheck Cond: (country = 'IE'::text)\n               Heap Blocks: exact=22380\n               Buffers: shared hit=22404\n               ->  Bitmap Index Scan on orders_country_idx  (cost=0.00..275.50 rows=24942 width=0) (actual time=1.413..1.413 rows=25000 loops=1)\n                     Index Cond: (country = 'IE'::text)\n                     Buffers: shared hit=24\n Planning Time: 0.070 ms\n Execution Time: 25.718 ms\n(15 rows)\n",
+    "nodes": [
+     {
+      "node": "Limit",
+      "cost": [
+       39012.4,
+       39012.53
+      ],
+      "est_rows": 50,
+      "rows": 50.0,
+      "loops": 1,
+      "buffers_hit": 22404
+     },
+     {
+      "node": "Sort",
+      "cost": [
+       39012.4,
+       39074.76
+      ],
+      "est_rows": 24942,
+      "rows": 50.0,
+      "loops": 1,
+      "buffers_hit": 22404
+     },
+     {
+      "node": "Bitmap Heap Scan on orders",
+      "cost": [
+       281.73,
+       38183.85
+      ],
+      "est_rows": 24942,
+      "rows": 25000.0,
+      "loops": 1,
+      "buffers_hit": 22404
+     },
+     {
+      "node": "Bitmap Index Scan on orders_country_idx",
+      "cost": [
+       0.0,
+       275.5
+      ],
+      "est_rows": 24942,
+      "rows": 25000.0,
+      "loops": 1,
+      "buffers_hit": 24
+     }
+    ],
+    "execution_ms": 25.718,
+    "buffers_hit": 22404,
+    "plain_ms": [
+     25.525,
+     25.378,
+     25.808,
+     26.427,
+     27.206,
+     26.926,
+     26.652,
+     26.866,
+     27.197,
+     27.06,
+     27.372,
+     27.466,
+     26.819,
+     27.504,
+     27.481
+    ],
+    "plain_ms_median": 26.926
+   },
+   "country_AT": {
+    "kept_indexes": [
+     "orders_country_idx",
+     "orders_status_idx"
+    ],
+    "settings": "",
+    "sql": "SELECT id, status, amount_cents, created_at FROM orders WHERE country = 'AT' ORDER BY created_at DESC LIMIT 50",
+    "plan": "                                                                   QUERY PLAN                                                                    \n-------------------------------------------------------------------------------------------------------------------------------------------------\n Limit  (cost=30626.27..30626.39 rows=50 width=29) (actual time=16.690..16.696 rows=50 loops=1)\n   Buffers: shared hit=14032\n   ->  Sort  (cost=30626.27..30663.87 rows=15043 width=29) (actual time=16.690..16.692 rows=50 loops=1)\n         Sort Key: created_at DESC\n         Sort Method: top-N heapsort  Memory: 32kB\n         Buffers: shared hit=14032\n         ->  Bitmap Heap Scan on orders  (cost=169.02..30126.55 rows=15043 width=29) (actual time=2.508..14.679 rows=15000 loops=1)\n               Recheck Cond: (country = 'AT'::text)\n               Heap Blocks: exact=14017\n               Buffers: shared hit=14032\n               ->  Bitmap Index Scan on orders_country_idx  (cost=0.00..165.25 rows=15043 width=0) (actual time=0.979..0.979 rows=15000 loops=1)\n                     Index Cond: (country = 'AT'::text)\n                     Buffers: shared hit=15\n Planning Time: 0.055 ms\n Execution Time: 16.714 ms\n(15 rows)\n",
+    "nodes": [
+     {
+      "node": "Limit",
+      "cost": [
+       30626.27,
+       30626.39
+      ],
+      "est_rows": 50,
+      "rows": 50.0,
+      "loops": 1,
+      "buffers_hit": 14032
+     },
+     {
+      "node": "Sort",
+      "cost": [
+       30626.27,
+       30663.87
+      ],
+      "est_rows": 15043,
+      "rows": 50.0,
+      "loops": 1,
+      "buffers_hit": 14032
+     },
+     {
+      "node": "Bitmap Heap Scan on orders",
+      "cost": [
+       169.02,
+       30126.55
+      ],
+      "est_rows": 15043,
+      "rows": 15000.0,
+      "loops": 1,
+      "buffers_hit": 14032
+     },
+     {
+      "node": "Bitmap Index Scan on orders_country_idx",
+      "cost": [
+       0.0,
+       165.25
+      ],
+      "est_rows": 15043,
+      "rows": 15000.0,
+      "loops": 1,
+      "buffers_hit": 15
+     }
+    ],
+    "execution_ms": 16.714,
+    "buffers_hit": 14032,
+    "plain_ms": [
+     17.363,
+     17.575,
+     17.212,
+     18.086,
+     17.876,
+     17.535,
+     17.909,
+     17.851,
+     17.411,
+     17.659,
+     17.496,
+     17.187,
+     17.256,
+     17.284,
+     17.203
+    ],
+    "plain_ms_median": 17.496
+   },
+   "country_BE": {
+    "kept_indexes": [
+     "orders_country_idx",
+     "orders_status_idx"
+    ],
+    "settings": "",
+    "sql": "SELECT id, status, amount_cents, created_at FROM orders WHERE country = 'BE' ORDER BY created_at DESC LIMIT 50",
+    "plan": "                                                                  QUERY PLAN                                                                  \n----------------------------------------------------------------------------------------------------------------------------------------------\n Limit  (cost=14332.92..14333.04 rows=50 width=29) (actual time=5.216..5.221 rows=50 loops=1)\n   Buffers: shared hit=5007\n   ->  Sort  (cost=14332.92..14345.36 rows=4978 width=29) (actual time=5.215..5.217 rows=50 loops=1)\n         Sort Key: created_at DESC\n         Sort Method: top-N heapsort  Memory: 32kB\n         Buffers: shared hit=5007\n         ->  Bitmap Heap Scan on orders  (cost=59.01..14167.55 rows=4978 width=29) (actual time=0.663..4.578 rows=5000 loops=1)\n               Recheck Cond: (country = 'BE'::text)\n               Heap Blocks: exact=5000\n               Buffers: shared hit=5007\n               ->  Bitmap Index Scan on orders_country_idx  (cost=0.00..57.77 rows=4978 width=0) (actual time=0.272..0.273 rows=5000 loops=1)\n                     Index Cond: (country = 'BE'::text)\n                     Buffers: shared hit=7\n Planning Time: 0.052 ms\n Execution Time: 5.234 ms\n(15 rows)\n",
+    "nodes": [
+     {
+      "node": "Limit",
+      "cost": [
+       14332.92,
+       14333.04
+      ],
+      "est_rows": 50,
+      "rows": 50.0,
+      "loops": 1,
+      "buffers_hit": 5007
+     },
+     {
+      "node": "Sort",
+      "cost": [
+       14332.92,
+       14345.36
+      ],
+      "est_rows": 4978,
+      "rows": 50.0,
+      "loops": 1,
+      "buffers_hit": 5007
+     },
+     {
+      "node": "Bitmap Heap Scan on orders",
+      "cost": [
+       59.01,
+       14167.55
+      ],
+      "est_rows": 4978,
+      "rows": 5000.0,
+      "loops": 1,
+      "buffers_hit": 5007
+     },
+     {
+      "node": "Bitmap Index Scan on orders_country_idx",
+      "cost": [
+       0.0,
+       57.77
+      ],
+      "est_rows": 4978,
+      "rows": 5000.0,
+      "loops": 1,
+      "buffers_hit": 7
+     }
+    ],
+    "execution_ms": 5.234,
+    "buffers_hit": 5007,
+    "plain_ms": [
+     6.414,
+     6.389,
+     8.697,
+     6.523,
+     6.058,
+     5.976,
+     5.715,
+     5.811,
+     5.633,
+     5.706,
+     5.806,
+     5.432,
+     5.804,
+     5.886,
+     5.335
+    ],
+    "plain_ms_median": 5.811
+   },
+   "country_NO": {
+    "kept_indexes": [
+     "orders_country_idx",
+     "orders_status_idx"
+    ],
+    "settings": "",
+    "sql": "SELECT id, status, amount_cents, created_at FROM orders WHERE country = 'NO' ORDER BY created_at DESC LIMIT 50",
+    "plan": "                                                                  QUERY PLAN                                                                  \n----------------------------------------------------------------------------------------------------------------------------------------------\n Limit  (cost=8066.17..8066.29 rows=50 width=29) (actual time=2.241..2.246 rows=50 loops=1)\n   Buffers: shared hit=2505\n   ->  Sort  (cost=8066.17..8072.39 rows=2490 width=29) (actual time=2.240..2.242 rows=50 loops=1)\n         Sort Key: created_at DESC\n         Sort Method: top-N heapsort  Memory: 32kB\n         Buffers: shared hit=2505\n         ->  Bitmap Heap Scan on orders  (cost=31.73..7983.45 rows=2490 width=29) (actual time=0.301..1.919 rows=2500 loops=1)\n               Recheck Cond: (country = 'NO'::text)\n               Heap Blocks: exact=2500\n               Buffers: shared hit=2505\n               ->  Bitmap Index Scan on orders_country_idx  (cost=0.00..31.11 rows=2490 width=0) (actual time=0.128..0.128 rows=2500 loops=1)\n                     Index Cond: (country = 'NO'::text)\n                     Buffers: shared hit=5\n Planning Time: 0.064 ms\n Execution Time: 2.258 ms\n(15 rows)\n",
+    "nodes": [
+     {
+      "node": "Limit",
+      "cost": [
+       8066.17,
+       8066.29
+      ],
+      "est_rows": 50,
+      "rows": 50.0,
+      "loops": 1,
+      "buffers_hit": 2505
+     },
+     {
+      "node": "Sort",
+      "cost": [
+       8066.17,
+       8072.39
+      ],
+      "est_rows": 2490,
+      "rows": 50.0,
+      "loops": 1,
+      "buffers_hit": 2505
+     },
+     {
+      "node": "Bitmap Heap Scan on orders",
+      "cost": [
+       31.73,
+       7983.45
+      ],
+      "est_rows": 2490,
+      "rows": 2500.0,
+      "loops": 1,
+      "buffers_hit": 2505
+     },
+     {
+      "node": "Bitmap Index Scan on orders_country_idx",
+      "cost": [
+       0.0,
+       31.11
+      ],
+      "est_rows": 2490,
+      "rows": 2500.0,
+      "loops": 1,
+      "buffers_hit": 5
+     }
+    ],
+    "execution_ms": 2.258,
+    "buffers_hit": 2505,
+    "plain_ms": [
+     2.906,
+     2.727,
+     2.516,
+     2.3,
+     2.279,
+     2.158,
+     2.072,
+     2.053,
+     1.967,
+     1.816,
+     1.67,
+     1.569,
+     1.589,
+     1.631,
+     1.602
+    ],
+    "plain_ms_median": 2.053
+   },
+   "country_IS": {
+    "kept_indexes": [
+     "orders_country_idx",
+     "orders_status_idx"
+    ],
+    "settings": "",
+    "sql": "SELECT id, status, amount_cents, created_at FROM orders WHERE country = 'IS' ORDER BY created_at DESC LIMIT 50",
+    "plan": "                                                                  QUERY PLAN                                                                  \n----------------------------------------------------------------------------------------------------------------------------------------------\n Limit  (cost=3586.03..3586.16 rows=50 width=29) (actual time=0.926..0.930 rows=50 loops=1)\n   Buffers: shared hit=1004\n   ->  Sort  (cost=3586.03..3588.56 rows=1010 width=29) (actual time=0.925..0.927 rows=50 loops=1)\n         Sort Key: created_at DESC\n         Sort Method: top-N heapsort  Memory: 32kB\n         Buffers: shared hit=1004\n         ->  Bitmap Heap Scan on orders  (cost=12.26..3552.48 rows=1010 width=29) (actual time=0.144..0.780 rows=1000 loops=1)\n               Recheck Cond: (country = 'IS'::text)\n               Heap Blocks: exact=1000\n               Buffers: shared hit=1004\n               ->  Bitmap Index Scan on orders_country_idx  (cost=0.00..12.01 rows=1010 width=0) (actual time=0.066..0.066 rows=1000 loops=1)\n                     Index Cond: (country = 'IS'::text)\n                     Buffers: shared hit=4\n Planning Time: 0.068 ms\n Execution Time: 0.945 ms\n(15 rows)\n",
+    "nodes": [
+     {
+      "node": "Limit",
+      "cost": [
+       3586.03,
+       3586.16
+      ],
+      "est_rows": 50,
+      "rows": 50.0,
+      "loops": 1,
+      "buffers_hit": 1004
+     },
+     {
+      "node": "Sort",
+      "cost": [
+       3586.03,
+       3588.56
+      ],
+      "est_rows": 1010,
+      "rows": 50.0,
+      "loops": 1,
+      "buffers_hit": 1004
+     },
+     {
+      "node": "Bitmap Heap Scan on orders",
+      "cost": [
+       12.26,
+       3552.48
+      ],
+      "est_rows": 1010,
+      "rows": 1000.0,
+      "loops": 1,
+      "buffers_hit": 1004
+     },
+     {
+      "node": "Bitmap Index Scan on orders_country_idx",
+      "cost": [
+       0.0,
+       12.01
+      ],
+      "est_rows": 1010,
+      "rows": 1000.0,
+      "loops": 1,
+      "buffers_hit": 4
+     }
+    ],
+    "execution_ms": 0.945,
+    "buffers_hit": 1004,
+    "plain_ms": [
+     0.898,
+     0.792,
+     0.737,
+     0.666,
+     0.652,
+     0.603,
+     0.588,
+     0.557,
+     0.569,
+     0.546,
+     0.55,
+     0.537,
+     0.53,
+     0.647,
+     1.006
+    ],
+    "plain_ms_median": 0.603
+   },
+   "country_LU": {
+    "kept_indexes": [
+     "orders_country_idx",
+     "orders_status_idx"
+    ],
+    "settings": "",
+    "sql": "SELECT id, status, amount_cents, created_at FROM orders WHERE country = 'LU' ORDER BY created_at DESC LIMIT 50",
+    "plan": "                                                                QUERY PLAN                                                                 \n-------------------------------------------------------------------------------------------------------------------------------------------\n Limit  (cost=1806.01..1806.13 rows=50 width=29) (actual time=0.316..0.321 rows=50 loops=1)\n   Buffers: shared hit=503\n   ->  Sort  (cost=1806.01..1807.22 rows=485 width=29) (actual time=0.316..0.318 rows=50 loops=1)\n         Sort Key: created_at DESC\n         Sort Method: top-N heapsort  Memory: 32kB\n         Buffers: shared hit=503\n         ->  Bitmap Heap Scan on orders  (cost=8.19..1789.89 rows=485 width=29) (actual time=0.030..0.255 rows=500 loops=1)\n               Recheck Cond: (country = 'LU'::text)\n               Heap Blocks: exact=500\n               Buffers: shared hit=503\n               ->  Bitmap Index Scan on orders_country_idx  (cost=0.00..8.07 rows=485 width=0) (actual time=0.015..0.015 rows=500 loops=1)\n                     Index Cond: (country = 'LU'::text)\n                     Buffers: shared hit=3\n Planning Time: 0.010 ms\n Execution Time: 0.326 ms\n(15 rows)\n",
+    "nodes": [
+     {
+      "node": "Limit",
+      "cost": [
+       1806.01,
+       1806.13
+      ],
+      "est_rows": 50,
+      "rows": 50.0,
+      "loops": 1,
+      "buffers_hit": 503
+     },
+     {
+      "node": "Sort",
+      "cost": [
+       1806.01,
+       1807.22
+      ],
+      "est_rows": 485,
+      "rows": 50.0,
+      "loops": 1,
+      "buffers_hit": 503
+     },
+     {
+      "node": "Bitmap Heap Scan on orders",
+      "cost": [
+       8.19,
+       1789.89
+      ],
+      "est_rows": 485,
+      "rows": 500.0,
+      "loops": 1,
+      "buffers_hit": 503
+     },
+     {
+      "node": "Bitmap Index Scan on orders_country_idx",
+      "cost": [
+       0.0,
+       8.07
+      ],
+      "est_rows": 485,
+      "rows": 500.0,
+      "loops": 1,
+      "buffers_hit": 3
+     }
+    ],
+    "execution_ms": 0.326,
+    "buffers_hit": 503,
+    "plain_ms": [
+     0.415,
+     0.354,
+     0.306,
+     0.287,
+     0.277,
+     0.269,
+     0.261,
+     0.266,
+     0.269,
+     0.405,
+     0.621,
+     0.534,
+     0.507,
+     0.431,
+     0.372
+    ],
+    "plain_ms_median": 0.354
+   }
+  },
+  "both": {
+   "queue_oldest": {
+    "kept_indexes": [
+     "orders_created_id_idx",
+     "orders_country_idx",
+     "orders_status_idx"
+    ],
+    "settings": "",
+    "sql": "SELECT id, country, amount_cents, created_at FROM orders WHERE status = 'paid' ORDER BY created_at LIMIT 50",
+    "plan": "                                                                    QUERY PLAN                                                                     \n---------------------------------------------------------------------------------------------------------------------------------------------------\n Limit  (cost=0.43..468.61 rows=50 width=23) (actual time=343.758..343.768 rows=50 loops=1)\n   Buffers: shared hit=60317\n   ->  Index Scan using orders_created_id_idx on orders  (cost=0.43..260336.62 rows=27803 width=23) (actual time=343.756..343.762 rows=50 loops=1)\n         Filter: (status = 'paid'::text)\n         Rows Removed by Filter: 4971201\n         Buffers: shared hit=60317\n Planning Time: 0.092 ms\n Execution Time: 343.785 ms\n(8 rows)\n",
+    "nodes": [
+     {
+      "node": "Limit",
+      "cost": [
+       0.43,
+       468.61
+      ],
+      "est_rows": 50,
+      "rows": 50.0,
+      "loops": 1,
+      "buffers_hit": 60317
+     },
+     {
+      "node": "Index Scan using orders_created_id_idx on orders",
+      "cost": [
+       0.43,
+       260336.62
+      ],
+      "est_rows": 27803,
+      "rows": 50.0,
+      "loops": 1,
+      "buffers_hit": 60317,
+      "removed_by_filter": 4971201
+     }
+    ],
+    "execution_ms": 343.785,
+    "buffers_hit": 60317,
+    "plain_ms": [
+     317.269,
+     339.426,
+     334.325,
+     320.88,
+     322.695,
+     322.483,
+     322.0,
+     321.808,
+     323.697,
+     324.865,
+     324.254,
+     319.042,
+     323.681,
+     321.765,
+     325.568
+    ],
+    "plain_ms_median": 322.695
+   },
+   "queue_newest": {
+    "kept_indexes": [
+     "orders_created_id_idx",
+     "orders_country_idx",
+     "orders_status_idx"
+    ],
+    "settings": "",
+    "sql": "SELECT id, country, amount_cents, created_at FROM orders WHERE status = 'paid' ORDER BY created_at DESC LIMIT 50",
+    "plan": "                                                                       QUERY PLAN                                                                       \n--------------------------------------------------------------------------------------------------------------------------------------------------------\n Limit  (cost=0.43..468.61 rows=50 width=23) (actual time=0.022..0.029 rows=50 loops=1)\n   Buffers: shared hit=10\n   ->  Index Scan Backward using orders_created_id_idx on orders  (cost=0.43..260336.62 rows=27803 width=23) (actual time=0.022..0.026 rows=50 loops=1)\n         Filter: (status = 'paid'::text)\n         Rows Removed by Filter: 301\n         Buffers: shared hit=10\n Planning Time: 0.023 ms\n Execution Time: 0.035 ms\n(8 rows)\n",
+    "nodes": [
+     {
+      "node": "Limit",
+      "cost": [
+       0.43,
+       468.61
+      ],
+      "est_rows": 50,
+      "rows": 50.0,
+      "loops": 1,
+      "buffers_hit": 10
+     },
+     {
+      "node": "Index Scan Backward using orders_created_id_idx on orders",
+      "cost": [
+       0.43,
+       260336.62
+      ],
+      "est_rows": 27803,
+      "rows": 50.0,
+      "loops": 1,
+      "buffers_hit": 10,
+      "removed_by_filter": 301
+     }
+    ],
+    "execution_ms": 0.035,
+    "buffers_hit": 10,
+    "plain_ms": [
+     0.099,
+     0.158,
+     0.082,
+     0.175,
+     0.129,
+     0.071,
+     0.062,
+     0.058,
+     0.065,
+     0.06,
+     0.06,
+     0.058,
+     0.059,
+     0.057,
+     0.058
+    ],
+    "plain_ms_median": 0.062
+   },
+   "country_US": {
+    "kept_indexes": [
+     "orders_created_id_idx",
+     "orders_country_idx",
+     "orders_status_idx"
+    ],
+    "settings": "",
+    "sql": "SELECT id, status, amount_cents, created_at FROM orders WHERE country = 'US' ORDER BY created_at DESC LIMIT 50",
+    "plan": "                                                                        QUERY PLAN                                                                        \n----------------------------------------------------------------------------------------------------------------------------------------------------------\n Limit  (cost=0.43..6.94 rows=50 width=29) (actual time=0.009..0.024 rows=50 loops=1)\n   Buffers: shared hit=6\n   ->  Index Scan Backward using orders_created_id_idx on orders  (cost=0.43..260336.62 rows=2001533 width=29) (actual time=0.008..0.020 rows=50 loops=1)\n         Filter: (country = 'US'::text)\n         Rows Removed by Filter: 75\n         Buffers: shared hit=6\n Planning Time: 0.043 ms\n Execution Time: 0.033 ms\n(8 rows)\n",
+    "nodes": [
+     {
+      "node": "Limit",
+      "cost": [
+       0.43,
+       6.94
+      ],
+      "est_rows": 50,
+      "rows": 50.0,
+      "loops": 1,
+      "buffers_hit": 6
+     },
+     {
+      "node": "Index Scan Backward using orders_created_id_idx on orders",
+      "cost": [
+       0.43,
+       260336.62
+      ],
+      "est_rows": 2001533,
+      "rows": 50.0,
+      "loops": 1,
+      "buffers_hit": 6,
+      "removed_by_filter": 75
+     }
+    ],
+    "execution_ms": 0.033,
+    "buffers_hit": 6,
+    "plain_ms": [
+     0.076,
+     0.057,
+     0.049,
+     0.046,
+     0.078,
+     0.09,
+     0.128,
+     0.068,
+     0.052,
+     0.106,
+     0.058,
+     0.049,
+     0.056,
+     0.051,
+     0.06
+    ],
+    "plain_ms_median": 0.058
+   },
+   "country_GB": {
+    "kept_indexes": [
+     "orders_created_id_idx",
+     "orders_country_idx",
+     "orders_status_idx"
+    ],
+    "settings": "",
+    "sql": "SELECT id, status, amount_cents, created_at FROM orders WHERE country = 'GB' ORDER BY created_at DESC LIMIT 50",
+    "plan": "                                                                       QUERY PLAN                                                                        \n---------------------------------------------------------------------------------------------------------------------------------------------------------\n Limit  (cost=0.43..13.46 rows=50 width=29) (actual time=0.002..0.021 rows=50 loops=1)\n   Buffers: shared hit=7\n   ->  Index Scan Backward using orders_created_id_idx on orders  (cost=0.43..260336.62 rows=999095 width=29) (actual time=0.002..0.018 rows=50 loops=1)\n         Filter: (country = 'GB'::text)\n         Rows Removed by Filter: 198\n         Buffers: shared hit=7\n Planning Time: 0.008 ms\n Execution Time: 0.025 ms\n(8 rows)\n",
+    "nodes": [
+     {
+      "node": "Limit",
+      "cost": [
+       0.43,
+       13.46
+      ],
+      "est_rows": 50,
+      "rows": 50.0,
+      "loops": 1,
+      "buffers_hit": 7
+     },
+     {
+      "node": "Index Scan Backward using orders_created_id_idx on orders",
+      "cost": [
+       0.43,
+       260336.62
+      ],
+      "est_rows": 999095,
+      "rows": 50.0,
+      "loops": 1,
+      "buffers_hit": 7,
+      "removed_by_filter": 198
+     }
+    ],
+    "execution_ms": 0.025,
+    "buffers_hit": 7,
+    "plain_ms": [
+     0.075,
+     0.066,
+     0.063,
+     0.072,
+     0.103,
+     0.072,
+     0.059,
+     0.054,
+     0.079,
+     0.053,
+     0.054,
+     0.054,
+     0.053,
+     0.053,
+     0.053
+    ],
+    "plain_ms_median": 0.059
+   },
+   "country_DE": {
+    "kept_indexes": [
+     "orders_created_id_idx",
+     "orders_country_idx",
+     "orders_status_idx"
+    ],
+    "settings": "",
+    "sql": "SELECT id, status, amount_cents, created_at FROM orders WHERE country = 'DE' ORDER BY created_at DESC LIMIT 50",
+    "plan": "                                                                       QUERY PLAN                                                                        \n---------------------------------------------------------------------------------------------------------------------------------------------------------\n Limit  (cost=0.43..17.77 rows=50 width=29) (actual time=0.002..0.028 rows=50 loops=1)\n   Buffers: shared hit=10\n   ->  Index Scan Backward using orders_created_id_idx on orders  (cost=0.43..260336.62 rows=750587 width=29) (actual time=0.002..0.025 rows=50 loops=1)\n         Filter: (country = 'DE'::text)\n         Rows Removed by Filter: 283\n         Buffers: shared hit=10\n Planning Time: 0.010 ms\n Execution Time: 0.033 ms\n(8 rows)\n",
+    "nodes": [
+     {
+      "node": "Limit",
+      "cost": [
+       0.43,
+       17.77
+      ],
+      "est_rows": 50,
+      "rows": 50.0,
+      "loops": 1,
+      "buffers_hit": 10
+     },
+     {
+      "node": "Index Scan Backward using orders_created_id_idx on orders",
+      "cost": [
+       0.43,
+       260336.62
+      ],
+      "est_rows": 750587,
+      "rows": 50.0,
+      "loops": 1,
+      "buffers_hit": 10,
+      "removed_by_filter": 283
+     }
+    ],
+    "execution_ms": 0.033,
+    "buffers_hit": 10,
+    "plain_ms": [
+     0.059,
+     0.065,
+     0.07,
+     0.079,
+     0.079,
+     0.093,
+     0.097,
+     0.16,
+     0.076,
+     0.063,
+     0.063,
+     0.071,
+     0.094,
+     0.067,
+     0.064
+    ],
+    "plain_ms_median": 0.071
+   },
+   "country_FR": {
+    "kept_indexes": [
+     "orders_created_id_idx",
+     "orders_country_idx",
+     "orders_status_idx"
+    ],
+    "settings": "",
+    "sql": "SELECT id, status, amount_cents, created_at FROM orders WHERE country = 'FR' ORDER BY created_at DESC LIMIT 50",
+    "plan": "                                                                       QUERY PLAN                                                                        \n---------------------------------------------------------------------------------------------------------------------------------------------------------\n Limit  (cost=0.43..26.46 rows=50 width=29) (actual time=0.002..0.036 rows=50 loops=1)\n   Buffers: shared hit=11\n   ->  Index Scan Backward using orders_created_id_idx on orders  (cost=0.43..260336.62 rows=500082 width=29) (actual time=0.002..0.033 rows=50 loops=1)\n         Filter: (country = 'FR'::text)\n         Rows Removed by Filter: 434\n         Buffers: shared hit=11\n Planning Time: 0.009 ms\n Execution Time: 0.040 ms\n(8 rows)\n",
+    "nodes": [
+     {
+      "node": "Limit",
+      "cost": [
+       0.43,
+       26.46
+      ],
+      "est_rows": 50,
+      "rows": 50.0,
+      "loops": 1,
+      "buffers_hit": 11
+     },
+     {
+      "node": "Index Scan Backward using orders_created_id_idx on orders",
+      "cost": [
+       0.43,
+       260336.62
+      ],
+      "est_rows": 500082,
+      "rows": 50.0,
+      "loops": 1,
+      "buffers_hit": 11,
+      "removed_by_filter": 434
+     }
+    ],
+    "execution_ms": 0.04,
+    "buffers_hit": 11,
+    "plain_ms": [
+     0.08,
+     0.074,
+     0.071,
+     0.07,
+     0.075,
+     0.075,
+     0.075,
+     0.073,
+     0.072,
+     0.072,
+     0.072,
+     0.07,
+     0.069,
+     0.067,
+     0.062
+    ],
+    "plain_ms_median": 0.072
+   },
+   "country_ES": {
+    "kept_indexes": [
+     "orders_created_id_idx",
+     "orders_country_idx",
+     "orders_status_idx"
+    ],
+    "settings": "",
+    "sql": "SELECT id, status, amount_cents, created_at FROM orders WHERE country = 'ES' ORDER BY created_at DESC LIMIT 50",
+    "plan": "                                                                       QUERY PLAN                                                                        \n---------------------------------------------------------------------------------------------------------------------------------------------------------\n Limit  (cost=0.43..37.69 rows=50 width=29) (actual time=0.008..0.059 rows=50 loops=1)\n   Buffers: shared hit=15\n   ->  Index Scan Backward using orders_created_id_idx on orders  (cost=0.43..260336.62 rows=349382 width=29) (actual time=0.008..0.056 rows=50 loops=1)\n         Filter: (country = 'ES'::text)\n         Rows Removed by Filter: 660\n         Buffers: shared hit=15\n Planning Time: 0.081 ms\n Execution Time: 0.069 ms\n(8 rows)\n",
+    "nodes": [
+     {
+      "node": "Limit",
+      "cost": [
+       0.43,
+       37.69
+      ],
+      "est_rows": 50,
+      "rows": 50.0,
+      "loops": 1,
+      "buffers_hit": 15
+     },
+     {
+      "node": "Index Scan Backward using orders_created_id_idx on orders",
+      "cost": [
+       0.43,
+       260336.62
+      ],
+      "est_rows": 349382,
+      "rows": 50.0,
+      "loops": 1,
+      "buffers_hit": 15,
+      "removed_by_filter": 660
+     }
+    ],
+    "execution_ms": 0.069,
+    "buffers_hit": 15,
+    "plain_ms": [
+     0.082,
+     0.088,
+     0.084,
+     0.083,
+     0.083,
+     0.079,
+     0.078,
+     0.076,
+     0.075,
+     0.085,
+     0.084,
+     0.085,
+     0.089,
+     0.084,
+     0.084
+    ],
+    "plain_ms_median": 0.084
+   },
+   "country_NL": {
+    "kept_indexes": [
+     "orders_created_id_idx",
+     "orders_country_idx",
+     "orders_status_idx"
+    ],
+    "settings": "",
+    "sql": "SELECT id, status, amount_cents, created_at FROM orders WHERE country = 'NL' ORDER BY created_at DESC LIMIT 50",
+    "plan": "                                                                       QUERY PLAN                                                                        \n---------------------------------------------------------------------------------------------------------------------------------------------------------\n Limit  (cost=0.43..65.55 rows=50 width=29) (actual time=0.002..0.083 rows=50 loops=1)\n   Buffers: shared hit=22\n   ->  Index Scan Backward using orders_created_id_idx on orders  (cost=0.43..260336.62 rows=199903 width=29) (actual time=0.002..0.080 rows=50 loops=1)\n         Filter: (country = 'NL'::text)\n         Rows Removed by Filter: 1164\n         Buffers: shared hit=22\n Planning Time: 0.015 ms\n Execution Time: 0.087 ms\n(8 rows)\n",
+    "nodes": [
+     {
+      "node": "Limit",
+      "cost": [
+       0.43,
+       65.55
+      ],
+      "est_rows": 50,
+      "rows": 50.0,
+      "loops": 1,
+      "buffers_hit": 22
+     },
+     {
+      "node": "Index Scan Backward using orders_created_id_idx on orders",
+      "cost": [
+       0.43,
+       260336.62
+      ],
+      "est_rows": 199903,
+      "rows": 50.0,
+      "loops": 1,
+      "buffers_hit": 22,
+      "removed_by_filter": 1164
+     }
+    ],
+    "execution_ms": 0.087,
+    "buffers_hit": 22,
+    "plain_ms": [
+     0.437,
+     0.135,
+     0.203,
+     0.131,
+     0.127,
+     0.117,
+     0.116,
+     0.115,
+     0.126,
+     0.114,
+     0.117,
+     0.112,
+     0.114,
+     0.113,
+     0.11
+    ],
+    "plain_ms_median": 0.117
+   },
+   "country_PL": {
+    "kept_indexes": [
+     "orders_created_id_idx",
+     "orders_country_idx",
+     "orders_status_idx"
+    ],
+    "settings": "",
+    "sql": "SELECT id, status, amount_cents, created_at FROM orders WHERE country = 'PL' ORDER BY created_at DESC LIMIT 50",
+    "plan": "                                                                       QUERY PLAN                                                                       \n--------------------------------------------------------------------------------------------------------------------------------------------------------\n Limit  (cost=0.43..131.45 rows=50 width=29) (actual time=0.006..0.165 rows=50 loops=1)\n   Buffers: shared hit=41\n   ->  Index Scan Backward using orders_created_id_idx on orders  (cost=0.43..260336.62 rows=99355 width=29) (actual time=0.006..0.162 rows=50 loops=1)\n         Filter: (country = 'PL'::text)\n         Rows Removed by Filter: 2376\n         Buffers: shared hit=41\n Planning Time: 0.032 ms\n Execution Time: 0.173 ms\n(8 rows)\n",
+    "nodes": [
+     {
+      "node": "Limit",
+      "cost": [
+       0.43,
+       131.45
+      ],
+      "est_rows": 50,
+      "rows": 50.0,
+      "loops": 1,
+      "buffers_hit": 41
+     },
+     {
+      "node": "Index Scan Backward using orders_created_id_idx on orders",
+      "cost": [
+       0.43,
+       260336.62
+      ],
+      "est_rows": 99355,
+      "rows": 50.0,
+      "loops": 1,
+      "buffers_hit": 41,
+      "removed_by_filter": 2376
+     }
+    ],
+    "execution_ms": 0.173,
+    "buffers_hit": 41,
+    "plain_ms": [
+     0.186,
+     0.184,
+     0.177,
+     0.182,
+     0.176,
+     0.172,
+     0.224,
+     0.537,
+     0.449,
+     0.249,
+     0.196,
+     0.184,
+     0.184,
+     0.187,
+     0.18
+    ],
+    "plain_ms_median": 0.184
+   },
+   "country_PT": {
+    "kept_indexes": [
+     "orders_created_id_idx",
+     "orders_country_idx",
+     "orders_status_idx"
+    ],
+    "settings": "",
+    "sql": "SELECT id, status, amount_cents, created_at FROM orders WHERE country = 'PT' ORDER BY created_at DESC LIMIT 50",
+    "plan": "                                                                       QUERY PLAN                                                                       \n--------------------------------------------------------------------------------------------------------------------------------------------------------\n Limit  (cost=0.43..260.33 rows=50 width=29) (actual time=0.012..0.330 rows=50 loops=1)\n   Buffers: shared hit=78\n   ->  Index Scan Backward using orders_created_id_idx on orders  (cost=0.43..260336.62 rows=50085 width=29) (actual time=0.012..0.327 rows=50 loops=1)\n         Filter: (country = 'PT'::text)\n         Rows Removed by Filter: 4876\n         Buffers: shared hit=78\n Planning Time: 0.033 ms\n Execution Time: 0.338 ms\n(8 rows)\n",
+    "nodes": [
+     {
+      "node": "Limit",
+      "cost": [
+       0.43,
+       260.33
+      ],
+      "est_rows": 50,
+      "rows": 50.0,
+      "loops": 1,
+      "buffers_hit": 78
+     },
+     {
+      "node": "Index Scan Backward using orders_created_id_idx on orders",
+      "cost": [
+       0.43,
+       260336.62
+      ],
+      "est_rows": 50085,
+      "rows": 50.0,
+      "loops": 1,
+      "buffers_hit": 78,
+      "removed_by_filter": 4876
+     }
+    ],
+    "execution_ms": 0.338,
+    "buffers_hit": 78,
+    "plain_ms": [
+     0.377,
+     0.327,
+     0.33,
+     0.328,
+     0.338,
+     0.338,
+     0.334,
+     0.341,
+     0.334,
+     0.333,
+     0.338,
+     0.335,
+     0.329,
+     0.326,
+     0.338
+    ],
+    "plain_ms_median": 0.334
+   },
+   "country_IE": {
+    "kept_indexes": [
+     "orders_created_id_idx",
+     "orders_country_idx",
+     "orders_status_idx"
+    ],
+    "settings": "",
+    "sql": "SELECT id, status, amount_cents, created_at FROM orders WHERE country = 'IE' ORDER BY created_at DESC LIMIT 50",
+    "plan": "                                                                       QUERY PLAN                                                                       \n--------------------------------------------------------------------------------------------------------------------------------------------------------\n Limit  (cost=0.43..522.32 rows=50 width=29) (actual time=0.005..0.626 rows=50 loops=1)\n   Buffers: shared hit=156\n   ->  Index Scan Backward using orders_created_id_idx on orders  (cost=0.43..260336.62 rows=24942 width=29) (actual time=0.005..0.623 rows=50 loops=1)\n         Filter: (country = 'IE'::text)\n         Rows Removed by Filter: 9965\n         Buffers: shared hit=156\n Planning Time: 0.010 ms\n Execution Time: 0.630 ms\n(8 rows)\n",
+    "nodes": [
+     {
+      "node": "Limit",
+      "cost": [
+       0.43,
+       522.32
+      ],
+      "est_rows": 50,
+      "rows": 50.0,
+      "loops": 1,
+      "buffers_hit": 156
+     },
+     {
+      "node": "Index Scan Backward using orders_created_id_idx on orders",
+      "cost": [
+       0.43,
+       260336.62
+      ],
+      "est_rows": 24942,
+      "rows": 50.0,
+      "loops": 1,
+      "buffers_hit": 156,
+      "removed_by_filter": 9965
+     }
+    ],
+    "execution_ms": 0.63,
+    "buffers_hit": 156,
+    "plain_ms": [
+     0.753,
+     0.663,
+     0.671,
+     0.674,
+     0.647,
+     0.643,
+     0.654,
+     0.692,
+     0.95,
+     0.799,
+     0.861,
+     0.983,
+     0.697,
+     0.651,
+     0.65
+    ],
+    "plain_ms_median": 0.674
+   },
+   "country_AT": {
+    "kept_indexes": [
+     "orders_created_id_idx",
+     "orders_country_idx",
+     "orders_status_idx"
+    ],
+    "settings": "",
+    "sql": "SELECT id, status, amount_cents, created_at FROM orders WHERE country = 'AT' ORDER BY created_at DESC LIMIT 50",
+    "plan": "                                                                       QUERY PLAN                                                                       \n--------------------------------------------------------------------------------------------------------------------------------------------------------\n Limit  (cost=0.43..865.74 rows=50 width=29) (actual time=0.024..0.980 rows=50 loops=1)\n   Buffers: shared hit=243\n   ->  Index Scan Backward using orders_created_id_idx on orders  (cost=0.43..260336.62 rows=15043 width=29) (actual time=0.024..0.977 rows=50 loops=1)\n         Filter: (country = 'AT'::text)\n         Rows Removed by Filter: 15799\n         Buffers: shared hit=243\n Planning Time: 0.014 ms\n Execution Time: 0.984 ms\n(8 rows)\n",
+    "nodes": [
+     {
+      "node": "Limit",
+      "cost": [
+       0.43,
+       865.74
+      ],
+      "est_rows": 50,
+      "rows": 50.0,
+      "loops": 1,
+      "buffers_hit": 243
+     },
+     {
+      "node": "Index Scan Backward using orders_created_id_idx on orders",
+      "cost": [
+       0.43,
+       260336.62
+      ],
+      "est_rows": 15043,
+      "rows": 50.0,
+      "loops": 1,
+      "buffers_hit": 243,
+      "removed_by_filter": 15799
+     }
+    ],
+    "execution_ms": 0.984,
+    "buffers_hit": 243,
+    "plain_ms": [
+     1.402,
+     1.798,
+     1.248,
+     1.752,
+     1.926,
+     1.18,
+     0.997,
+     1.02,
+     0.971,
+     0.987,
+     1.003,
+     0.979,
+     0.976,
+     0.979,
+     0.985
+    ],
+    "plain_ms_median": 1.003
+   },
+   "country_BE": {
+    "kept_indexes": [
+     "orders_created_id_idx",
+     "orders_country_idx",
+     "orders_status_idx"
+    ],
+    "settings": "",
+    "sql": "SELECT id, status, amount_cents, created_at FROM orders WHERE country = 'BE' ORDER BY created_at DESC LIMIT 50",
+    "plan": "                                                                      QUERY PLAN                                                                       \n-------------------------------------------------------------------------------------------------------------------------------------------------------\n Limit  (cost=0.43..2615.30 rows=50 width=29) (actual time=0.030..3.298 rows=50 loops=1)\n   Buffers: shared hit=770\n   ->  Index Scan Backward using orders_created_id_idx on orders  (cost=0.43..260336.62 rows=4978 width=29) (actual time=0.030..3.295 rows=50 loops=1)\n         Filter: (country = 'BE'::text)\n         Rows Removed by Filter: 50715\n         Buffers: shared hit=770\n Planning Time: 0.015 ms\n Execution Time: 3.303 ms\n(8 rows)\n",
+    "nodes": [
+     {
+      "node": "Limit",
+      "cost": [
+       0.43,
+       2615.3
+      ],
+      "est_rows": 50,
+      "rows": 50.0,
+      "loops": 1,
+      "buffers_hit": 770
+     },
+     {
+      "node": "Index Scan Backward using orders_created_id_idx on orders",
+      "cost": [
+       0.43,
+       260336.62
+      ],
+      "est_rows": 4978,
+      "rows": 50.0,
+      "loops": 1,
+      "buffers_hit": 770,
+      "removed_by_filter": 50715
+     }
+    ],
+    "execution_ms": 3.303,
+    "buffers_hit": 770,
+    "plain_ms": [
+     3.086,
+     3.066,
+     3.065,
+     3.109,
+     3.042,
+     3.037,
+     3.0,
+     2.962,
+     2.996,
+     3.017,
+     3.005,
+     3.035,
+     3.037,
+     3.083,
+     3.045
+    ],
+    "plain_ms_median": 3.037
+   },
+   "country_NO": {
+    "kept_indexes": [
+     "orders_created_id_idx",
+     "orders_country_idx",
+     "orders_status_idx"
+    ],
+    "settings": "",
+    "sql": "SELECT id, status, amount_cents, created_at FROM orders WHERE country = 'NO' ORDER BY created_at DESC LIMIT 50",
+    "plan": "                                                                      QUERY PLAN                                                                       \n-------------------------------------------------------------------------------------------------------------------------------------------------------\n Limit  (cost=0.43..5228.07 rows=50 width=29) (actual time=0.117..6.280 rows=50 loops=1)\n   Buffers: shared hit=1469\n   ->  Index Scan Backward using orders_created_id_idx on orders  (cost=0.43..260336.62 rows=2490 width=29) (actual time=0.116..6.277 rows=50 loops=1)\n         Filter: (country = 'NO'::text)\n         Rows Removed by Filter: 97135\n         Buffers: shared hit=1469\n Planning Time: 0.041 ms\n Execution Time: 6.289 ms\n(8 rows)\n",
+    "nodes": [
+     {
+      "node": "Limit",
+      "cost": [
+       0.43,
+       5228.07
+      ],
+      "est_rows": 50,
+      "rows": 50.0,
+      "loops": 1,
+      "buffers_hit": 1469
+     },
+     {
+      "node": "Index Scan Backward using orders_created_id_idx on orders",
+      "cost": [
+       0.43,
+       260336.62
+      ],
+      "est_rows": 2490,
+      "rows": 50.0,
+      "loops": 1,
+      "buffers_hit": 1469,
+      "removed_by_filter": 97135
+     }
+    ],
+    "execution_ms": 6.289,
+    "buffers_hit": 1469,
+    "plain_ms": [
+     6.205,
+     6.112,
+     6.531,
+     6.599,
+     6.527,
+     6.566,
+     6.29,
+     6.411,
+     6.347,
+     6.222,
+     6.539,
+     6.379,
+     6.324,
+     6.288,
+     6.453
+    ],
+    "plain_ms_median": 6.379
+   },
+   "country_IS": {
+    "kept_indexes": [
+     "orders_created_id_idx",
+     "orders_country_idx",
+     "orders_status_idx"
+    ],
+    "settings": "",
+    "sql": "SELECT id, status, amount_cents, created_at FROM orders WHERE country = 'IS' ORDER BY created_at DESC LIMIT 50",
+    "plan": "                                                                  QUERY PLAN                                                                  \n----------------------------------------------------------------------------------------------------------------------------------------------\n Limit  (cost=3586.03..3586.16 rows=50 width=29) (actual time=0.740..0.744 rows=50 loops=1)\n   Buffers: shared hit=1004\n   ->  Sort  (cost=3586.03..3588.56 rows=1010 width=29) (actual time=0.739..0.741 rows=50 loops=1)\n         Sort Key: created_at DESC\n         Sort Method: top-N heapsort  Memory: 32kB\n         Buffers: shared hit=1004\n         ->  Bitmap Heap Scan on orders  (cost=12.26..3552.48 rows=1010 width=29) (actual time=0.094..0.605 rows=1000 loops=1)\n               Recheck Cond: (country = 'IS'::text)\n               Heap Blocks: exact=1000\n               Buffers: shared hit=1004\n               ->  Bitmap Index Scan on orders_country_idx  (cost=0.00..12.01 rows=1010 width=0) (actual time=0.044..0.044 rows=1000 loops=1)\n                     Index Cond: (country = 'IS'::text)\n                     Buffers: shared hit=4\n Planning Time: 0.015 ms\n Execution Time: 0.750 ms\n(15 rows)\n",
+    "nodes": [
+     {
+      "node": "Limit",
+      "cost": [
+       3586.03,
+       3586.16
+      ],
+      "est_rows": 50,
+      "rows": 50.0,
+      "loops": 1,
+      "buffers_hit": 1004
+     },
+     {
+      "node": "Sort",
+      "cost": [
+       3586.03,
+       3588.56
+      ],
+      "est_rows": 1010,
+      "rows": 50.0,
+      "loops": 1,
+      "buffers_hit": 1004
+     },
+     {
+      "node": "Bitmap Heap Scan on orders",
+      "cost": [
+       12.26,
+       3552.48
+      ],
+      "est_rows": 1010,
+      "rows": 1000.0,
+      "loops": 1,
+      "buffers_hit": 1004
+     },
+     {
+      "node": "Bitmap Index Scan on orders_country_idx",
+      "cost": [
+       0.0,
+       12.01
+      ],
+      "est_rows": 1010,
+      "rows": 1000.0,
+      "loops": 1,
+      "buffers_hit": 4
+     }
+    ],
+    "execution_ms": 0.75,
+    "buffers_hit": 1004,
+    "plain_ms": [
+     0.931,
+     0.785,
+     0.684,
+     0.63,
+     0.6,
+     0.573,
+     0.572,
+     0.617,
+     0.562,
+     0.552,
+     0.562,
+     0.562,
+     0.555,
+     0.557,
+     0.539
+    ],
+    "plain_ms_median": 0.572
+   },
+   "country_LU": {
+    "kept_indexes": [
+     "orders_created_id_idx",
+     "orders_country_idx",
+     "orders_status_idx"
+    ],
+    "settings": "",
+    "sql": "SELECT id, status, amount_cents, created_at FROM orders WHERE country = 'LU' ORDER BY created_at DESC LIMIT 50",
+    "plan": "                                                                QUERY PLAN                                                                 \n-------------------------------------------------------------------------------------------------------------------------------------------\n Limit  (cost=1806.01..1806.13 rows=50 width=29) (actual time=0.275..0.279 rows=50 loops=1)\n   Buffers: shared hit=503\n   ->  Sort  (cost=1806.01..1807.22 rows=485 width=29) (actual time=0.274..0.276 rows=50 loops=1)\n         Sort Key: created_at DESC\n         Sort Method: top-N heapsort  Memory: 32kB\n         Buffers: shared hit=503\n         ->  Bitmap Heap Scan on orders  (cost=8.19..1789.89 rows=485 width=29) (actual time=0.030..0.213 rows=500 loops=1)\n               Recheck Cond: (country = 'LU'::text)\n               Heap Blocks: exact=500\n               Buffers: shared hit=503\n               ->  Bitmap Index Scan on orders_country_idx  (cost=0.00..8.07 rows=485 width=0) (actual time=0.015..0.015 rows=500 loops=1)\n                     Index Cond: (country = 'LU'::text)\n                     Buffers: shared hit=3\n Planning Time: 0.010 ms\n Execution Time: 0.283 ms\n(15 rows)\n",
+    "nodes": [
+     {
+      "node": "Limit",
+      "cost": [
+       1806.01,
+       1806.13
+      ],
+      "est_rows": 50,
+      "rows": 50.0,
+      "loops": 1,
+      "buffers_hit": 503
+     },
+     {
+      "node": "Sort",
+      "cost": [
+       1806.01,
+       1807.22
+      ],
+      "est_rows": 485,
+      "rows": 50.0,
+      "loops": 1,
+      "buffers_hit": 503
+     },
+     {
+      "node": "Bitmap Heap Scan on orders",
+      "cost": [
+       8.19,
+       1789.89
+      ],
+      "est_rows": 485,
+      "rows": 500.0,
+      "loops": 1,
+      "buffers_hit": 503
+     },
+     {
+      "node": "Bitmap Index Scan on orders_country_idx",
+      "cost": [
+       0.0,
+       8.07
+      ],
+      "est_rows": 485,
+      "rows": 500.0,
+      "loops": 1,
+      "buffers_hit": 3
+     }
+    ],
+    "execution_ms": 0.283,
+    "buffers_hit": 503,
+    "plain_ms": [
+     0.32,
+     0.278,
+     0.279,
+     0.284,
+     0.267,
+     0.288,
+     0.282,
+     0.31,
+     1.409,
+     0.596,
+     0.337,
+     0.299,
+     0.346,
+     0.278,
+     0.266
+    ],
+    "plain_ms_median": 0.288
+   }
+  },
+  "partial": {
+   "queue_oldest": {
+    "kept_indexes": [
+     "orders_created_id_idx",
+     "orders_country_idx",
+     "orders_status_idx",
+     "orders_paid_created_idx"
+    ],
+    "settings": "",
+    "sql": "SELECT id, country, amount_cents, created_at FROM orders WHERE status = 'paid' ORDER BY created_at LIMIT 50",
+    "plan": "                                                                  QUERY PLAN                                                                  \n----------------------------------------------------------------------------------------------------------------------------------------------\n Limit  (cost=0.29..2.03 rows=50 width=23) (actual time=0.007..0.013 rows=50 loops=1)\n   Buffers: shared hit=4\n   ->  Index Scan using orders_paid_created_idx on orders  (cost=0.29..967.33 rows=27803 width=23) (actual time=0.007..0.011 rows=50 loops=1)\n         Buffers: shared hit=4\n Planning Time: 0.013 ms\n Execution Time: 0.018 ms\n(6 rows)\n",
+    "nodes": [
+     {
+      "node": "Limit",
+      "cost": [
+       0.29,
+       2.03
+      ],
+      "est_rows": 50,
+      "rows": 50.0,
+      "loops": 1,
+      "buffers_hit": 4
+     },
+     {
+      "node": "Index Scan using orders_paid_created_idx on orders",
+      "cost": [
+       0.29,
+       967.33
+      ],
+      "est_rows": 27803,
+      "rows": 50.0,
+      "loops": 1,
+      "buffers_hit": 4
+     }
+    ],
+    "execution_ms": 0.018,
+    "buffers_hit": 4,
+    "plain_ms": [
+     0.055,
+     0.047,
+     0.049,
+     0.048,
+     0.045,
+     0.05,
+     0.044,
+     0.068,
+     0.048,
+     0.044,
+     0.132,
+     0.089,
+     0.057,
+     0.042,
+     0.093
+    ],
+    "plain_ms_median": 0.049
+   },
+   "queue_newest": {
+    "kept_indexes": [
+     "orders_created_id_idx",
+     "orders_country_idx",
+     "orders_status_idx",
+     "orders_paid_created_idx"
+    ],
+    "settings": "",
+    "sql": "SELECT id, country, amount_cents, created_at FROM orders WHERE status = 'paid' ORDER BY created_at DESC LIMIT 50",
+    "plan": "                                                                      QUERY PLAN                                                                       \n-------------------------------------------------------------------------------------------------------------------------------------------------------\n Limit  (cost=0.29..2.03 rows=50 width=23) (actual time=0.002..0.008 rows=50 loops=1)\n   Buffers: shared hit=3\n   ->  Index Scan Backward using orders_paid_created_idx on orders  (cost=0.29..967.33 rows=27803 width=23) (actual time=0.002..0.005 rows=50 loops=1)\n         Buffers: shared hit=3\n Planning Time: 0.010 ms\n Execution Time: 0.011 ms\n(6 rows)\n",
+    "nodes": [
+     {
+      "node": "Limit",
+      "cost": [
+       0.29,
+       2.03
+      ],
+      "est_rows": 50,
+      "rows": 50.0,
+      "loops": 1,
+      "buffers_hit": 3
+     },
+     {
+      "node": "Index Scan Backward using orders_paid_created_idx on orders",
+      "cost": [
+       0.29,
+       967.33
+      ],
+      "est_rows": 27803,
+      "rows": 50.0,
+      "loops": 1,
+      "buffers_hit": 3
+     }
+    ],
+    "execution_ms": 0.011,
+    "buffers_hit": 3,
+    "plain_ms": [
+     0.044,
+     0.043,
+     0.042,
+     0.041,
+     0.042,
+     0.046,
+     0.06,
+     0.054,
+     0.143,
+     0.07,
+     0.048,
+     0.054,
+     0.059,
+     0.08,
+     0.055
+    ],
+    "plain_ms_median": 0.054
+   }
+  },
+  "pages": {
+   "offset_1": {
+    "kept_indexes": [
+     "orders_created_id_idx"
+    ],
+    "settings": "",
+    "sql": "SELECT id, country, status, amount_cents, created_at FROM orders ORDER BY created_at DESC, id DESC LIMIT 50 OFFSET 0",
+    "plan": "                                                                        QUERY PLAN                                                                        \n----------------------------------------------------------------------------------------------------------------------------------------------------------\n Limit  (cost=0.43..2.91 rows=50 width=32) (actual time=0.001..0.012 rows=50 loops=1)\n   Buffers: shared hit=6\n   ->  Index Scan Backward using orders_created_id_idx on orders  (cost=0.43..247836.62 rows=5000000 width=32) (actual time=0.001..0.009 rows=50 loops=1)\n         Buffers: shared hit=6\n Planning Time: 0.007 ms\n Execution Time: 0.016 ms\n(6 rows)\n",
+    "nodes": [
+     {
+      "node": "Limit",
+      "cost": [
+       0.43,
+       2.91
+      ],
+      "est_rows": 50,
+      "rows": 50.0,
+      "loops": 1,
+      "buffers_hit": 6
+     },
+     {
+      "node": "Index Scan Backward using orders_created_id_idx on orders",
+      "cost": [
+       0.43,
+       247836.62
+      ],
+      "est_rows": 5000000,
+      "rows": 50.0,
+      "loops": 1,
+      "buffers_hit": 6
+     }
+    ],
+    "execution_ms": 0.016,
+    "buffers_hit": 6,
+    "plain_ms": [
+     0.049,
+     0.045,
+     0.043,
+     0.054,
+     0.084,
+     0.059,
+     0.051,
+     0.043,
+     0.046,
+     0.043,
+     0.049,
+     0.039,
+     0.039,
+     0.063,
+     0.04
+    ],
+    "plain_ms_median": 0.046
+   },
+   "offset_10": {
+    "kept_indexes": [
+     "orders_created_id_idx"
+    ],
+    "settings": "",
+    "sql": "SELECT id, country, status, amount_cents, created_at FROM orders ORDER BY created_at DESC, id DESC LIMIT 50 OFFSET 450",
+    "plan": "                                                                        QUERY PLAN                                                                         \n-----------------------------------------------------------------------------------------------------------------------------------------------------------\n Limit  (cost=22.74..25.22 rows=50 width=32) (actual time=0.043..0.049 rows=50 loops=1)\n   Buffers: shared hit=11\n   ->  Index Scan Backward using orders_created_id_idx on orders  (cost=0.43..247836.62 rows=5000000 width=32) (actual time=0.001..0.034 rows=500 loops=1)\n         Buffers: shared hit=11\n Planning Time: 0.005 ms\n Execution Time: 0.051 ms\n(6 rows)\n",
+    "nodes": [
+     {
+      "node": "Limit",
+      "cost": [
+       22.74,
+       25.22
+      ],
+      "est_rows": 50,
+      "rows": 50.0,
+      "loops": 1,
+      "buffers_hit": 11
+     },
+     {
+      "node": "Index Scan Backward using orders_created_id_idx on orders",
+      "cost": [
+       0.43,
+       247836.62
+      ],
+      "est_rows": 5000000,
+      "rows": 500.0,
+      "loops": 1,
+      "buffers_hit": 11
+     }
+    ],
+    "execution_ms": 0.051,
+    "buffers_hit": 11,
+    "plain_ms": [
+     0.057,
+     0.056,
+     0.057,
+     0.058,
+     0.057,
+     0.099,
+     0.059,
+     0.058,
+     0.057,
+     0.058,
+     0.058,
+     0.058,
+     0.058,
+     0.057,
+     0.058
+    ],
+    "plain_ms_median": 0.058
+   },
+   "offset_100": {
+    "kept_indexes": [
+     "orders_created_id_idx"
+    ],
+    "settings": "",
+    "sql": "SELECT id, country, status, amount_cents, created_at FROM orders ORDER BY created_at DESC, id DESC LIMIT 50 OFFSET 4950",
+    "plan": "                                                                         QUERY PLAN                                                                         \n------------------------------------------------------------------------------------------------------------------------------------------------------------\n Limit  (cost=245.79..248.27 rows=50 width=32) (actual time=0.465..0.472 rows=50 loops=1)\n   Buffers: shared hit=81\n   ->  Index Scan Backward using orders_created_id_idx on orders  (cost=0.43..247836.62 rows=5000000 width=32) (actual time=0.001..0.333 rows=5000 loops=1)\n         Buffers: shared hit=81\n Planning Time: 0.005 ms\n Execution Time: 0.475 ms\n(6 rows)\n",
+    "nodes": [
+     {
+      "node": "Limit",
+      "cost": [
+       245.79,
+       248.27
+      ],
+      "est_rows": 50,
+      "rows": 50.0,
+      "loops": 1,
+      "buffers_hit": 81
+     },
+     {
+      "node": "Index Scan Backward using orders_created_id_idx on orders",
+      "cost": [
+       0.43,
+       247836.62
+      ],
+      "est_rows": 5000000,
+      "rows": 5000.0,
+      "loops": 1,
+      "buffers_hit": 81
+     }
+    ],
+    "execution_ms": 0.475,
+    "buffers_hit": 81,
+    "plain_ms": [
+     0.272,
+     0.281,
+     0.267,
+     0.267,
+     0.265,
+     0.266,
+     0.267,
+     0.265,
+     0.265,
+     0.275,
+     0.273,
+     0.273,
+     0.28,
+     0.282,
+     0.291
+    ],
+    "plain_ms_median": 0.272
+   },
+   "offset_1000": {
+    "kept_indexes": [
+     "orders_created_id_idx"
+    ],
+    "settings": "",
+    "sql": "SELECT id, country, status, amount_cents, created_at FROM orders ORDER BY created_at DESC, id DESC LIMIT 50 OFFSET 49950",
+    "plan": "                                                                         QUERY PLAN                                                                          \n-------------------------------------------------------------------------------------------------------------------------------------------------------------\n Limit  (cost=2476.32..2478.79 rows=50 width=32) (actual time=4.777..4.782 rows=50 loops=1)\n   Buffers: shared hit=758\n   ->  Index Scan Backward using orders_created_id_idx on orders  (cost=0.43..247836.62 rows=5000000 width=32) (actual time=0.002..3.478 rows=50000 loops=1)\n         Buffers: shared hit=758\n Planning Time: 0.008 ms\n Execution Time: 4.786 ms\n(6 rows)\n",
+    "nodes": [
+     {
+      "node": "Limit",
+      "cost": [
+       2476.32,
+       2478.79
+      ],
+      "est_rows": 50,
+      "rows": 50.0,
+      "loops": 1,
+      "buffers_hit": 758
+     },
+     {
+      "node": "Index Scan Backward using orders_created_id_idx on orders",
+      "cost": [
+       0.43,
+       247836.62
+      ],
+      "est_rows": 5000000,
+      "rows": 50000.0,
+      "loops": 1,
+      "buffers_hit": 758
+     }
+    ],
+    "execution_ms": 4.786,
+    "buffers_hit": 758,
+    "plain_ms": [
+     2.553,
+     2.534,
+     2.447,
+     2.437,
+     2.348,
+     2.344,
+     2.36,
+     2.343,
+     2.312,
+     2.309,
+     2.366,
+     2.368,
+     2.395,
+     2.417,
+     2.959
+    ],
+    "plain_ms_median": 2.368
+   },
+   "offset_10000": {
+    "kept_indexes": [
+     "orders_created_id_idx"
+    ],
+    "settings": "",
+    "sql": "SELECT id, country, status, amount_cents, created_at FROM orders ORDER BY created_at DESC, id DESC LIMIT 50 OFFSET 499950",
+    "plan": "                                                                          QUERY PLAN                                                                           \n---------------------------------------------------------------------------------------------------------------------------------------------------------------\n Limit  (cost=24781.57..24784.05 rows=50 width=32) (actual time=51.750..51.757 rows=50 loops=1)\n   Buffers: shared hit=7815\n   ->  Index Scan Backward using orders_created_id_idx on orders  (cost=0.43..247836.62 rows=5000000 width=32) (actual time=0.008..38.568 rows=500000 loops=1)\n         Buffers: shared hit=7815\n Planning Time: 0.039 ms\n Execution Time: 51.770 ms\n(6 rows)\n",
+    "nodes": [
+     {
+      "node": "Limit",
+      "cost": [
+       24781.57,
+       24784.05
+      ],
+      "est_rows": 50,
+      "rows": 50.0,
+      "loops": 1,
+      "buffers_hit": 7815
+     },
+     {
+      "node": "Index Scan Backward using orders_created_id_idx on orders",
+      "cost": [
+       0.43,
+       247836.62
+      ],
+      "est_rows": 5000000,
+      "rows": 500000.0,
+      "loops": 1,
+      "buffers_hit": 7815
+     }
+    ],
+    "execution_ms": 51.77,
+    "buffers_hit": 7815,
+    "plain_ms": [
+     28.105,
+     28.416,
+     27.604,
+     28.297,
+     28.91,
+     28.234,
+     27.497,
+     28.153,
+     28.114,
+     28.525,
+     27.945,
+     29.226,
+     29.735,
+     28.487,
+     29.065
+    ],
+    "plain_ms_median": 28.297
+   },
+   "offset_50000": {
+    "kept_indexes": [
+     "orders_created_id_idx"
+    ],
+    "settings": "",
+    "sql": "SELECT id, country, status, amount_cents, created_at FROM orders ORDER BY created_at DESC, id DESC LIMIT 50 OFFSET 2499950",
+    "plan": "                                                                           QUERY PLAN                                                                            \n-----------------------------------------------------------------------------------------------------------------------------------------------------------------\n Limit  (cost=123916.05..123918.53 rows=50 width=32) (actual time=254.016..254.024 rows=50 loops=1)\n   Buffers: shared hit=39808\n   ->  Index Scan Backward using orders_created_id_idx on orders  (cost=0.43..247836.62 rows=5000000 width=32) (actual time=0.009..188.873 rows=2500000 loops=1)\n         Buffers: shared hit=39808\n Planning Time: 0.053 ms\n Execution Time: 254.044 ms\n(6 rows)\n",
+    "nodes": [
+     {
+      "node": "Limit",
+      "cost": [
+       123916.05,
+       123918.53
+      ],
+      "est_rows": 50,
+      "rows": 50.0,
+      "loops": 1,
+      "buffers_hit": 39808
+     },
+     {
+      "node": "Index Scan Backward using orders_created_id_idx on orders",
+      "cost": [
+       0.43,
+       247836.62
+      ],
+      "est_rows": 5000000,
+      "rows": 2500000.0,
+      "loops": 1,
+      "buffers_hit": 39808
+     }
+    ],
+    "execution_ms": 254.044,
+    "buffers_hit": 39808,
+    "plain_ms": [
+     144.826,
+     143.568,
+     145.266,
+     143.275,
+     140.784,
+     143.06,
+     142.449,
+     145.649,
+     141.426,
+     146.735,
+     142.408,
+     145.275,
+     147.823,
+     149.321,
+     147.851
+    ],
+    "plain_ms_median": 144.826
+   },
+   "offset_100000": {
+    "kept_indexes": [
+     "orders_created_id_idx"
+    ],
+    "settings": "",
+    "sql": "SELECT id, country, status, amount_cents, created_at FROM orders ORDER BY created_at DESC, id DESC LIMIT 50 OFFSET 4999950",
+    "plan": "                                                                           QUERY PLAN                                                                            \n-----------------------------------------------------------------------------------------------------------------------------------------------------------------\n Limit  (cost=247834.14..247836.62 rows=50 width=32) (actual time=527.494..527.501 rows=50 loops=1)\n   Buffers: shared hit=79797\n   ->  Index Scan Backward using orders_created_id_idx on orders  (cost=0.43..247836.62 rows=5000000 width=32) (actual time=0.009..394.457 rows=5000000 loops=1)\n         Buffers: shared hit=79797\n Planning Time: 0.064 ms\n Execution Time: 527.519 ms\n(6 rows)\n",
+    "nodes": [
+     {
+      "node": "Limit",
+      "cost": [
+       247834.14,
+       247836.62
+      ],
+      "est_rows": 50,
+      "rows": 50.0,
+      "loops": 1,
+      "buffers_hit": 79797
+     },
+     {
+      "node": "Index Scan Backward using orders_created_id_idx on orders",
+      "cost": [
+       0.43,
+       247836.62
+      ],
+      "est_rows": 5000000,
+      "rows": 5000000.0,
+      "loops": 1,
+      "buffers_hit": 79797
+     }
+    ],
+    "execution_ms": 527.519,
+    "buffers_hit": 79797,
+    "plain_ms": [
+     289.639,
+     297.647,
+     287.667,
+     292.988,
+     290.548,
+     288.34,
+     287.184,
+     289.156,
+     281.955,
+     274.643,
+     277.036,
+     279.684,
+     281.602,
+     276.136,
+     277.889
+    ],
+    "plain_ms_median": 287.184
+   },
+   "deferred_1": {
+    "kept_indexes": [
+     "orders_created_id_idx"
+    ],
+    "settings": "",
+    "sql": "SELECT o.id, o.country, o.status, o.amount_cents, o.created_at\nFROM (SELECT id, created_at FROM orders ORDER BY created_at DESC, id DESC LIMIT 50 OFFSET 0) p\nJOIN orders o ON o.id = p.id ORDER BY p.created_at DESC, p.id DESC",
+    "plan": "                                                                             QUERY PLAN                                                                              \n---------------------------------------------------------------------------------------------------------------------------------------------------------------------\n Nested Loop  (cost=0.86..424.95 rows=50 width=48) (actual time=0.005..0.051 rows=50 loops=1)\n   Buffers: shared hit=205\n   ->  Limit  (cost=0.43..1.95 rows=50 width=16) (actual time=0.003..0.012 rows=50 loops=1)\n         Buffers: shared hit=5\n         ->  Index Only Scan Backward using orders_created_id_idx on orders  (cost=0.43..151912.43 rows=5000000 width=16) (actual time=0.002..0.009 rows=50 loops=1)\n               Heap Fetches: 0\n               Buffers: shared hit=5\n   ->  Index Scan using orders_pkey on orders o  (cost=0.43..8.45 rows=1 width=32) (actual time=0.001..0.001 rows=1 loops=50)\n         Index Cond: (id = orders.id)\n         Buffers: shared hit=200\n Planning:\n   Buffers: shared hit=16\n Planning Time: 0.055 ms\n Execution Time: 0.059 ms\n(14 rows)\n",
+    "nodes": [
+     {
+      "node": "Nested Loop",
+      "cost": [
+       0.86,
+       424.95
+      ],
+      "est_rows": 50,
+      "rows": 50.0,
+      "loops": 1,
+      "buffers_hit": 205
+     },
+     {
+      "node": "Limit",
+      "cost": [
+       0.43,
+       1.95
+      ],
+      "est_rows": 50,
+      "rows": 50.0,
+      "loops": 1,
+      "buffers_hit": 5
+     },
+     {
+      "node": "Index Only Scan Backward using orders_created_id_idx on orders",
+      "cost": [
+       0.43,
+       151912.43
+      ],
+      "est_rows": 5000000,
+      "rows": 50.0,
+      "loops": 1,
+      "buffers_hit": 5
+     },
+     {
+      "node": "Index Scan using orders_pkey on orders o",
+      "cost": [
+       0.43,
+       8.45
+      ],
+      "est_rows": 1,
+      "rows": 1.0,
+      "loops": 50,
+      "buffers_hit": 200
+     }
+    ],
+    "execution_ms": 0.059,
+    "buffers_hit": 205,
+    "plain_ms": [
+     0.21,
+     0.219,
+     0.142,
+     0.129,
+     0.128,
+     0.116,
+     0.118,
+     0.119,
+     0.122,
+     0.119,
+     0.124,
+     0.119,
+     0.12,
+     0.121,
+     0.12
+    ],
+    "plain_ms_median": 0.121
+   },
+   "deferred_10": {
+    "kept_indexes": [
+     "orders_created_id_idx"
+    ],
+    "settings": "",
+    "sql": "SELECT o.id, o.country, o.status, o.amount_cents, o.created_at\nFROM (SELECT id, created_at FROM orders ORDER BY created_at DESC, id DESC LIMIT 50 OFFSET 450) p\nJOIN orders o ON o.id = p.id ORDER BY p.created_at DESC, p.id DESC",
+    "plan": "                                                                              QUERY PLAN                                                                              \n----------------------------------------------------------------------------------------------------------------------------------------------------------------------\n Nested Loop  (cost=14.54..438.62 rows=50 width=48) (actual time=0.049..0.094 rows=50 loops=1)\n   Buffers: shared hit=206\n   ->  Limit  (cost=14.10..15.62 rows=50 width=16) (actual time=0.043..0.048 rows=50 loops=1)\n         Buffers: shared hit=6\n         ->  Index Only Scan Backward using orders_created_id_idx on orders  (cost=0.43..151912.43 rows=5000000 width=16) (actual time=0.003..0.033 rows=500 loops=1)\n               Heap Fetches: 0\n               Buffers: shared hit=6\n   ->  Index Scan using orders_pkey on orders o  (cost=0.43..8.45 rows=1 width=32) (actual time=0.001..0.001 rows=1 loops=50)\n         Index Cond: (id = orders.id)\n         Buffers: shared hit=200\n Planning:\n   Buffers: shared hit=16\n Planning Time: 0.093 ms\n Execution Time: 0.105 ms\n(14 rows)\n",
+    "nodes": [
+     {
+      "node": "Nested Loop",
+      "cost": [
+       14.54,
+       438.62
+      ],
+      "est_rows": 50,
+      "rows": 50.0,
+      "loops": 1,
+      "buffers_hit": 206
+     },
+     {
+      "node": "Limit",
+      "cost": [
+       14.1,
+       15.62
+      ],
+      "est_rows": 50,
+      "rows": 50.0,
+      "loops": 1,
+      "buffers_hit": 6
+     },
+     {
+      "node": "Index Only Scan Backward using orders_created_id_idx on orders",
+      "cost": [
+       0.43,
+       151912.43
+      ],
+      "est_rows": 5000000,
+      "rows": 500.0,
+      "loops": 1,
+      "buffers_hit": 6
+     },
+     {
+      "node": "Index Scan using orders_pkey on orders o",
+      "cost": [
+       0.43,
+       8.45
+      ],
+      "est_rows": 1,
+      "rows": 1.0,
+      "loops": 50,
+      "buffers_hit": 200
+     }
+    ],
+    "execution_ms": 0.105,
+    "buffers_hit": 206,
+    "plain_ms": [
+     0.135,
+     0.14,
+     0.135,
+     0.145,
+     0.138,
+     0.133,
+     0.136,
+     0.142,
+     0.145,
+     0.139,
+     0.131,
+     0.133,
+     0.13,
+     0.134,
+     0.143
+    ],
+    "plain_ms_median": 0.136
+   },
+   "deferred_100": {
+    "kept_indexes": [
+     "orders_created_id_idx"
+    ],
+    "settings": "",
+    "sql": "SELECT o.id, o.country, o.status, o.amount_cents, o.created_at\nFROM (SELECT id, created_at FROM orders ORDER BY created_at DESC, id DESC LIMIT 50 OFFSET 4950) p\nJOIN orders o ON o.id = p.id ORDER BY p.created_at DESC, p.id DESC",
+    "plan": "                                                                              QUERY PLAN                                                                               \n-----------------------------------------------------------------------------------------------------------------------------------------------------------------------\n Nested Loop  (cost=151.26..575.34 rows=50 width=48) (actual time=0.410..0.456 rows=50 loops=1)\n   Buffers: shared hit=224\n   ->  Limit  (cost=150.83..152.34 rows=50 width=16) (actual time=0.408..0.417 rows=50 loops=1)\n         Buffers: shared hit=24\n         ->  Index Only Scan Backward using orders_created_id_idx on orders  (cost=0.43..151912.43 rows=5000000 width=16) (actual time=0.001..0.276 rows=5000 loops=1)\n               Heap Fetches: 0\n               Buffers: shared hit=24\n   ->  Index Scan using orders_pkey on orders o  (cost=0.43..8.45 rows=1 width=32) (actual time=0.001..0.001 rows=1 loops=50)\n         Index Cond: (id = orders.id)\n         Buffers: shared hit=200\n Planning:\n   Buffers: shared hit=16\n Planning Time: 0.042 ms\n Execution Time: 0.462 ms\n(14 rows)\n",
+    "nodes": [
+     {
+      "node": "Nested Loop",
+      "cost": [
+       151.26,
+       575.34
+      ],
+      "est_rows": 50,
+      "rows": 50.0,
+      "loops": 1,
+      "buffers_hit": 224
+     },
+     {
+      "node": "Limit",
+      "cost": [
+       150.83,
+       152.34
+      ],
+      "est_rows": 50,
+      "rows": 50.0,
+      "loops": 1,
+      "buffers_hit": 24
+     },
+     {
+      "node": "Index Only Scan Backward using orders_created_id_idx on orders",
+      "cost": [
+       0.43,
+       151912.43
+      ],
+      "est_rows": 5000000,
+      "rows": 5000.0,
+      "loops": 1,
+      "buffers_hit": 24
+     },
+     {
+      "node": "Index Scan using orders_pkey on orders o",
+      "cost": [
+       0.43,
+       8.45
+      ],
+      "est_rows": 1,
+      "rows": 1.0,
+      "loops": 50,
+      "buffers_hit": 200
+     }
+    ],
+    "execution_ms": 0.462,
+    "buffers_hit": 224,
+    "plain_ms": [
+     0.31,
+     0.305,
+     0.306,
+     0.313,
+     0.309,
+     0.317,
+     0.312,
+     0.307,
+     0.312,
+     0.306,
+     0.316,
+     0.314,
+     0.309,
+     0.306,
+     0.313
+    ],
+    "plain_ms_median": 0.31
+   },
+   "deferred_1000": {
+    "kept_indexes": [
+     "orders_created_id_idx"
+    ],
+    "settings": "",
+    "sql": "SELECT o.id, o.country, o.status, o.amount_cents, o.created_at\nFROM (SELECT id, created_at FROM orders ORDER BY created_at DESC, id DESC LIMIT 50 OFFSET 49950) p\nJOIN orders o ON o.id = p.id ORDER BY p.created_at DESC, p.id DESC",
+    "plan": "                                                                               QUERY PLAN                                                                               \n------------------------------------------------------------------------------------------------------------------------------------------------------------------------\n Nested Loop  (cost=1518.47..1942.55 rows=50 width=48) (actual time=3.965..4.007 rows=50 loops=1)\n   Buffers: shared hit=396\n   ->  Limit  (cost=1518.03..1519.55 rows=50 width=16) (actual time=3.960..3.966 rows=50 loops=1)\n         Buffers: shared hit=196\n         ->  Index Only Scan Backward using orders_created_id_idx on orders  (cost=0.43..151912.43 rows=5000000 width=16) (actual time=0.001..2.673 rows=50000 loops=1)\n               Heap Fetches: 0\n               Buffers: shared hit=196\n   ->  Index Scan using orders_pkey on orders o  (cost=0.43..8.45 rows=1 width=32) (actual time=0.001..0.001 rows=1 loops=50)\n         Index Cond: (id = orders.id)\n         Buffers: shared hit=200\n Planning:\n   Buffers: shared hit=16\n Planning Time: 0.047 ms\n Execution Time: 4.014 ms\n(14 rows)\n",
+    "nodes": [
+     {
+      "node": "Nested Loop",
+      "cost": [
+       1518.47,
+       1942.55
+      ],
+      "est_rows": 50,
+      "rows": 50.0,
+      "loops": 1,
+      "buffers_hit": 396
+     },
+     {
+      "node": "Limit",
+      "cost": [
+       1518.03,
+       1519.55
+      ],
+      "est_rows": 50,
+      "rows": 50.0,
+      "loops": 1,
+      "buffers_hit": 196
+     },
+     {
+      "node": "Index Only Scan Backward using orders_created_id_idx on orders",
+      "cost": [
+       0.43,
+       151912.43
+      ],
+      "est_rows": 5000000,
+      "rows": 50000.0,
+      "loops": 1,
+      "buffers_hit": 196
+     },
+     {
+      "node": "Index Scan using orders_pkey on orders o",
+      "cost": [
+       0.43,
+       8.45
+      ],
+      "est_rows": 1,
+      "rows": 1.0,
+      "loops": 50,
+      "buffers_hit": 200
+     }
+    ],
+    "execution_ms": 4.014,
+    "buffers_hit": 396,
+    "plain_ms": [
+     2.046,
+     2.031,
+     2.044,
+     2.023,
+     1.996,
+     2.018,
+     1.991,
+     2.098,
+     2.092,
+     2.172,
+     2.006,
+     2.053,
+     2.087,
+     2.081,
+     2.028
+    ],
+    "plain_ms_median": 2.044
+   },
+   "deferred_10000": {
+    "kept_indexes": [
+     "orders_created_id_idx"
+    ],
+    "settings": "",
+    "sql": "SELECT o.id, o.country, o.status, o.amount_cents, o.created_at\nFROM (SELECT id, created_at FROM orders ORDER BY created_at DESC, id DESC LIMIT 50 OFFSET 499950) p\nJOIN orders o ON o.id = p.id ORDER BY p.created_at DESC, p.id DESC",
+    "plan": "                                                                                QUERY PLAN                                                                                \n--------------------------------------------------------------------------------------------------------------------------------------------------------------------------\n Nested Loop  (cost=15190.55..15614.63 rows=50 width=48) (actual time=44.727..44.774 rows=50 loops=1)\n   Buffers: shared hit=2120\n   ->  Limit  (cost=15190.11..15191.63 rows=50 width=16) (actual time=44.696..44.702 rows=50 loops=1)\n         Buffers: shared hit=1920\n         ->  Index Only Scan Backward using orders_created_id_idx on orders  (cost=0.43..151912.43 rows=5000000 width=16) (actual time=0.011..30.570 rows=500000 loops=1)\n               Heap Fetches: 0\n               Buffers: shared hit=1920\n   ->  Index Scan using orders_pkey on orders o  (cost=0.43..8.45 rows=1 width=32) (actual time=0.001..0.001 rows=1 loops=50)\n         Index Cond: (id = orders.id)\n         Buffers: shared hit=200\n Planning:\n   Buffers: shared hit=16\n Planning Time: 0.224 ms\n Execution Time: 44.797 ms\n(14 rows)\n",
+    "nodes": [
+     {
+      "node": "Nested Loop",
+      "cost": [
+       15190.55,
+       15614.63
+      ],
+      "est_rows": 50,
+      "rows": 50.0,
+      "loops": 1,
+      "buffers_hit": 2120
+     },
+     {
+      "node": "Limit",
+      "cost": [
+       15190.11,
+       15191.63
+      ],
+      "est_rows": 50,
+      "rows": 50.0,
+      "loops": 1,
+      "buffers_hit": 1920
+     },
+     {
+      "node": "Index Only Scan Backward using orders_created_id_idx on orders",
+      "cost": [
+       0.43,
+       151912.43
+      ],
+      "est_rows": 5000000,
+      "rows": 500000.0,
+      "loops": 1,
+      "buffers_hit": 1920
+     },
+     {
+      "node": "Index Scan using orders_pkey on orders o",
+      "cost": [
+       0.43,
+       8.45
+      ],
+      "est_rows": 1,
+      "rows": 1.0,
+      "loops": 50,
+      "buffers_hit": 200
+     }
+    ],
+    "execution_ms": 44.797,
+    "buffers_hit": 2120,
+    "plain_ms": [
+     20.365,
+     20.193,
+     20.57,
+     20.81,
+     20.892,
+     20.429,
+     20.142,
+     20.622,
+     20.614,
+     21.385,
+     20.546,
+     20.216,
+     20.516,
+     21.917,
+     20.483
+    ],
+    "plain_ms_median": 20.546
+   },
+   "deferred_50000": {
+    "kept_indexes": [
+     "orders_created_id_idx"
+    ],
+    "settings": "",
+    "sql": "SELECT o.id, o.country, o.status, o.amount_cents, o.created_at\nFROM (SELECT id, created_at FROM orders ORDER BY created_at DESC, id DESC LIMIT 50 OFFSET 2499950) p\nJOIN orders o ON o.id = p.id ORDER BY p.created_at DESC, p.id DESC",
+    "plan": "                                                                                 QUERY PLAN                                                                                 \n----------------------------------------------------------------------------------------------------------------------------------------------------------------------------\n Nested Loop  (cost=75955.35..76379.43 rows=50 width=48) (actual time=212.776..212.823 rows=50 loops=1)\n   Buffers: shared hit=9784\n   ->  Limit  (cost=75954.91..75956.43 rows=50 width=16) (actual time=212.736..212.742 rows=50 loops=1)\n         Buffers: shared hit=9584\n         ->  Index Only Scan Backward using orders_created_id_idx on orders  (cost=0.43..151912.43 rows=5000000 width=16) (actual time=0.008..145.499 rows=2500000 loops=1)\n               Heap Fetches: 0\n               Buffers: shared hit=9584\n   ->  Index Scan using orders_pkey on orders o  (cost=0.43..8.45 rows=1 width=32) (actual time=0.001..0.001 rows=1 loops=50)\n         Index Cond: (id = orders.id)\n         Buffers: shared hit=200\n Planning:\n   Buffers: shared hit=16\n Planning Time: 0.185 ms\n Execution Time: 212.849 ms\n(14 rows)\n",
+    "nodes": [
+     {
+      "node": "Nested Loop",
+      "cost": [
+       75955.35,
+       76379.43
+      ],
+      "est_rows": 50,
+      "rows": 50.0,
+      "loops": 1,
+      "buffers_hit": 9784
+     },
+     {
+      "node": "Limit",
+      "cost": [
+       75954.91,
+       75956.43
+      ],
+      "est_rows": 50,
+      "rows": 50.0,
+      "loops": 1,
+      "buffers_hit": 9584
+     },
+     {
+      "node": "Index Only Scan Backward using orders_created_id_idx on orders",
+      "cost": [
+       0.43,
+       151912.43
+      ],
+      "est_rows": 5000000,
+      "rows": 2500000.0,
+      "loops": 1,
+      "buffers_hit": 9584
+     },
+     {
+      "node": "Index Scan using orders_pkey on orders o",
+      "cost": [
+       0.43,
+       8.45
+      ],
+      "est_rows": 1,
+      "rows": 1.0,
+      "loops": 50,
+      "buffers_hit": 200
+     }
+    ],
+    "execution_ms": 212.849,
+    "buffers_hit": 9784,
+    "plain_ms": [
+     100.006,
+     100.093,
+     101.213,
+     101.763,
+     101.948,
+     101.165,
+     100.462,
+     100.805,
+     100.564,
+     100.166,
+     99.606,
+     99.24,
+     97.646,
+     98.847,
+     98.526
+    ],
+    "plain_ms_median": 100.166
+   },
+   "deferred_100000": {
+    "kept_indexes": [
+     "orders_created_id_idx"
+    ],
+    "settings": "",
+    "sql": "SELECT o.id, o.country, o.status, o.amount_cents, o.created_at\nFROM (SELECT id, created_at FROM orders ORDER BY created_at DESC, id DESC LIMIT 50 OFFSET 4999950) p\nJOIN orders o ON o.id = p.id ORDER BY p.created_at DESC, p.id DESC",
+    "plan": "                                                                                 QUERY PLAN                                                                                 \n----------------------------------------------------------------------------------------------------------------------------------------------------------------------------\n Nested Loop  (cost=151911.35..152335.43 rows=50 width=48) (actual time=414.574..414.621 rows=50 loops=1)\n   Buffers: shared hit=19362\n   ->  Limit  (cost=151910.91..151912.43 rows=50 width=16) (actual time=414.535..414.542 rows=50 loops=1)\n         Buffers: shared hit=19162\n         ->  Index Only Scan Backward using orders_created_id_idx on orders  (cost=0.43..151912.43 rows=5000000 width=16) (actual time=0.007..282.001 rows=5000000 loops=1)\n               Heap Fetches: 0\n               Buffers: shared hit=19162\n   ->  Index Scan using orders_pkey on orders o  (cost=0.43..8.45 rows=1 width=32) (actual time=0.001..0.001 rows=1 loops=50)\n         Index Cond: (id = orders.id)\n         Buffers: shared hit=200\n Planning:\n   Buffers: shared hit=16\n Planning Time: 0.163 ms\n Execution Time: 414.644 ms\n(14 rows)\n",
+    "nodes": [
+     {
+      "node": "Nested Loop",
+      "cost": [
+       151911.35,
+       152335.43
+      ],
+      "est_rows": 50,
+      "rows": 50.0,
+      "loops": 1,
+      "buffers_hit": 19362
+     },
+     {
+      "node": "Limit",
+      "cost": [
+       151910.91,
+       151912.43
+      ],
+      "est_rows": 50,
+      "rows": 50.0,
+      "loops": 1,
+      "buffers_hit": 19162
+     },
+     {
+      "node": "Index Only Scan Backward using orders_created_id_idx on orders",
+      "cost": [
+       0.43,
+       151912.43
+      ],
+      "est_rows": 5000000,
+      "rows": 5000000.0,
+      "loops": 1,
+      "buffers_hit": 19162
+     },
+     {
+      "node": "Index Scan using orders_pkey on orders o",
+      "cost": [
+       0.43,
+       8.45
+      ],
+      "est_rows": 1,
+      "rows": 1.0,
+      "loops": 50,
+      "buffers_hit": 200
+     }
+    ],
+    "execution_ms": 414.644,
+    "buffers_hit": 19362,
+    "plain_ms": [
+     195.869,
+     197.486,
+     197.539,
+     200.499,
+     198.753,
+     199.249,
+     200.424,
+     200.146,
+     198.473,
+     199.466,
+     197.612,
+     199.473,
+     199.418,
+     198.068,
+     197.463
+    ],
+    "plain_ms_median": 198.753
+   },
+   "keyset_1": {
+    "kept_indexes": [
+     "orders_created_id_idx"
+    ],
+    "settings": "",
+    "sql": "SELECT id, country, status, amount_cents, created_at FROM orders WHERE (created_at, id) < ('infinity', 0) ORDER BY created_at DESC, id DESC LIMIT 50",
+    "plan": "                                                                        QUERY PLAN                                                                        \n----------------------------------------------------------------------------------------------------------------------------------------------------------\n Limit  (cost=0.43..3.04 rows=50 width=32) (actual time=0.002..0.010 rows=50 loops=1)\n   Buffers: shared hit=6\n   ->  Index Scan Backward using orders_created_id_idx on orders  (cost=0.43..260336.62 rows=5000000 width=32) (actual time=0.002..0.008 rows=50 loops=1)\n         Index Cond: (ROW(created_at, id) < ROW('infinity'::timestamp with time zone, 0))\n         Buffers: shared hit=6\n Planning:\n   Buffers: shared hit=4\n Planning Time: 0.014 ms\n Execution Time: 0.016 ms\n(9 rows)\n",
+    "nodes": [
+     {
+      "node": "Limit",
+      "cost": [
+       0.43,
+       3.04
+      ],
+      "est_rows": 50,
+      "rows": 50.0,
+      "loops": 1,
+      "buffers_hit": 6
+     },
+     {
+      "node": "Index Scan Backward using orders_created_id_idx on orders",
+      "cost": [
+       0.43,
+       260336.62
+      ],
+      "est_rows": 5000000,
+      "rows": 50.0,
+      "loops": 1,
+      "buffers_hit": 6
+     }
+    ],
+    "execution_ms": 0.016,
+    "buffers_hit": 6,
+    "plain_ms": [
+     0.065,
+     0.165,
+     0.07,
+     0.14,
+     0.067,
+     0.08,
+     0.055,
+     0.06,
+     0.105,
+     0.059,
+     0.056,
+     0.049,
+     0.065,
+     0.045,
+     0.041
+    ],
+    "plain_ms_median": 0.065
+   },
+   "keyset_10": {
+    "kept_indexes": [
+     "orders_created_id_idx"
+    ],
+    "settings": "",
+    "sql": "SELECT id, country, status, amount_cents, created_at FROM orders WHERE (created_at, id) < ('2026-12-14 04:35:06+00', 4999551) ORDER BY created_at DESC, id DESC LIMIT 50",
+    "plan": "                                                                        QUERY PLAN                                                                        \n----------------------------------------------------------------------------------------------------------------------------------------------------------\n Limit  (cost=0.43..3.04 rows=50 width=32) (actual time=0.004..0.010 rows=50 loops=1)\n   Buffers: shared hit=4\n   ->  Index Scan Backward using orders_created_id_idx on orders  (cost=0.43..260323.16 rows=4999556 width=32) (actual time=0.004..0.007 rows=50 loops=1)\n         Index Cond: (ROW(created_at, id) < ROW('2026-12-14 04:35:06+00'::timestamp with time zone, 4999551))\n         Buffers: shared hit=4\n Planning:\n   Buffers: shared hit=4\n Planning Time: 0.024 ms\n Execution Time: 0.017 ms\n(9 rows)\n",
+    "nodes": [
+     {
+      "node": "Limit",
+      "cost": [
+       0.43,
+       3.04
+      ],
+      "est_rows": 50,
+      "rows": 50.0,
+      "loops": 1,
+      "buffers_hit": 4
+     },
+     {
+      "node": "Index Scan Backward using orders_created_id_idx on orders",
+      "cost": [
+       0.43,
+       260323.16
+      ],
+      "est_rows": 4999556,
+      "rows": 50.0,
+      "loops": 1,
+      "buffers_hit": 4
+     }
+    ],
+    "execution_ms": 0.017,
+    "buffers_hit": 4,
+    "plain_ms": [
+     0.05,
+     0.198,
+     0.137,
+     0.055,
+     0.042,
+     0.137,
+     0.057,
+     0.042,
+     0.06,
+     0.045,
+     0.048,
+     0.04,
+     0.039,
+     0.04,
+     0.055
+    ],
+    "plain_ms_median": 0.05
+   },
+   "keyset_100": {
+    "kept_indexes": [
+     "orders_created_id_idx"
+    ],
+    "settings": "",
+    "sql": "SELECT id, country, status, amount_cents, created_at FROM orders WHERE (created_at, id) < ('2026-12-13 21:05:06+00', 4995051) ORDER BY created_at DESC, id DESC LIMIT 50",
+    "plan": "                                                                        QUERY PLAN                                                                        \n----------------------------------------------------------------------------------------------------------------------------------------------------------\n Limit  (cost=0.43..3.04 rows=50 width=32) (actual time=0.007..0.020 rows=50 loops=1)\n   Buffers: shared hit=7\n   ->  Index Scan Backward using orders_created_id_idx on orders  (cost=0.43..260156.58 rows=4995112 width=32) (actual time=0.006..0.017 rows=50 loops=1)\n         Index Cond: (ROW(created_at, id) < ROW('2026-12-13 21:05:06+00'::timestamp with time zone, 4995051))\n         Buffers: shared hit=7\n Planning:\n   Buffers: shared hit=4\n Planning Time: 0.026 ms\n Execution Time: 0.026 ms\n(9 rows)\n",
+    "nodes": [
+     {
+      "node": "Limit",
+      "cost": [
+       0.43,
+       3.04
+      ],
+      "est_rows": 50,
+      "rows": 50.0,
+      "loops": 1,
+      "buffers_hit": 7
+     },
+     {
+      "node": "Index Scan Backward using orders_created_id_idx on orders",
+      "cost": [
+       0.43,
+       260156.58
+      ],
+      "est_rows": 4995112,
+      "rows": 50.0,
+      "loops": 1,
+      "buffers_hit": 7
+     }
+    ],
+    "execution_ms": 0.026,
+    "buffers_hit": 7,
+    "plain_ms": [
+     0.051,
+     0.068,
+     0.048,
+     0.05,
+     0.042,
+     0.044,
+     0.041,
+     0.041,
+     0.041,
+     0.041,
+     0.04,
+     0.04,
+     0.053,
+     0.042,
+     0.041
+    ],
+    "plain_ms_median": 0.042
+   },
+   "keyset_1000": {
+    "kept_indexes": [
+     "orders_created_id_idx"
+    ],
+    "settings": "",
+    "sql": "SELECT id, country, status, amount_cents, created_at FROM orders WHERE (created_at, id) < ('2026-12-10 18:00:00+00', 4950051) ORDER BY created_at DESC, id DESC LIMIT 50",
+    "plan": "                                                                        QUERY PLAN                                                                        \n----------------------------------------------------------------------------------------------------------------------------------------------------------\n Limit  (cost=0.43..3.04 rows=50 width=32) (actual time=0.003..0.009 rows=50 loops=1)\n   Buffers: shared hit=4\n   ->  Index Scan Backward using orders_created_id_idx on orders  (cost=0.43..258467.08 rows=4950101 width=32) (actual time=0.003..0.006 rows=50 loops=1)\n         Index Cond: (ROW(created_at, id) < ROW('2026-12-10 18:00:00+00'::timestamp with time zone, 4950051))\n         Buffers: shared hit=4\n Planning:\n   Buffers: shared hit=4\n Planning Time: 0.009 ms\n Execution Time: 0.012 ms\n(9 rows)\n",
+    "nodes": [
+     {
+      "node": "Limit",
+      "cost": [
+       0.43,
+       3.04
+      ],
+      "est_rows": 50,
+      "rows": 50.0,
+      "loops": 1,
+      "buffers_hit": 4
+     },
+     {
+      "node": "Index Scan Backward using orders_created_id_idx on orders",
+      "cost": [
+       0.43,
+       258467.08
+      ],
+      "est_rows": 4950101,
+      "rows": 50.0,
+      "loops": 1,
+      "buffers_hit": 4
+     }
+    ],
+    "execution_ms": 0.012,
+    "buffers_hit": 4,
+    "plain_ms": [
+     0.039,
+     0.039,
+     0.039,
+     0.051,
+     0.045,
+     0.056,
+     0.044,
+     0.044,
+     0.041,
+     0.039,
+     0.039,
+     0.04,
+     0.039,
+     0.039,
+     0.039
+    ],
+    "plain_ms_median": 0.039
+   },
+   "keyset_10000": {
+    "kept_indexes": [
+     "orders_created_id_idx"
+    ],
+    "settings": "",
+    "sql": "SELECT id, country, status, amount_cents, created_at FROM orders WHERE (created_at, id) < ('2026-11-09 12:00:00+00', 4500051) ORDER BY created_at DESC, id DESC LIMIT 50",
+    "plan": "                                                                        QUERY PLAN                                                                        \n----------------------------------------------------------------------------------------------------------------------------------------------------------\n Limit  (cost=0.43..3.12 rows=50 width=32) (actual time=0.003..0.009 rows=50 loops=1)\n   Buffers: shared hit=4\n   ->  Index Scan Backward using orders_created_id_idx on orders  (cost=0.43..241538.05 rows=4499285 width=32) (actual time=0.003..0.006 rows=50 loops=1)\n         Index Cond: (ROW(created_at, id) < ROW('2026-11-09 12:00:00+00'::timestamp with time zone, 4500051))\n         Buffers: shared hit=4\n Planning Time: 0.008 ms\n Execution Time: 0.012 ms\n(7 rows)\n",
+    "nodes": [
+     {
+      "node": "Limit",
+      "cost": [
+       0.43,
+       3.12
+      ],
+      "est_rows": 50,
+      "rows": 50.0,
+      "loops": 1,
+      "buffers_hit": 4
+     },
+     {
+      "node": "Index Scan Backward using orders_created_id_idx on orders",
+      "cost": [
+       0.43,
+       241538.05
+      ],
+      "est_rows": 4499285,
+      "rows": 50.0,
+      "loops": 1,
+      "buffers_hit": 4
+     }
+    ],
+    "execution_ms": 0.012,
+    "buffers_hit": 4,
+    "plain_ms": [
+     0.041,
+     0.071,
+     0.042,
+     0.038,
+     0.038,
+     0.037,
+     0.037,
+     0.036,
+     0.049,
+     0.04,
+     0.044,
+     0.043,
+     0.038,
+     0.037,
+     0.037
+    ],
+    "plain_ms_median": 0.038
+   },
+   "keyset_50000": {
+    "kept_indexes": [
+     "orders_created_id_idx"
+    ],
+    "settings": "",
+    "sql": "SELECT id, country, status, amount_cents, created_at FROM orders WHERE (created_at, id) < ('2026-06-23 14:40:00+00', 2500051) ORDER BY created_at DESC, id DESC LIMIT 50",
+    "plan": "                                                                        QUERY PLAN                                                                        \n----------------------------------------------------------------------------------------------------------------------------------------------------------\n Limit  (cost=0.43..3.76 rows=50 width=32) (actual time=0.006..0.011 rows=50 loops=1)\n   Buffers: shared hit=4\n   ->  Index Scan Backward using orders_created_id_idx on orders  (cost=0.43..166430.25 rows=2498993 width=32) (actual time=0.006..0.009 rows=50 loops=1)\n         Index Cond: (ROW(created_at, id) < ROW('2026-06-23 14:40:00+00'::timestamp with time zone, 2500051))\n         Buffers: shared hit=4\n Planning Time: 0.012 ms\n Execution Time: 0.017 ms\n(7 rows)\n",
+    "nodes": [
+     {
+      "node": "Limit",
+      "cost": [
+       0.43,
+       3.76
+      ],
+      "est_rows": 50,
+      "rows": 50.0,
+      "loops": 1,
+      "buffers_hit": 4
+     },
+     {
+      "node": "Index Scan Backward using orders_created_id_idx on orders",
+      "cost": [
+       0.43,
+       166430.25
+      ],
+      "est_rows": 2498993,
+      "rows": 50.0,
+      "loops": 1,
+      "buffers_hit": 4
+     }
+    ],
+    "execution_ms": 0.017,
+    "buffers_hit": 4,
+    "plain_ms": [
+     0.042,
+     0.082,
+     0.045,
+     0.038,
+     0.037,
+     0.039,
+     0.038,
+     0.038,
+     0.051,
+     0.083,
+     0.045,
+     0.043,
+     0.044,
+     0.038,
+     0.037
+    ],
+    "plain_ms_median": 0.042
+   },
+   "keyset_100000": {
+    "kept_indexes": [
+     "orders_created_id_idx"
+    ],
+    "settings": "",
+    "sql": "SELECT id, country, status, amount_cents, created_at FROM orders WHERE (created_at, id) < ('2026-01-01 00:00:00+00', 51) ORDER BY created_at DESC, id DESC LIMIT 50",
+    "plan": "                                                                  QUERY PLAN                                                                   \n-----------------------------------------------------------------------------------------------------------------------------------------------\n Limit  (cost=0.43..6.20 rows=1 width=32) (actual time=0.002..0.008 rows=50 loops=1)\n   Buffers: shared hit=4\n   ->  Index Scan Backward using orders_created_id_idx on orders  (cost=0.43..6.20 rows=1 width=32) (actual time=0.002..0.005 rows=50 loops=1)\n         Index Cond: (ROW(created_at, id) < ROW('2026-01-01 00:00:00+00'::timestamp with time zone, 51))\n         Buffers: shared hit=4\n Planning:\n   Buffers: shared hit=4\n Planning Time: 0.015 ms\n Execution Time: 0.011 ms\n(9 rows)\n",
+    "nodes": [
+     {
+      "node": "Limit",
+      "cost": [
+       0.43,
+       6.2
+      ],
+      "est_rows": 1,
+      "rows": 50.0,
+      "loops": 1,
+      "buffers_hit": 4
+     },
+     {
+      "node": "Index Scan Backward using orders_created_id_idx on orders",
+      "cost": [
+       0.43,
+       6.2
+      ],
+      "est_rows": 1,
+      "rows": 50.0,
+      "loops": 1,
+      "buffers_hit": 4
+     }
+    ],
+    "execution_ms": 0.011,
+    "buffers_hit": 4,
+    "plain_ms": [
+     0.04,
+     0.039,
+     0.04,
+     0.039,
+     0.056,
+     0.047,
+     0.041,
+     0.039,
+     0.04,
+     0.038,
+     0.04,
+     0.039,
+     0.04,
+     0.038,
+     0.04
+    ],
+    "plain_ms_median": 0.04
+   },
+   "keyset_or_1": {
+    "kept_indexes": [
+     "orders_created_id_idx"
+    ],
+    "settings": "",
+    "sql": "SELECT id, country, status, amount_cents, created_at FROM orders WHERE created_at < 'infinity' OR (created_at = 'infinity' AND id < 0) ORDER BY created_at DESC, id DESC LIMIT 50",
+    "plan": "                                                                        QUERY PLAN                                                                        \n----------------------------------------------------------------------------------------------------------------------------------------------------------\n Limit  (cost=0.43..3.29 rows=50 width=32) (actual time=0.002..0.012 rows=50 loops=1)\n   Buffers: shared hit=6\n   ->  Index Scan Backward using orders_created_id_idx on orders  (cost=0.43..285336.62 rows=5000000 width=32) (actual time=0.002..0.009 rows=50 loops=1)\n         Filter: ((created_at < 'infinity'::timestamp with time zone) OR ((created_at = 'infinity'::timestamp with time zone) AND (id < 0)))\n         Buffers: shared hit=6\n Planning:\n   Buffers: shared hit=8\n Planning Time: 0.021 ms\n Execution Time: 0.016 ms\n(9 rows)\n",
+    "nodes": [
+     {
+      "node": "Limit",
+      "cost": [
+       0.43,
+       3.29
+      ],
+      "est_rows": 50,
+      "rows": 50.0,
+      "loops": 1,
+      "buffers_hit": 6
+     },
+     {
+      "node": "Index Scan Backward using orders_created_id_idx on orders",
+      "cost": [
+       0.43,
+       285336.62
+      ],
+      "est_rows": 5000000,
+      "rows": 50.0,
+      "loops": 1,
+      "buffers_hit": 6
+     }
+    ],
+    "execution_ms": 0.016,
+    "buffers_hit": 6,
+    "plain_ms": [
+     0.051,
+     0.047,
+     0.047,
+     0.078,
+     0.075,
+     0.048,
+     0.047,
+     0.047,
+     0.047,
+     0.047,
+     0.048,
+     0.047,
+     0.047,
+     0.054,
+     0.048
+    ],
+    "plain_ms_median": 0.047
+   },
+   "keyset_or_10": {
+    "kept_indexes": [
+     "orders_created_id_idx"
+    ],
+    "settings": "",
+    "sql": "SELECT id, country, status, amount_cents, created_at FROM orders WHERE created_at < '2026-12-14 04:35:06+00' OR (created_at = '2026-12-14 04:35:06+00' AND id < 4999551) ORDER BY created_at DESC, id DESC LIMIT 50",
+    "plan": "                                                                                  QUERY PLAN                                                                                   \n-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------\n Limit  (cost=0.43..3.29 rows=50 width=32) (actual time=0.029..0.035 rows=50 loops=1)\n   Buffers: shared hit=11\n   ->  Index Scan Backward using orders_created_id_idx on orders  (cost=0.43..285336.62 rows=4999556 width=32) (actual time=0.029..0.033 rows=50 loops=1)\n         Filter: ((created_at < '2026-12-14 04:35:06+00'::timestamp with time zone) OR ((created_at = '2026-12-14 04:35:06+00'::timestamp with time zone) AND (id < 4999551)))\n         Rows Removed by Filter: 450\n         Buffers: shared hit=11\n Planning:\n   Buffers: shared hit=8\n Planning Time: 0.015 ms\n Execution Time: 0.038 ms\n(10 rows)\n",
+    "nodes": [
+     {
+      "node": "Limit",
+      "cost": [
+       0.43,
+       3.29
+      ],
+      "est_rows": 50,
+      "rows": 50.0,
+      "loops": 1,
+      "buffers_hit": 11
+     },
+     {
+      "node": "Index Scan Backward using orders_created_id_idx on orders",
+      "cost": [
+       0.43,
+       285336.62
+      ],
+      "est_rows": 4999556,
+      "rows": 50.0,
+      "loops": 1,
+      "buffers_hit": 11,
+      "removed_by_filter": 450
+     }
+    ],
+    "execution_ms": 0.038,
+    "buffers_hit": 11,
+    "plain_ms": [
+     0.106,
+     0.073,
+     0.072,
+     0.071,
+     0.076,
+     0.071,
+     0.071,
+     0.071,
+     0.07,
+     0.071,
+     0.084,
+     0.074,
+     0.072,
+     0.079,
+     0.072
+    ],
+    "plain_ms_median": 0.072
+   },
+   "keyset_or_100": {
+    "kept_indexes": [
+     "orders_created_id_idx"
+    ],
+    "settings": "",
+    "sql": "SELECT id, country, status, amount_cents, created_at FROM orders WHERE created_at < '2026-12-13 21:05:06+00' OR (created_at = '2026-12-13 21:05:06+00' AND id < 4995051) ORDER BY created_at DESC, id DESC LIMIT 50",
+    "plan": "                                                                                  QUERY PLAN                                                                                   \n-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------\n Limit  (cost=0.43..3.29 rows=50 width=32) (actual time=0.311..0.320 rows=50 loops=1)\n   Buffers: shared hit=81\n   ->  Index Scan Backward using orders_created_id_idx on orders  (cost=0.43..285336.62 rows=4995112 width=32) (actual time=0.311..0.317 rows=50 loops=1)\n         Filter: ((created_at < '2026-12-13 21:05:06+00'::timestamp with time zone) OR ((created_at = '2026-12-13 21:05:06+00'::timestamp with time zone) AND (id < 4995051)))\n         Rows Removed by Filter: 4950\n         Buffers: shared hit=81\n Planning:\n   Buffers: shared hit=8\n Planning Time: 0.016 ms\n Execution Time: 0.323 ms\n(10 rows)\n",
+    "nodes": [
+     {
+      "node": "Limit",
+      "cost": [
+       0.43,
+       3.29
+      ],
+      "est_rows": 50,
+      "rows": 50.0,
+      "loops": 1,
+      "buffers_hit": 81
+     },
+     {
+      "node": "Index Scan Backward using orders_created_id_idx on orders",
+      "cost": [
+       0.43,
+       285336.62
+      ],
+      "est_rows": 4995112,
+      "rows": 50.0,
+      "loops": 1,
+      "buffers_hit": 81,
+      "removed_by_filter": 4950
+     }
+    ],
+    "execution_ms": 0.323,
+    "buffers_hit": 81,
+    "plain_ms": [
+     0.356,
+     0.354,
+     0.356,
+     0.351,
+     0.355,
+     0.347,
+     0.375,
+     0.355,
+     0.369,
+     0.357,
+     0.386,
+     0.377,
+     0.358,
+     0.348,
+     0.358
+    ],
+    "plain_ms_median": 0.356
+   },
+   "keyset_or_1000": {
+    "kept_indexes": [
+     "orders_created_id_idx"
+    ],
+    "settings": "",
+    "sql": "SELECT id, country, status, amount_cents, created_at FROM orders WHERE created_at < '2026-12-10 18:00:00+00' OR (created_at = '2026-12-10 18:00:00+00' AND id < 4950051) ORDER BY created_at DESC, id DESC LIMIT 50",
+    "plan": "                                                                                  QUERY PLAN                                                                                   \n-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------\n Limit  (cost=0.43..3.31 rows=50 width=32) (actual time=3.352..3.359 rows=50 loops=1)\n   Buffers: shared hit=758\n   ->  Index Scan Backward using orders_created_id_idx on orders  (cost=0.43..285336.62 rows=4950106 width=32) (actual time=3.352..3.356 rows=50 loops=1)\n         Filter: ((created_at < '2026-12-10 18:00:00+00'::timestamp with time zone) OR ((created_at = '2026-12-10 18:00:00+00'::timestamp with time zone) AND (id < 4950051)))\n         Rows Removed by Filter: 49950\n         Buffers: shared hit=758\n Planning:\n   Buffers: shared hit=8\n Planning Time: 0.028 ms\n Execution Time: 3.365 ms\n(10 rows)\n",
+    "nodes": [
+     {
+      "node": "Limit",
+      "cost": [
+       0.43,
+       3.31
+      ],
+      "est_rows": 50,
+      "rows": 50.0,
+      "loops": 1,
+      "buffers_hit": 758
+     },
+     {
+      "node": "Index Scan Backward using orders_created_id_idx on orders",
+      "cost": [
+       0.43,
+       285336.62
+      ],
+      "est_rows": 4950106,
+      "rows": 50.0,
+      "loops": 1,
+      "buffers_hit": 758,
+      "removed_by_filter": 49950
+     }
+    ],
+    "execution_ms": 3.365,
+    "buffers_hit": 758,
+    "plain_ms": [
+     3.441,
+     3.416,
+     3.42,
+     3.25,
+     3.164,
+     3.223,
+     3.214,
+     3.285,
+     3.221,
+     3.118,
+     3.102,
+     3.133,
+     3.182,
+     3.106,
+     3.095
+    ],
+    "plain_ms_median": 3.214
+   },
+   "keyset_or_10000": {
+    "kept_indexes": [
+     "orders_created_id_idx"
+    ],
+    "settings": "",
+    "sql": "SELECT id, country, status, amount_cents, created_at FROM orders WHERE created_at < '2026-11-09 12:00:00+00' OR (created_at = '2026-11-09 12:00:00+00' AND id < 4500051) ORDER BY created_at DESC, id DESC LIMIT 50",
+    "plan": "                                                                                  QUERY PLAN                                                                                   \n-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------\n Limit  (cost=0.43..3.60 rows=50 width=32) (actual time=37.288..37.297 rows=50 loops=1)\n   Buffers: shared hit=7815\n   ->  Index Scan Backward using orders_created_id_idx on orders  (cost=0.43..285336.62 rows=4499329 width=32) (actual time=37.287..37.291 rows=50 loops=1)\n         Filter: ((created_at < '2026-11-09 12:00:00+00'::timestamp with time zone) OR ((created_at = '2026-11-09 12:00:00+00'::timestamp with time zone) AND (id < 4500051)))\n         Rows Removed by Filter: 499950\n         Buffers: shared hit=7815\n Planning Time: 0.073 ms\n Execution Time: 37.312 ms\n(8 rows)\n",
+    "nodes": [
+     {
+      "node": "Limit",
+      "cost": [
+       0.43,
+       3.6
+      ],
+      "est_rows": 50,
+      "rows": 50.0,
+      "loops": 1,
+      "buffers_hit": 7815
+     },
+     {
+      "node": "Index Scan Backward using orders_created_id_idx on orders",
+      "cost": [
+       0.43,
+       285336.62
+      ],
+      "est_rows": 4499329,
+      "rows": 50.0,
+      "loops": 1,
+      "buffers_hit": 7815,
+      "removed_by_filter": 499950
+     }
+    ],
+    "execution_ms": 37.312,
+    "buffers_hit": 7815,
+    "plain_ms": [
+     36.273,
+     36.867,
+     36.47,
+     36.513,
+     37.036,
+     37.294,
+     37.497,
+     36.948,
+     37.63,
+     36.622,
+     36.999,
+     37.624,
+     37.249,
+     36.228,
+     36.915
+    ],
+    "plain_ms_median": 36.948
+   },
+   "keyset_or_50000": {
+    "kept_indexes": [
+     "orders_created_id_idx"
+    ],
+    "settings": "",
+    "sql": "SELECT id, country, status, amount_cents, created_at FROM orders WHERE created_at < '2026-06-23 14:40:00+00' OR (created_at = '2026-06-23 14:40:00+00' AND id < 2500051) ORDER BY created_at DESC, id DESC LIMIT 50",
+    "plan": "                                                                                  QUERY PLAN                                                                                   \n-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------\n Limit  (cost=0.43..6.14 rows=50 width=32) (actual time=182.350..182.357 rows=50 loops=1)\n   Buffers: shared hit=39808\n   ->  Index Scan Backward using orders_created_id_idx on orders  (cost=0.43..285336.62 rows=2499115 width=32) (actual time=182.348..182.352 rows=50 loops=1)\n         Filter: ((created_at < '2026-06-23 14:40:00+00'::timestamp with time zone) OR ((created_at = '2026-06-23 14:40:00+00'::timestamp with time zone) AND (id < 2500051)))\n         Rows Removed by Filter: 2499950\n         Buffers: shared hit=39808\n Planning Time: 0.110 ms\n Execution Time: 182.379 ms\n(8 rows)\n",
+    "nodes": [
+     {
+      "node": "Limit",
+      "cost": [
+       0.43,
+       6.14
+      ],
+      "est_rows": 50,
+      "rows": 50.0,
+      "loops": 1,
+      "buffers_hit": 39808
+     },
+     {
+      "node": "Index Scan Backward using orders_created_id_idx on orders",
+      "cost": [
+       0.43,
+       285336.62
+      ],
+      "est_rows": 2499115,
+      "rows": 50.0,
+      "loops": 1,
+      "buffers_hit": 39808,
+      "removed_by_filter": 2499950
+     }
+    ],
+    "execution_ms": 182.379,
+    "buffers_hit": 39808,
+    "plain_ms": [
+     187.319,
+     183.998,
+     186.419,
+     183.611,
+     185.369,
+     182.013,
+     181.096,
+     180.844,
+     181.254,
+     180.314,
+     180.959,
+     183.365,
+     183.796,
+     185.651,
+     186.135
+    ],
+    "plain_ms_median": 183.611
+   },
+   "keyset_or_100000": {
+    "kept_indexes": [
+     "orders_created_id_idx"
+    ],
+    "settings": "",
+    "sql": "SELECT id, country, status, amount_cents, created_at FROM orders WHERE created_at < '2026-01-01 00:00:00+00' OR (created_at = '2026-01-01 00:00:00+00' AND id < 51) ORDER BY created_at DESC, id DESC LIMIT 50",
+    "plan": "                                                                                      QUERY PLAN                                                                                      \n--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------\n Limit  (cost=12.91..12.92 rows=1 width=32) (actual time=0.013..0.018 rows=50 loops=1)\n   Buffers: shared hit=7\n   ->  Sort  (cost=12.91..12.92 rows=1 width=32) (actual time=0.013..0.015 rows=50 loops=1)\n         Sort Key: created_at DESC, id DESC\n         Sort Method: quicksort  Memory: 28kB\n         Buffers: shared hit=7\n         ->  Bitmap Heap Scan on orders  (cost=8.88..12.90 rows=1 width=32) (actual time=0.004..0.006 rows=50 loops=1)\n               Recheck Cond: ((created_at < '2026-01-01 00:00:00+00'::timestamp with time zone) OR ((created_at = '2026-01-01 00:00:00+00'::timestamp with time zone) AND (id < 51)))\n               Heap Blocks: exact=1\n               Buffers: shared hit=7\n               ->  BitmapOr  (cost=8.88..8.88 rows=1 width=0) (actual time=0.003..0.003 rows=0 loops=1)\n                     Buffers: shared hit=6\n                     ->  Bitmap Index Scan on orders_created_id_idx  (cost=0.00..4.44 rows=1 width=0) (actual time=0.000..0.001 rows=0 loops=1)\n                           Index Cond: (created_at < '2026-01-01 00:00:00+00'::timestamp with time zone)\n                           Buffers: shared hit=3\n                     ->  Bitmap Index Scan on orders_created_id_idx  (cost=0.00..4.44 rows=1 width=0) (actual time=0.002..0.002 rows=50 loops=1)\n                           Index Cond: ((created_at = '2026-01-01 00:00:00+00'::timestamp with time zone) AND (id < 51))\n                           Buffers: shared hit=3\n Planning:\n   Buffers: shared hit=8\n Planning Time: 0.029 ms\n Execution Time: 0.026 ms\n(22 rows)\n",
+    "nodes": [
+     {
+      "node": "Limit",
+      "cost": [
+       12.91,
+       12.92
+      ],
+      "est_rows": 1,
+      "rows": 50.0,
+      "loops": 1,
+      "buffers_hit": 7
+     },
+     {
+      "node": "Sort",
+      "cost": [
+       12.91,
+       12.92
+      ],
+      "est_rows": 1,
+      "rows": 50.0,
+      "loops": 1,
+      "buffers_hit": 7
+     },
+     {
+      "node": "Bitmap Heap Scan on orders",
+      "cost": [
+       8.88,
+       12.9
+      ],
+      "est_rows": 1,
+      "rows": 50.0,
+      "loops": 1,
+      "buffers_hit": 7
+     },
+     {
+      "node": "BitmapOr",
+      "cost": [
+       8.88,
+       8.88
+      ],
+      "est_rows": 1,
+      "rows": 0.0,
+      "loops": 1,
+      "buffers_hit": 6
+     },
+     {
+      "node": "Bitmap Index Scan on orders_created_id_idx",
+      "cost": [
+       0.0,
+       4.44
+      ],
+      "est_rows": 1,
+      "rows": 0.0,
+      "loops": 1,
+      "buffers_hit": 3
+     },
+     {
+      "node": "Bitmap Index Scan on orders_created_id_idx",
+      "cost": [
+       0.0,
+       4.44
+      ],
+      "est_rows": 1,
+      "rows": 50.0,
+      "loops": 1,
+      "buffers_hit": 3
+     }
+    ],
+    "execution_ms": 0.026,
+    "buffers_hit": 7,
+    "plain_ms": [
+     0.182,
+     0.455,
+     0.172,
+     0.106,
+     0.088,
+     0.09,
+     0.08,
+     0.076,
+     0.076,
+     0.075,
+     0.082,
+     0.094,
+     0.088,
+     0.188,
+     0.475
+    ],
+    "plain_ms_median": 0.09
+   }
+  }
+ }
+}

@@ -1,0 +1,14 @@
+NOTICE:  table "order_events" does not exist, skipping
+cursor after the first read: (2026-11-13 18:19:41.086679+00, 3)
+poll 1, A still open:
+2026-11-13 18:19:42.209297+00|5
+poll 2, A committed, cursor (2026-11-13 18:19:42.209297+00, 5):
+0 new rows
+poll 2 with an id cursor instead, id > 5:
+0 new rows
+the table:
+1|1|2026-11-13 18:19:41.086679+00
+2|2|2026-11-13 18:19:41.086679+00
+3|3|2026-11-13 18:19:41.086679+00
+4|101|2026-11-13 18:19:41.202367+00
+5|102|2026-11-13 18:19:42.209297+00

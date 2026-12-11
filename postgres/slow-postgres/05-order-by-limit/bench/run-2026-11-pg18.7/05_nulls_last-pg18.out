@@ -1,0 +1,48 @@
+SET
+SET
+### 1. ASC index read backwards gives DESC NULLS FIRST, the default for DESC
+                                                                         QUERY PLAN                                                                          
+-------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=0.43..2.91 rows=50 width=32) (actual time=0.062..0.078 rows=50.00 loops=1)
+   Buffers: shared hit=5
+   ->  Index Scan Backward using orders_created_id_idx on orders  (cost=0.43..247840.75 rows=5000121 width=32) (actual time=0.061..0.074 rows=50.00 loops=1)
+         Index Searches: 1
+         Buffers: shared hit=5
+ Planning:
+   Buffers: shared hit=169
+ Planning Time: 0.514 ms
+ Execution Time: 0.101 ms
+(9 rows)
+
+### 2. NULLS LAST asks for an order the index does not have, even though created_at is NOT NULL
+                                                            QUERY PLAN                                                            
+----------------------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=257582.63..257582.76 rows=50 width=32) (actual time=675.115..675.123 rows=50.00 loops=1)
+   Buffers: shared hit=41484
+   ->  Sort  (cost=257582.63..270082.94 rows=5000121 width=32) (actual time=675.114..675.117 rows=50.00 loops=1)
+         Sort Key: created_at DESC NULLS LAST
+         Sort Method: top-N heapsort  Memory: 28kB
+         Buffers: shared hit=41484
+         ->  Seq Scan on orders  (cost=0.00..91482.21 rows=5000121 width=32) (actual time=0.009..219.680 rows=5000000.00 loops=1)
+               Buffers: shared hit=41481
+ Planning Time: 0.025 ms
+ Execution Time: 675.147 ms
+(10 rows)
+
+### 3. An index built with the same NULLS clause
+BEGIN
+CREATE INDEX
+                                                                       QUERY PLAN                                                                        
+---------------------------------------------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=0.43..2.91 rows=50 width=32) (actual time=0.027..0.040 rows=50.00 loops=1)
+   Buffers: shared hit=1 read=3
+   ->  Index Scan using orders_created_desc_nl_idx on orders  (cost=0.43..247838.93 rows=5000000 width=32) (actual time=0.025..0.030 rows=50.00 loops=1)
+         Index Searches: 1
+         Buffers: shared hit=1 read=3
+ Planning:
+   Buffers: shared hit=7 read=1
+ Planning Time: 0.219 ms
+ Execution Time: 0.053 ms
+(9 rows)
+
+ROLLBACK

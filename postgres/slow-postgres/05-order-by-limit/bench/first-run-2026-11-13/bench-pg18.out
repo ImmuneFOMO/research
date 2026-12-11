@@ -1,0 +1,4173 @@
+SET
+BEGIN
+DROP INDEX
+@@plan no_index latest
+                                                            QUERY PLAN                                                            
+----------------------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=257576.40..257576.53 rows=50 width=32) (actual time=582.834..582.840 rows=50.00 loops=1)
+   Buffers: shared hit=41480
+   ->  Sort  (cost=257576.40..270076.40 rows=5000000 width=32) (actual time=582.832..582.834 rows=50.00 loops=1)
+         Sort Key: created_at DESC
+         Sort Method: top-N heapsort  Memory: 28kB
+         Buffers: shared hit=41480
+         ->  Seq Scan on orders  (cost=0.00..91480.00 rows=5000000 width=32) (actual time=0.025..170.683 rows=5000000.00 loops=1)
+               Buffers: shared hit=41480
+ Planning Time: 0.080 ms
+ Execution Time: 582.860 ms
+(10 rows)
+
+@@end
+Timing is on.
+@@run no_index latest -2
+Time: 395.842 ms
+@@run no_index latest -1
+Time: 393.645 ms
+@@run no_index latest 0
+Time: 398.161 ms
+@@run no_index latest 1
+Time: 403.820 ms
+@@run no_index latest 2
+Time: 402.853 ms
+@@run no_index latest 3
+Time: 400.531 ms
+@@run no_index latest 4
+Time: 398.214 ms
+@@run no_index latest 5
+Time: 399.517 ms
+@@run no_index latest 6
+Time: 395.216 ms
+@@run no_index latest 7
+Time: 396.836 ms
+@@run no_index latest 8
+Time: 392.421 ms
+@@run no_index latest 9
+Time: 396.742 ms
+@@run no_index latest 10
+Time: 398.981 ms
+@@run no_index latest 11
+Time: 400.802 ms
+@@run no_index latest 12
+Time: 405.402 ms
+@@run no_index latest 13
+Time: 411.700 ms
+@@run no_index latest 14
+Time: 412.452 ms
+Timing is off.
+ROLLBACK
+BEGIN
+DROP INDEX
+@@plan sort_only latest
+                                                                         QUERY PLAN                                                                          
+-------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=0.43..2.91 rows=50 width=32) (actual time=0.004..0.012 rows=50.00 loops=1)
+   Buffers: shared hit=5
+   ->  Index Scan Backward using orders_created_id_idx on orders  (cost=0.43..247836.62 rows=5000000 width=32) (actual time=0.004..0.009 rows=50.00 loops=1)
+         Index Searches: 1
+         Buffers: shared hit=5
+ Planning Time: 0.010 ms
+ Execution Time: 0.016 ms
+(7 rows)
+
+@@end
+@@plan sort_only latest_nulls_last
+                                                            QUERY PLAN                                                            
+----------------------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=257576.40..257576.53 rows=50 width=32) (actual time=598.237..598.243 rows=50.00 loops=1)
+   Buffers: shared hit=41480
+   ->  Sort  (cost=257576.40..270076.40 rows=5000000 width=32) (actual time=598.236..598.238 rows=50.00 loops=1)
+         Sort Key: created_at DESC NULLS LAST
+         Sort Method: top-N heapsort  Memory: 28kB
+         Buffers: shared hit=41480
+         ->  Seq Scan on orders  (cost=0.00..91480.00 rows=5000000 width=32) (actual time=0.038..174.626 rows=5000000.00 loops=1)
+               Buffers: shared hit=41480
+ Planning Time: 0.059 ms
+ Execution Time: 598.259 ms
+(10 rows)
+
+@@end
+@@plan sort_only queue_oldest
+                                                                      QUERY PLAN                                                                      
+------------------------------------------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=0.43..465.60 rows=50 width=23) (actual time=320.829..320.839 rows=50.00 loops=1)
+   Buffers: shared hit=60317
+   ->  Index Scan using orders_created_id_idx on orders  (cost=0.43..260336.62 rows=27983 width=23) (actual time=320.827..320.833 rows=50.00 loops=1)
+         Filter: (status = 'paid'::text)
+         Rows Removed by Filter: 4971201
+         Index Searches: 1
+         Buffers: shared hit=60317
+ Planning Time: 0.087 ms
+ Execution Time: 320.859 ms
+(9 rows)
+
+@@end
+@@plan sort_only queue_newest
+                                                                        QUERY PLAN                                                                         
+-----------------------------------------------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=0.43..465.60 rows=50 width=23) (actual time=0.019..0.026 rows=50.00 loops=1)
+   Buffers: shared hit=8
+   ->  Index Scan Backward using orders_created_id_idx on orders  (cost=0.43..260336.62 rows=27983 width=23) (actual time=0.019..0.024 rows=50.00 loops=1)
+         Filter: (status = 'paid'::text)
+         Rows Removed by Filter: 301
+         Index Searches: 1
+         Buffers: shared hit=8
+ Planning Time: 0.009 ms
+ Execution Time: 0.031 ms
+(9 rows)
+
+@@end
+@@plan sort_only country_US
+                                                                         QUERY PLAN                                                                          
+-------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=0.43..6.94 rows=50 width=29) (actual time=0.003..0.016 rows=50.00 loops=1)
+   Buffers: shared hit=5
+   ->  Index Scan Backward using orders_created_id_idx on orders  (cost=0.43..260336.62 rows=2000112 width=29) (actual time=0.002..0.013 rows=50.00 loops=1)
+         Filter: (country = 'US'::text)
+         Rows Removed by Filter: 75
+         Index Searches: 1
+         Buffers: shared hit=5
+ Planning Time: 0.013 ms
+ Execution Time: 0.020 ms
+(9 rows)
+
+@@end
+@@plan sort_only country_GB
+                                                                         QUERY PLAN                                                                          
+-------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=0.43..13.45 rows=50 width=29) (actual time=0.029..0.056 rows=50.00 loops=1)
+   Buffers: shared hit=6
+   ->  Index Scan Backward using orders_created_id_idx on orders  (cost=0.43..260336.62 rows=1000038 width=29) (actual time=0.028..0.052 rows=50.00 loops=1)
+         Filter: (country = 'GB'::text)
+         Rows Removed by Filter: 198
+         Index Searches: 1
+         Buffers: shared hit=6
+ Planning Time: 0.110 ms
+ Execution Time: 0.072 ms
+(9 rows)
+
+@@end
+@@plan sort_only country_DE
+                                                                         QUERY PLAN                                                                         
+------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=0.43..17.80 rows=50 width=29) (actual time=0.004..0.034 rows=50.00 loops=1)
+   Buffers: shared hit=8
+   ->  Index Scan Backward using orders_created_id_idx on orders  (cost=0.43..260336.62 rows=749663 width=29) (actual time=0.003..0.031 rows=50.00 loops=1)
+         Filter: (country = 'DE'::text)
+         Rows Removed by Filter: 283
+         Index Searches: 1
+         Buffers: shared hit=8
+ Planning Time: 0.018 ms
+ Execution Time: 0.038 ms
+(9 rows)
+
+@@end
+@@plan sort_only country_FR
+                                                                         QUERY PLAN                                                                         
+------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=0.43..26.46 rows=50 width=29) (actual time=0.001..0.035 rows=50.00 loops=1)
+   Buffers: shared hit=9
+   ->  Index Scan Backward using orders_created_id_idx on orders  (cost=0.43..260336.62 rows=500023 width=29) (actual time=0.001..0.032 rows=50.00 loops=1)
+         Filter: (country = 'FR'::text)
+         Rows Removed by Filter: 434
+         Index Searches: 1
+         Buffers: shared hit=9
+ Planning Time: 0.009 ms
+ Execution Time: 0.039 ms
+(9 rows)
+
+@@end
+@@plan sort_only country_ES
+                                                                         QUERY PLAN                                                                         
+------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=0.43..37.63 rows=50 width=29) (actual time=0.002..0.072 rows=50.00 loops=1)
+   Buffers: shared hit=12
+   ->  Index Scan Backward using orders_created_id_idx on orders  (cost=0.43..260336.62 rows=349938 width=29) (actual time=0.002..0.069 rows=50.00 loops=1)
+         Filter: (country = 'ES'::text)
+         Rows Removed by Filter: 660
+         Index Searches: 1
+         Buffers: shared hit=12
+ Planning Time: 0.008 ms
+ Execution Time: 0.076 ms
+(9 rows)
+
+@@end
+@@plan sort_only country_NL
+                                                                         QUERY PLAN                                                                         
+------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=0.43..65.45 rows=50 width=29) (actual time=0.001..0.076 rows=50.00 loops=1)
+   Buffers: shared hit=17
+   ->  Index Scan Backward using orders_created_id_idx on orders  (cost=0.43..260336.62 rows=200202 width=29) (actual time=0.001..0.073 rows=50.00 loops=1)
+         Filter: (country = 'NL'::text)
+         Rows Removed by Filter: 1164
+         Index Searches: 1
+         Buffers: shared hit=17
+ Planning Time: 0.006 ms
+ Execution Time: 0.079 ms
+(9 rows)
+
+@@end
+@@plan sort_only country_PL
+                                                                         QUERY PLAN                                                                         
+------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=0.43..130.59 rows=50 width=29) (actual time=0.002..0.148 rows=50.00 loops=1)
+   Buffers: shared hit=31
+   ->  Index Scan Backward using orders_created_id_idx on orders  (cost=0.43..260336.62 rows=100005 width=29) (actual time=0.002..0.145 rows=50.00 loops=1)
+         Filter: (country = 'PL'::text)
+         Rows Removed by Filter: 2376
+         Index Searches: 1
+         Buffers: shared hit=31
+ Planning Time: 0.012 ms
+ Execution Time: 0.153 ms
+(9 rows)
+
+@@end
+@@plan sort_only country_PT
+                                                                        QUERY PLAN                                                                         
+-----------------------------------------------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=0.43..261.08 rows=50 width=29) (actual time=0.007..0.287 rows=50.00 loops=1)
+   Buffers: shared hit=59
+   ->  Index Scan Backward using orders_created_id_idx on orders  (cost=0.43..260336.62 rows=49940 width=29) (actual time=0.007..0.284 rows=50.00 loops=1)
+         Filter: (country = 'PT'::text)
+         Rows Removed by Filter: 4876
+         Index Searches: 1
+         Buffers: shared hit=59
+ Planning Time: 0.009 ms
+ Execution Time: 0.291 ms
+(9 rows)
+
+@@end
+@@plan sort_only country_IE
+                                                                        QUERY PLAN                                                                         
+-----------------------------------------------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=0.43..521.58 rows=50 width=29) (actual time=0.005..0.598 rows=50.00 loops=1)
+   Buffers: shared hit=117
+   ->  Index Scan Backward using orders_created_id_idx on orders  (cost=0.43..260336.62 rows=24977 width=29) (actual time=0.005..0.596 rows=50.00 loops=1)
+         Filter: (country = 'IE'::text)
+         Rows Removed by Filter: 9965
+         Index Searches: 1
+         Buffers: shared hit=117
+ Planning Time: 0.009 ms
+ Execution Time: 0.602 ms
+(9 rows)
+
+@@end
+@@plan sort_only country_AT
+                                                                        QUERY PLAN                                                                         
+-----------------------------------------------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=0.43..866.08 rows=50 width=29) (actual time=0.027..0.926 rows=50.00 loops=1)
+   Buffers: shared hit=182
+   ->  Index Scan Backward using orders_created_id_idx on orders  (cost=0.43..260336.62 rows=15037 width=29) (actual time=0.027..0.923 rows=50.00 loops=1)
+         Filter: (country = 'AT'::text)
+         Rows Removed by Filter: 15799
+         Index Searches: 1
+         Buffers: shared hit=182
+ Planning Time: 0.008 ms
+ Execution Time: 0.929 ms
+(9 rows)
+
+@@end
+@@plan sort_only country_BE
+                                                                        QUERY PLAN                                                                        
+----------------------------------------------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=0.43..2615.30 rows=50 width=29) (actual time=0.029..3.270 rows=50.00 loops=1)
+   Buffers: shared hit=575
+   ->  Index Scan Backward using orders_created_id_idx on orders  (cost=0.43..260336.62 rows=4978 width=29) (actual time=0.029..3.267 rows=50.00 loops=1)
+         Filter: (country = 'BE'::text)
+         Rows Removed by Filter: 50715
+         Index Searches: 1
+         Buffers: shared hit=575
+ Planning Time: 0.015 ms
+ Execution Time: 3.276 ms
+(9 rows)
+
+@@end
+@@plan sort_only country_NO
+                                                                        QUERY PLAN                                                                        
+----------------------------------------------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=0.43..5049.62 rows=50 width=29) (actual time=0.117..6.411 rows=50.00 loops=1)
+   Buffers: shared hit=1096
+   ->  Index Scan Backward using orders_created_id_idx on orders  (cost=0.43..260336.62 rows=2578 width=29) (actual time=0.116..6.408 rows=50.00 loops=1)
+         Filter: (country = 'NO'::text)
+         Rows Removed by Filter: 97135
+         Index Searches: 1
+         Buffers: shared hit=1096
+ Planning Time: 0.030 ms
+ Execution Time: 6.420 ms
+(9 rows)
+
+@@end
+@@plan sort_only country_IS
+                                                                        QUERY PLAN                                                                         
+-----------------------------------------------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=0.43..12991.26 rows=50 width=29) (actual time=0.101..17.567 rows=50.00 loops=1)
+   Buffers: shared hit=2841
+   ->  Index Scan Backward using orders_created_id_idx on orders  (cost=0.43..260336.62 rows=1002 width=29) (actual time=0.100..17.562 rows=50.00 loops=1)
+         Filter: (country = 'IS'::text)
+         Rows Removed by Filter: 248543
+         Index Searches: 1
+         Buffers: shared hit=2841
+ Planning Time: 0.111 ms
+ Execution Time: 17.587 ms
+(9 rows)
+
+@@end
+@@plan sort_only country_LU
+                                                                        QUERY PLAN                                                                        
+----------------------------------------------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=0.43..27695.77 rows=50 width=29) (actual time=0.439..34.544 rows=50.00 loops=1)
+   Buffers: shared hit=5759
+   ->  Index Scan Backward using orders_created_id_idx on orders  (cost=0.43..260336.62 rows=470 width=29) (actual time=0.438..34.538 rows=50.00 loops=1)
+         Filter: (country = 'LU'::text)
+         Rows Removed by Filter: 488346
+         Index Searches: 1
+         Buffers: shared hit=5759
+ Planning Time: 0.056 ms
+ Execution Time: 34.561 ms
+(9 rows)
+
+@@end
+Timing is on.
+@@run sort_only latest -2
+Time: 0.242 ms
+@@run sort_only latest -1
+Time: 0.074 ms
+@@run sort_only latest 0
+Time: 0.055 ms
+@@run sort_only latest 1
+Time: 0.031 ms
+@@run sort_only latest 2
+Time: 0.336 ms
+@@run sort_only latest 3
+Time: 0.078 ms
+@@run sort_only latest 4
+Time: 0.188 ms
+@@run sort_only latest 5
+Time: 0.155 ms
+@@run sort_only latest 6
+Time: 0.145 ms
+@@run sort_only latest 7
+Time: 0.051 ms
+@@run sort_only latest 8
+Time: 0.140 ms
+@@run sort_only latest 9
+Time: 0.090 ms
+@@run sort_only latest 10
+Time: 0.081 ms
+@@run sort_only latest 11
+Time: 0.082 ms
+@@run sort_only latest 12
+Time: 0.048 ms
+@@run sort_only latest 13
+Time: 0.153 ms
+@@run sort_only latest 14
+Time: 0.049 ms
+@@run sort_only latest_nulls_last -2
+Time: 415.627 ms
+@@run sort_only latest_nulls_last -1
+Time: 413.415 ms
+@@run sort_only latest_nulls_last 0
+Time: 409.721 ms
+@@run sort_only latest_nulls_last 1
+Time: 413.176 ms
+@@run sort_only latest_nulls_last 2
+Time: 414.719 ms
+@@run sort_only latest_nulls_last 3
+Time: 409.783 ms
+@@run sort_only latest_nulls_last 4
+Time: 403.772 ms
+@@run sort_only latest_nulls_last 5
+Time: 415.805 ms
+@@run sort_only latest_nulls_last 6
+Time: 417.840 ms
+@@run sort_only latest_nulls_last 7
+Time: 424.310 ms
+@@run sort_only latest_nulls_last 8
+Time: 416.321 ms
+@@run sort_only latest_nulls_last 9
+Time: 417.050 ms
+@@run sort_only latest_nulls_last 10
+Time: 418.473 ms
+@@run sort_only latest_nulls_last 11
+Time: 424.167 ms
+@@run sort_only latest_nulls_last 12
+Time: 415.135 ms
+@@run sort_only latest_nulls_last 13
+Time: 425.658 ms
+@@run sort_only latest_nulls_last 14
+Time: 419.983 ms
+@@run sort_only queue_oldest -2
+Time: 318.601 ms
+@@run sort_only queue_oldest -1
+Time: 320.740 ms
+@@run sort_only queue_oldest 0
+Time: 323.861 ms
+@@run sort_only queue_oldest 1
+Time: 328.564 ms
+@@run sort_only queue_oldest 2
+Time: 332.550 ms
+@@run sort_only queue_oldest 3
+Time: 334.537 ms
+@@run sort_only queue_oldest 4
+Time: 328.626 ms
+@@run sort_only queue_oldest 5
+Time: 334.081 ms
+@@run sort_only queue_oldest 6
+Time: 324.264 ms
+@@run sort_only queue_oldest 7
+Time: 329.938 ms
+@@run sort_only queue_oldest 8
+Time: 327.021 ms
+@@run sort_only queue_oldest 9
+Time: 332.937 ms
+@@run sort_only queue_oldest 10
+Time: 332.454 ms
+@@run sort_only queue_oldest 11
+Time: 333.479 ms
+@@run sort_only queue_oldest 12
+Time: 333.771 ms
+@@run sort_only queue_oldest 13
+Time: 328.381 ms
+@@run sort_only queue_oldest 14
+Time: 327.462 ms
+@@run sort_only queue_newest -2
+Time: 0.307 ms
+@@run sort_only queue_newest -1
+Time: 0.103 ms
+@@run sort_only queue_newest 0
+Time: 0.066 ms
+@@run sort_only queue_newest 1
+Time: 0.056 ms
+@@run sort_only queue_newest 2
+Time: 0.054 ms
+@@run sort_only queue_newest 3
+Time: 0.121 ms
+@@run sort_only queue_newest 4
+Time: 0.214 ms
+@@run sort_only queue_newest 5
+Time: 0.099 ms
+@@run sort_only queue_newest 6
+Time: 0.069 ms
+@@run sort_only queue_newest 7
+Time: 0.083 ms
+@@run sort_only queue_newest 8
+Time: 0.071 ms
+@@run sort_only queue_newest 9
+Time: 0.069 ms
+@@run sort_only queue_newest 10
+Time: 0.078 ms
+@@run sort_only queue_newest 11
+Time: 0.063 ms
+@@run sort_only queue_newest 12
+Time: 0.066 ms
+@@run sort_only queue_newest 13
+Time: 0.065 ms
+@@run sort_only queue_newest 14
+Time: 0.437 ms
+@@run sort_only country_US -2
+Time: 0.069 ms
+@@run sort_only country_US -1
+Time: 0.053 ms
+@@run sort_only country_US 0
+Time: 0.105 ms
+@@run sort_only country_US 1
+Time: 0.067 ms
+@@run sort_only country_US 2
+Time: 0.080 ms
+@@run sort_only country_US 3
+Time: 0.063 ms
+@@run sort_only country_US 4
+Time: 0.056 ms
+@@run sort_only country_US 5
+Time: 0.051 ms
+@@run sort_only country_US 6
+Time: 0.049 ms
+@@run sort_only country_US 7
+Time: 0.047 ms
+@@run sort_only country_US 8
+Time: 0.056 ms
+@@run sort_only country_US 9
+Time: 0.061 ms
+@@run sort_only country_US 10
+Time: 0.100 ms
+@@run sort_only country_US 11
+Time: 0.066 ms
+@@run sort_only country_US 12
+Time: 0.152 ms
+@@run sort_only country_US 13
+Time: 0.063 ms
+@@run sort_only country_US 14
+Time: 0.078 ms
+@@run sort_only country_GB -2
+Time: 0.060 ms
+@@run sort_only country_GB -1
+Time: 0.061 ms
+@@run sort_only country_GB 0
+Time: 0.070 ms
+@@run sort_only country_GB 1
+Time: 0.140 ms
+@@run sort_only country_GB 2
+Time: 0.085 ms
+@@run sort_only country_GB 3
+Time: 0.055 ms
+@@run sort_only country_GB 4
+Time: 0.055 ms
+@@run sort_only country_GB 5
+Time: 0.054 ms
+@@run sort_only country_GB 6
+Time: 0.062 ms
+@@run sort_only country_GB 7
+Time: 0.054 ms
+@@run sort_only country_GB 8
+Time: 0.059 ms
+@@run sort_only country_GB 9
+Time: 0.054 ms
+@@run sort_only country_GB 10
+Time: 0.104 ms
+@@run sort_only country_GB 11
+Time: 0.120 ms
+@@run sort_only country_GB 12
+Time: 0.065 ms
+@@run sort_only country_GB 13
+Time: 0.061 ms
+@@run sort_only country_GB 14
+Time: 0.056 ms
+@@run sort_only country_DE -2
+Time: 0.064 ms
+@@run sort_only country_DE -1
+Time: 0.060 ms
+@@run sort_only country_DE 0
+Time: 0.061 ms
+@@run sort_only country_DE 1
+Time: 0.066 ms
+@@run sort_only country_DE 2
+Time: 0.076 ms
+@@run sort_only country_DE 3
+Time: 0.073 ms
+@@run sort_only country_DE 4
+Time: 0.065 ms
+@@run sort_only country_DE 5
+Time: 0.060 ms
+@@run sort_only country_DE 6
+Time: 0.059 ms
+@@run sort_only country_DE 7
+Time: 0.059 ms
+@@run sort_only country_DE 8
+Time: 0.060 ms
+@@run sort_only country_DE 9
+Time: 0.060 ms
+@@run sort_only country_DE 10
+Time: 0.075 ms
+@@run sort_only country_DE 11
+Time: 0.063 ms
+@@run sort_only country_DE 12
+Time: 0.060 ms
+@@run sort_only country_DE 13
+Time: 0.060 ms
+@@run sort_only country_DE 14
+Time: 0.061 ms
+@@run sort_only country_FR -2
+Time: 0.079 ms
+@@run sort_only country_FR -1
+Time: 0.070 ms
+@@run sort_only country_FR 0
+Time: 0.068 ms
+@@run sort_only country_FR 1
+Time: 0.075 ms
+@@run sort_only country_FR 2
+Time: 0.077 ms
+@@run sort_only country_FR 3
+Time: 0.070 ms
+@@run sort_only country_FR 4
+Time: 0.097 ms
+@@run sort_only country_FR 5
+Time: 0.118 ms
+@@run sort_only country_FR 6
+Time: 0.074 ms
+@@run sort_only country_FR 7
+Time: 0.070 ms
+@@run sort_only country_FR 8
+Time: 0.064 ms
+@@run sort_only country_FR 9
+Time: 0.063 ms
+@@run sort_only country_FR 10
+Time: 0.069 ms
+@@run sort_only country_FR 11
+Time: 0.063 ms
+@@run sort_only country_FR 12
+Time: 0.066 ms
+@@run sort_only country_FR 13
+Time: 0.071 ms
+@@run sort_only country_FR 14
+Time: 0.064 ms
+@@run sort_only country_ES -2
+Time: 0.082 ms
+@@run sort_only country_ES -1
+Time: 0.077 ms
+@@run sort_only country_ES 0
+Time: 0.086 ms
+@@run sort_only country_ES 1
+Time: 0.083 ms
+@@run sort_only country_ES 2
+Time: 0.083 ms
+@@run sort_only country_ES 3
+Time: 0.077 ms
+@@run sort_only country_ES 4
+Time: 0.076 ms
+@@run sort_only country_ES 5
+Time: 0.078 ms
+@@run sort_only country_ES 6
+Time: 0.084 ms
+@@run sort_only country_ES 7
+Time: 0.081 ms
+@@run sort_only country_ES 8
+Time: 0.077 ms
+@@run sort_only country_ES 9
+Time: 0.079 ms
+@@run sort_only country_ES 10
+Time: 0.077 ms
+@@run sort_only country_ES 11
+Time: 0.077 ms
+@@run sort_only country_ES 12
+Time: 0.077 ms
+@@run sort_only country_ES 13
+Time: 0.088 ms
+@@run sort_only country_ES 14
+Time: 0.076 ms
+@@run sort_only country_NL -2
+Time: 0.129 ms
+@@run sort_only country_NL -1
+Time: 0.110 ms
+@@run sort_only country_NL 0
+Time: 0.111 ms
+@@run sort_only country_NL 1
+Time: 0.108 ms
+@@run sort_only country_NL 2
+Time: 0.108 ms
+@@run sort_only country_NL 3
+Time: 0.112 ms
+@@run sort_only country_NL 4
+Time: 0.109 ms
+@@run sort_only country_NL 5
+Time: 0.117 ms
+@@run sort_only country_NL 6
+Time: 0.117 ms
+@@run sort_only country_NL 7
+Time: 0.116 ms
+@@run sort_only country_NL 8
+Time: 0.109 ms
+@@run sort_only country_NL 9
+Time: 0.106 ms
+@@run sort_only country_NL 10
+Time: 0.107 ms
+@@run sort_only country_NL 11
+Time: 0.112 ms
+@@run sort_only country_NL 12
+Time: 0.108 ms
+@@run sort_only country_NL 13
+Time: 0.116 ms
+@@run sort_only country_NL 14
+Time: 0.112 ms
+@@run sort_only country_PL -2
+Time: 0.219 ms
+@@run sort_only country_PL -1
+Time: 0.181 ms
+@@run sort_only country_PL 0
+Time: 0.195 ms
+@@run sort_only country_PL 1
+Time: 0.195 ms
+@@run sort_only country_PL 2
+Time: 0.572 ms
+@@run sort_only country_PL 3
+Time: 0.556 ms
+@@run sort_only country_PL 4
+Time: 0.466 ms
+@@run sort_only country_PL 5
+Time: 0.406 ms
+@@run sort_only country_PL 6
+Time: 0.401 ms
+@@run sort_only country_PL 7
+Time: 0.403 ms
+@@run sort_only country_PL 8
+Time: 0.239 ms
+@@run sort_only country_PL 9
+Time: 0.200 ms
+@@run sort_only country_PL 10
+Time: 0.204 ms
+@@run sort_only country_PL 11
+Time: 0.256 ms
+@@run sort_only country_PL 12
+Time: 0.219 ms
+@@run sort_only country_PL 13
+Time: 0.196 ms
+@@run sort_only country_PL 14
+Time: 0.192 ms
+@@run sort_only country_PT -2
+Time: 0.386 ms
+@@run sort_only country_PT -1
+Time: 0.352 ms
+@@run sort_only country_PT 0
+Time: 0.376 ms
+@@run sort_only country_PT 1
+Time: 0.358 ms
+@@run sort_only country_PT 2
+Time: 0.380 ms
+@@run sort_only country_PT 3
+Time: 0.348 ms
+@@run sort_only country_PT 4
+Time: 0.348 ms
+@@run sort_only country_PT 5
+Time: 0.341 ms
+@@run sort_only country_PT 6
+Time: 0.338 ms
+@@run sort_only country_PT 7
+Time: 0.351 ms
+@@run sort_only country_PT 8
+Time: 0.346 ms
+@@run sort_only country_PT 9
+Time: 0.363 ms
+@@run sort_only country_PT 10
+Time: 0.343 ms
+@@run sort_only country_PT 11
+Time: 0.340 ms
+@@run sort_only country_PT 12
+Time: 0.358 ms
+@@run sort_only country_PT 13
+Time: 0.347 ms
+@@run sort_only country_PT 14
+Time: 0.342 ms
+@@run sort_only country_IE -2
+Time: 0.706 ms
+@@run sort_only country_IE -1
+Time: 0.679 ms
+@@run sort_only country_IE 0
+Time: 0.662 ms
+@@run sort_only country_IE 1
+Time: 0.659 ms
+@@run sort_only country_IE 2
+Time: 0.685 ms
+@@run sort_only country_IE 3
+Time: 0.657 ms
+@@run sort_only country_IE 4
+Time: 0.651 ms
+@@run sort_only country_IE 5
+Time: 0.641 ms
+@@run sort_only country_IE 6
+Time: 0.636 ms
+@@run sort_only country_IE 7
+Time: 0.648 ms
+@@run sort_only country_IE 8
+Time: 0.632 ms
+@@run sort_only country_IE 9
+Time: 0.650 ms
+@@run sort_only country_IE 10
+Time: 0.661 ms
+@@run sort_only country_IE 11
+Time: 0.647 ms
+@@run sort_only country_IE 12
+Time: 0.642 ms
+@@run sort_only country_IE 13
+Time: 0.656 ms
+@@run sort_only country_IE 14
+Time: 0.636 ms
+@@run sort_only country_AT -2
+Time: 1.074 ms
+@@run sort_only country_AT -1
+Time: 1.030 ms
+@@run sort_only country_AT 0
+Time: 1.003 ms
+@@run sort_only country_AT 1
+Time: 0.980 ms
+@@run sort_only country_AT 2
+Time: 0.984 ms
+@@run sort_only country_AT 3
+Time: 0.986 ms
+@@run sort_only country_AT 4
+Time: 1.012 ms
+@@run sort_only country_AT 5
+Time: 0.995 ms
+@@run sort_only country_AT 6
+Time: 0.986 ms
+@@run sort_only country_AT 7
+Time: 0.975 ms
+@@run sort_only country_AT 8
+Time: 0.976 ms
+@@run sort_only country_AT 9
+Time: 0.963 ms
+@@run sort_only country_AT 10
+Time: 0.982 ms
+@@run sort_only country_AT 11
+Time: 0.973 ms
+@@run sort_only country_AT 12
+Time: 1.018 ms
+@@run sort_only country_AT 13
+Time: 0.976 ms
+@@run sort_only country_AT 14
+Time: 0.983 ms
+@@run sort_only country_BE -2
+Time: 3.415 ms
+@@run sort_only country_BE -1
+Time: 3.328 ms
+@@run sort_only country_BE 0
+Time: 3.197 ms
+@@run sort_only country_BE 1
+Time: 3.223 ms
+@@run sort_only country_BE 2
+Time: 3.142 ms
+@@run sort_only country_BE 3
+Time: 3.152 ms
+@@run sort_only country_BE 4
+Time: 3.226 ms
+@@run sort_only country_BE 5
+Time: 3.270 ms
+@@run sort_only country_BE 6
+Time: 3.187 ms
+@@run sort_only country_BE 7
+Time: 3.151 ms
+@@run sort_only country_BE 8
+Time: 3.173 ms
+@@run sort_only country_BE 9
+Time: 3.276 ms
+@@run sort_only country_BE 10
+Time: 3.351 ms
+@@run sort_only country_BE 11
+Time: 3.531 ms
+@@run sort_only country_BE 12
+Time: 3.347 ms
+@@run sort_only country_BE 13
+Time: 3.334 ms
+@@run sort_only country_BE 14
+Time: 3.362 ms
+@@run sort_only country_NO -2
+Time: 6.548 ms
+@@run sort_only country_NO -1
+Time: 6.613 ms
+@@run sort_only country_NO 0
+Time: 7.300 ms
+@@run sort_only country_NO 1
+Time: 6.968 ms
+@@run sort_only country_NO 2
+Time: 7.509 ms
+@@run sort_only country_NO 3
+Time: 7.010 ms
+@@run sort_only country_NO 4
+Time: 7.249 ms
+@@run sort_only country_NO 5
+Time: 6.970 ms
+@@run sort_only country_NO 6
+Time: 7.032 ms
+@@run sort_only country_NO 7
+Time: 7.198 ms
+@@run sort_only country_NO 8
+Time: 6.915 ms
+@@run sort_only country_NO 9
+Time: 7.189 ms
+@@run sort_only country_NO 10
+Time: 6.985 ms
+@@run sort_only country_NO 11
+Time: 7.131 ms
+@@run sort_only country_NO 12
+Time: 7.034 ms
+@@run sort_only country_NO 13
+Time: 6.506 ms
+@@run sort_only country_NO 14
+Time: 6.552 ms
+@@run sort_only country_IS -2
+Time: 16.746 ms
+@@run sort_only country_IS -1
+Time: 17.375 ms
+@@run sort_only country_IS 0
+Time: 17.468 ms
+@@run sort_only country_IS 1
+Time: 17.344 ms
+@@run sort_only country_IS 2
+Time: 18.020 ms
+@@run sort_only country_IS 3
+Time: 16.990 ms
+@@run sort_only country_IS 4
+Time: 17.278 ms
+@@run sort_only country_IS 5
+Time: 17.492 ms
+@@run sort_only country_IS 6
+Time: 17.388 ms
+@@run sort_only country_IS 7
+Time: 17.567 ms
+@@run sort_only country_IS 8
+Time: 18.927 ms
+@@run sort_only country_IS 9
+Time: 17.055 ms
+@@run sort_only country_IS 10
+Time: 17.591 ms
+@@run sort_only country_IS 11
+Time: 17.546 ms
+@@run sort_only country_IS 12
+Time: 17.671 ms
+@@run sort_only country_IS 13
+Time: 17.391 ms
+@@run sort_only country_IS 14
+Time: 18.984 ms
+@@run sort_only country_LU -2
+Time: 37.399 ms
+@@run sort_only country_LU -1
+Time: 38.002 ms
+@@run sort_only country_LU 0
+Time: 34.282 ms
+@@run sort_only country_LU 1
+Time: 34.523 ms
+@@run sort_only country_LU 2
+Time: 39.659 ms
+@@run sort_only country_LU 3
+Time: 40.344 ms
+@@run sort_only country_LU 4
+Time: 40.599 ms
+@@run sort_only country_LU 5
+Time: 38.521 ms
+@@run sort_only country_LU 6
+Time: 37.957 ms
+@@run sort_only country_LU 7
+Time: 38.515 ms
+@@run sort_only country_LU 8
+Time: 37.652 ms
+@@run sort_only country_LU 9
+Time: 39.065 ms
+@@run sort_only country_LU 10
+Time: 39.159 ms
+@@run sort_only country_LU 11
+Time: 39.072 ms
+@@run sort_only country_LU 12
+Time: 38.057 ms
+@@run sort_only country_LU 13
+Time: 40.544 ms
+@@run sort_only country_LU 14
+Time: 39.611 ms
+Timing is off.
+ROLLBACK
+BEGIN
+DROP INDEX
+@@plan filter_only queue_oldest
+                                                                      QUERY PLAN                                                                      
+------------------------------------------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=18654.25..18654.37 rows=50 width=23) (actual time=4.154..4.159 rows=50.00 loops=1)
+   Buffers: shared hit=239
+   ->  Sort  (cost=18654.25..18724.20 rows=27983 width=23) (actual time=4.154..4.155 rows=50.00 loops=1)
+         Sort Key: created_at
+         Sort Method: top-N heapsort  Memory: 28kB
+         Buffers: shared hit=239
+         ->  Index Scan using orders_status_idx on orders  (cost=0.43..17724.67 rows=27983 width=23) (actual time=0.018..2.250 rows=27930.00 loops=1)
+               Index Cond: (status = 'paid'::text)
+               Index Searches: 1
+               Buffers: shared hit=239
+ Planning Time: 0.024 ms
+ Execution Time: 4.166 ms
+(12 rows)
+
+@@end
+@@plan filter_only queue_newest
+                                                                      QUERY PLAN                                                                      
+------------------------------------------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=18654.25..18654.37 rows=50 width=23) (actual time=5.271..5.276 rows=50.00 loops=1)
+   Buffers: shared hit=239
+   ->  Sort  (cost=18654.25..18724.20 rows=27983 width=23) (actual time=5.271..5.272 rows=50.00 loops=1)
+         Sort Key: created_at DESC
+         Sort Method: top-N heapsort  Memory: 32kB
+         Buffers: shared hit=239
+         ->  Index Scan using orders_status_idx on orders  (cost=0.43..17724.67 rows=27983 width=23) (actual time=0.006..2.172 rows=27930.00 loops=1)
+               Index Cond: (status = 'paid'::text)
+               Index Searches: 1
+               Buffers: shared hit=239
+ Planning Time: 0.035 ms
+ Execution Time: 5.284 ms
+(12 rows)
+
+@@end
+@@plan filter_only country_US
+                                                                         QUERY PLAN                                                                         
+------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=155200.98..155201.11 rows=50 width=29) (actual time=459.403..459.410 rows=50.00 loops=1)
+   Buffers: shared hit=43167
+   ->  Sort  (cost=155200.98..160201.26 rows=2000112 width=29) (actual time=459.401..459.404 rows=50.00 loops=1)
+         Sort Key: created_at DESC
+         Sort Method: top-N heapsort  Memory: 28kB
+         Buffers: shared hit=43167
+         ->  Bitmap Heap Scan on orders  (cost=22277.30..88758.70 rows=2000112 width=29) (actual time=32.017..221.480 rows=2000000.00 loops=1)
+               Recheck Cond: (country = 'US'::text)
+               Heap Blocks: exact=41480
+               Buffers: shared hit=43167
+               ->  Bitmap Index Scan on orders_country_idx  (cost=0.00..21777.27 rows=2000112 width=0) (actual time=27.631..27.632 rows=2000000.00 loops=1)
+                     Index Cond: (country = 'US'::text)
+                     Index Searches: 1
+                     Buffers: shared hit=1687
+ Planning Time: 0.120 ms
+ Execution Time: 459.434 ms
+(16 rows)
+
+@@end
+@@plan filter_only country_GB
+                                                                         QUERY PLAN                                                                         
+------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=98339.75..98339.87 rows=50 width=29) (actual time=284.520..284.526 rows=50.00 loops=1)
+   Buffers: shared hit=42325
+   ->  Sort  (cost=98339.75..100839.84 rows=1000038 width=29) (actual time=284.518..284.521 rows=50.00 loops=1)
+         Sort Key: created_at DESC
+         Sort Method: top-N heapsort  Memory: 28kB
+         Buffers: shared hit=42325
+         ->  Bitmap Heap Scan on orders  (cost=11138.73..65119.20 rows=1000038 width=29) (actual time=19.626..164.156 rows=1000000.00 loops=1)
+               Recheck Cond: (country = 'GB'::text)
+               Heap Blocks: exact=41480
+               Buffers: shared hit=42325
+               ->  Bitmap Index Scan on orders_country_idx  (cost=0.00..10888.72 rows=1000038 width=0) (actual time=15.258..15.258 rows=1000000.00 loops=1)
+                     Index Cond: (country = 'GB'::text)
+                     Index Searches: 1
+                     Buffers: shared hit=845
+ Planning Time: 0.109 ms
+ Execution Time: 284.552 ms
+(16 rows)
+
+@@end
+@@plan filter_only country_DE
+                                                                       QUERY PLAN                                                                        
+---------------------------------------------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=84104.37..84104.50 rows=50 width=29) (actual time=231.279..231.286 rows=50.00 loops=1)
+   Buffers: shared hit=42115
+   ->  Sort  (cost=84104.37..85978.53 rows=749663 width=29) (actual time=231.277..231.280 rows=50.00 loops=1)
+         Sort Key: created_at DESC
+         Sort Method: top-N heapsort  Memory: 30kB
+         Buffers: shared hit=42115
+         ->  Bitmap Heap Scan on orders  (cost=8350.32..59201.11 rows=749663 width=29) (actual time=16.941..140.659 rows=750000.00 loops=1)
+               Recheck Cond: (country = 'DE'::text)
+               Heap Blocks: exact=41480
+               Buffers: shared hit=42115
+               ->  Bitmap Index Scan on orders_country_idx  (cost=0.00..8162.90 rows=749663 width=0) (actual time=12.629..12.629 rows=750000.00 loops=1)
+                     Index Cond: (country = 'DE'::text)
+                     Index Searches: 1
+                     Buffers: shared hit=635
+ Planning Time: 0.092 ms
+ Execution Time: 231.310 ms
+(16 rows)
+
+@@end
+@@plan filter_only country_FR
+                                                                      QUERY PLAN                                                                       
+-------------------------------------------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=69912.30..69912.43 rows=50 width=29) (actual time=166.352..166.359 rows=50.00 loops=1)
+   Buffers: shared hit=41904
+   ->  Sort  (cost=69912.30..71162.36 rows=500023 width=29) (actual time=166.351..166.353 rows=50.00 loops=1)
+         Sort Key: created_at DESC
+         Sort Method: top-N heapsort  Memory: 32kB
+         Buffers: shared hit=41904
+         ->  Bitmap Heap Scan on orders  (cost=5571.61..53301.90 rows=500023 width=29) (actual time=14.341..106.252 rows=500000.00 loops=1)
+               Recheck Cond: (country = 'FR'::text)
+               Heap Blocks: exact=41480
+               Buffers: shared hit=41904
+               ->  Bitmap Index Scan on orders_country_idx  (cost=0.00..5446.60 rows=500023 width=0) (actual time=9.990..9.990 rows=500000.00 loops=1)
+                     Index Cond: (country = 'FR'::text)
+                     Index Searches: 1
+                     Buffers: shared hit=424
+ Planning Time: 0.095 ms
+ Execution Time: 166.381 ms
+(16 rows)
+
+@@end
+@@plan filter_only country_ES
+                                                                      QUERY PLAN                                                                       
+-------------------------------------------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=61379.37..61379.49 rows=50 width=29) (actual time=129.696..129.704 rows=50.00 loops=1)
+   Buffers: shared hit=41777
+   ->  Sort  (cost=61379.37..62254.21 rows=349938 width=29) (actual time=129.695..129.698 rows=50.00 loops=1)
+         Sort Key: created_at DESC
+         Sort Method: top-N heapsort  Memory: 32kB
+         Buffers: shared hit=41777
+         ->  Bitmap Heap Scan on orders  (cost=3900.45..49754.68 rows=349938 width=29) (actual time=12.563..87.400 rows=350000.00 loops=1)
+               Recheck Cond: (country = 'ES'::text)
+               Heap Blocks: exact=41480
+               Buffers: shared hit=41777
+               ->  Bitmap Index Scan on orders_country_idx  (cost=0.00..3812.97 rows=349938 width=0) (actual time=8.224..8.225 rows=350000.00 loops=1)
+                     Index Cond: (country = 'ES'::text)
+                     Index Searches: 1
+                     Buffers: shared hit=297
+ Planning Time: 0.108 ms
+ Execution Time: 129.726 ms
+(16 rows)
+
+@@end
+@@plan filter_only country_NL
+                                                                      QUERY PLAN                                                                       
+-------------------------------------------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=52865.09..52865.21 rows=50 width=29) (actual time=91.603..91.609 rows=50.00 loops=1)
+   Buffers: shared hit=41652
+   ->  Sort  (cost=52865.09..53365.59 rows=200202 width=29) (actual time=91.601..91.604 rows=50.00 loops=1)
+         Sort Key: created_at DESC
+         Sort Method: top-N heapsort  Memory: 32kB
+         Buffers: shared hit=41652
+         ->  Bitmap Heap Scan on orders  (cost=2232.00..46214.52 rows=200202 width=29) (actual time=10.676..67.464 rows=200000.00 loops=1)
+               Recheck Cond: (country = 'NL'::text)
+               Heap Blocks: exact=41480
+               Buffers: shared hit=41652
+               ->  Bitmap Index Scan on orders_country_idx  (cost=0.00..2181.95 rows=200202 width=0) (actual time=6.310..6.310 rows=200000.00 loops=1)
+                     Index Cond: (country = 'NL'::text)
+                     Index Searches: 1
+                     Buffers: shared hit=172
+ Planning Time: 0.096 ms
+ Execution Time: 91.629 ms
+(16 rows)
+
+@@end
+@@plan filter_only country_PL
+                                                                      QUERY PLAN                                                                       
+-------------------------------------------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=47167.63..47167.75 rows=50 width=29) (actual time=66.251..66.257 rows=50.00 loops=1)
+   Buffers: shared hit=41567
+   ->  Sort  (cost=47167.63..47417.64 rows=100005 width=29) (actual time=66.249..66.252 rows=50.00 loops=1)
+         Sort Key: created_at DESC
+         Sort Method: top-N heapsort  Memory: 32kB
+         Buffers: shared hit=41567
+         ->  Bitmap Heap Scan on orders  (cost=1115.47..43845.53 rows=100005 width=29) (actual time=8.833..53.661 rows=100000.00 loops=1)
+               Recheck Cond: (country = 'PL'::text)
+               Heap Blocks: exact=41480
+               Buffers: shared hit=41567
+               ->  Bitmap Index Scan on orders_country_idx  (cost=0.00..1090.47 rows=100005 width=0) (actual time=4.483..4.484 rows=100000.00 loops=1)
+                     Index Cond: (country = 'PL'::text)
+                     Index Searches: 1
+                     Buffers: shared hit=87
+ Planning Time: 0.087 ms
+ Execution Time: 66.280 ms
+(16 rows)
+
+@@end
+@@plan filter_only country_PT
+                                                                     QUERY PLAN                                                                     
+----------------------------------------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=46462.99..46463.12 rows=50 width=29) (actual time=49.343..49.350 rows=50.00 loops=1)
+   Buffers: shared hit=40612
+   ->  Sort  (cost=46462.99..46587.84 rows=49940 width=29) (actual time=49.342..49.345 rows=50.00 loops=1)
+         Sort Key: created_at DESC
+         Sort Method: top-N heapsort  Memory: 32kB
+         Buffers: shared hit=40612
+         ->  Bitmap Heap Scan on orders  (cost=559.47..44804.02 rows=49940 width=29) (actual time=7.952..42.969 rows=50000.00 loops=1)
+               Recheck Cond: (country = 'PT'::text)
+               Heap Blocks: exact=40567
+               Buffers: shared hit=40612
+               ->  Bitmap Index Scan on orders_country_idx  (cost=0.00..546.98 rows=49940 width=0) (actual time=3.825..3.826 rows=50000.00 loops=1)
+                     Index Cond: (country = 'PT'::text)
+                     Index Searches: 1
+                     Buffers: shared hit=45
+ Planning Time: 0.108 ms
+ Execution Time: 49.373 ms
+(16 rows)
+
+@@end
+@@plan filter_only country_IE
+                                                                     QUERY PLAN                                                                     
+----------------------------------------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=39034.00..39034.13 rows=50 width=29) (actual time=26.582..26.589 rows=50.00 loops=1)
+   Buffers: shared hit=22404
+   ->  Sort  (cost=39034.00..39096.44 rows=24977 width=29) (actual time=26.581..26.584 rows=50.00 loops=1)
+         Sort Key: created_at DESC
+         Sort Method: top-N heapsort  Memory: 32kB
+         Buffers: shared hit=22404
+         ->  Bitmap Heap Scan on orders  (cost=282.00..38204.28 rows=24977 width=29) (actual time=3.504..23.374 rows=25000.00 loops=1)
+               Recheck Cond: (country = 'IE'::text)
+               Heap Blocks: exact=22380
+               Buffers: shared hit=22404
+               ->  Bitmap Index Scan on orders_country_idx  (cost=0.00..275.76 rows=24977 width=0) (actual time=1.395..1.396 rows=25000.00 loops=1)
+                     Index Cond: (country = 'IE'::text)
+                     Index Searches: 1
+                     Buffers: shared hit=24
+ Planning Time: 0.064 ms
+ Execution Time: 26.606 ms
+(16 rows)
+
+@@end
+@@plan filter_only country_AT
+                                                                     QUERY PLAN                                                                     
+----------------------------------------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=30619.92..30620.04 rows=50 width=29) (actual time=17.392..17.399 rows=50.00 loops=1)
+   Buffers: shared hit=14032
+   ->  Sort  (cost=30619.92..30657.51 rows=15037 width=29) (actual time=17.391..17.393 rows=50.00 loops=1)
+         Sort Key: created_at DESC
+         Sort Method: top-N heapsort  Memory: 32kB
+         Buffers: shared hit=14032
+         ->  Bitmap Heap Scan on orders  (cost=168.97..30120.40 rows=15037 width=29) (actual time=2.357..15.458 rows=15000.00 loops=1)
+               Recheck Cond: (country = 'AT'::text)
+               Heap Blocks: exact=14017
+               Buffers: shared hit=14032
+               ->  Bitmap Index Scan on orders_country_idx  (cost=0.00..165.21 rows=15037 width=0) (actual time=0.998..0.999 rows=15000.00 loops=1)
+                     Index Cond: (country = 'AT'::text)
+                     Index Searches: 1
+                     Buffers: shared hit=15
+ Planning Time: 0.057 ms
+ Execution Time: 17.414 ms
+(16 rows)
+
+@@end
+@@plan filter_only country_BE
+                                                                   QUERY PLAN                                                                    
+-------------------------------------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=14332.92..14333.04 rows=50 width=29) (actual time=5.882..5.887 rows=50.00 loops=1)
+   Buffers: shared hit=5007
+   ->  Sort  (cost=14332.92..14345.36 rows=4978 width=29) (actual time=5.881..5.884 rows=50.00 loops=1)
+         Sort Key: created_at DESC
+         Sort Method: top-N heapsort  Memory: 32kB
+         Buffers: shared hit=5007
+         ->  Bitmap Heap Scan on orders  (cost=59.01..14167.55 rows=4978 width=29) (actual time=0.686..5.241 rows=5000.00 loops=1)
+               Recheck Cond: (country = 'BE'::text)
+               Heap Blocks: exact=5000
+               Buffers: shared hit=5007
+               ->  Bitmap Index Scan on orders_country_idx  (cost=0.00..57.77 rows=4978 width=0) (actual time=0.272..0.273 rows=5000.00 loops=1)
+                     Index Cond: (country = 'BE'::text)
+                     Index Searches: 1
+                     Buffers: shared hit=7
+ Planning Time: 0.053 ms
+ Execution Time: 5.901 ms
+(16 rows)
+
+@@end
+@@plan filter_only country_NO
+                                                                   QUERY PLAN                                                                    
+-------------------------------------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=8311.93..8312.05 rows=50 width=29) (actual time=2.434..2.439 rows=50.00 loops=1)
+   Buffers: shared hit=2505
+   ->  Sort  (cost=8311.93..8318.37 rows=2578 width=29) (actual time=2.433..2.436 rows=50.00 loops=1)
+         Sort Key: created_at DESC
+         Sort Method: top-N heapsort  Memory: 32kB
+         Buffers: shared hit=2505
+         ->  Bitmap Heap Scan on orders  (cost=32.41..8226.29 rows=2578 width=29) (actual time=0.307..2.096 rows=2500.00 loops=1)
+               Recheck Cond: (country = 'NO'::text)
+               Heap Blocks: exact=2500
+               Buffers: shared hit=2505
+               ->  Bitmap Index Scan on orders_country_idx  (cost=0.00..31.77 rows=2578 width=0) (actual time=0.123..0.124 rows=2500.00 loops=1)
+                     Index Cond: (country = 'NO'::text)
+                     Index Searches: 1
+                     Buffers: shared hit=5
+ Planning Time: 0.053 ms
+ Execution Time: 2.451 ms
+(16 rows)
+
+@@end
+@@plan filter_only country_IS
+                                                                   QUERY PLAN                                                                    
+-------------------------------------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=3562.48..3562.61 rows=50 width=29) (actual time=0.721..0.726 rows=50.00 loops=1)
+   Buffers: shared hit=1004
+   ->  Sort  (cost=3562.48..3564.99 rows=1002 width=29) (actual time=0.721..0.723 rows=50.00 loops=1)
+         Sort Key: created_at DESC
+         Sort Method: top-N heapsort  Memory: 32kB
+         Buffers: shared hit=1004
+         ->  Bitmap Heap Scan on orders  (cost=12.20..3529.19 rows=1002 width=29) (actual time=0.086..0.595 rows=1000.00 loops=1)
+               Recheck Cond: (country = 'IS'::text)
+               Heap Blocks: exact=1000
+               Buffers: shared hit=1004
+               ->  Bitmap Index Scan on orders_country_idx  (cost=0.00..11.95 rows=1002 width=0) (actual time=0.039..0.039 rows=1000.00 loops=1)
+                     Index Cond: (country = 'IS'::text)
+                     Index Searches: 1
+                     Buffers: shared hit=4
+ Planning Time: 0.030 ms
+ Execution Time: 0.733 ms
+(16 rows)
+
+@@end
+@@plan filter_only country_LU
+                                                                  QUERY PLAN                                                                  
+----------------------------------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=1752.43..1752.56 rows=50 width=29) (actual time=0.241..0.245 rows=50.00 loops=1)
+   Buffers: shared hit=503
+   ->  Sort  (cost=1752.43..1753.61 rows=470 width=29) (actual time=0.240..0.242 rows=50.00 loops=1)
+         Sort Key: created_at DESC
+         Sort Method: top-N heapsort  Memory: 32kB
+         Buffers: shared hit=503
+         ->  Bitmap Heap Scan on orders  (cost=8.08..1736.82 rows=470 width=29) (actual time=0.035..0.177 rows=500.00 loops=1)
+               Recheck Cond: (country = 'LU'::text)
+               Heap Blocks: exact=500
+               Buffers: shared hit=503
+               ->  Bitmap Index Scan on orders_country_idx  (cost=0.00..7.96 rows=470 width=0) (actual time=0.017..0.017 rows=500.00 loops=1)
+                     Index Cond: (country = 'LU'::text)
+                     Index Searches: 1
+                     Buffers: shared hit=3
+ Planning Time: 0.014 ms
+ Execution Time: 0.251 ms
+(16 rows)
+
+@@end
+Timing is on.
+@@run filter_only queue_oldest -2
+Time: 3.107 ms
+@@run filter_only queue_oldest -1
+Time: 2.953 ms
+@@run filter_only queue_oldest 0
+Time: 2.987 ms
+@@run filter_only queue_oldest 1
+Time: 3.047 ms
+@@run filter_only queue_oldest 2
+Time: 3.002 ms
+@@run filter_only queue_oldest 3
+Time: 2.968 ms
+@@run filter_only queue_oldest 4
+Time: 3.028 ms
+@@run filter_only queue_oldest 5
+Time: 3.642 ms
+@@run filter_only queue_oldest 6
+Time: 3.289 ms
+@@run filter_only queue_oldest 7
+Time: 3.230 ms
+@@run filter_only queue_oldest 8
+Time: 3.112 ms
+@@run filter_only queue_oldest 9
+Time: 3.150 ms
+@@run filter_only queue_oldest 10
+Time: 3.159 ms
+@@run filter_only queue_oldest 11
+Time: 3.121 ms
+@@run filter_only queue_oldest 12
+Time: 3.078 ms
+@@run filter_only queue_oldest 13
+Time: 2.991 ms
+@@run filter_only queue_oldest 14
+Time: 2.996 ms
+@@run filter_only queue_newest -2
+Time: 4.415 ms
+@@run filter_only queue_newest -1
+Time: 4.374 ms
+@@run filter_only queue_newest 0
+Time: 4.298 ms
+@@run filter_only queue_newest 1
+Time: 4.194 ms
+@@run filter_only queue_newest 2
+Time: 4.179 ms
+@@run filter_only queue_newest 3
+Time: 4.145 ms
+@@run filter_only queue_newest 4
+Time: 4.113 ms
+@@run filter_only queue_newest 5
+Time: 4.154 ms
+@@run filter_only queue_newest 6
+Time: 4.265 ms
+@@run filter_only queue_newest 7
+Time: 4.322 ms
+@@run filter_only queue_newest 8
+Time: 4.392 ms
+@@run filter_only queue_newest 9
+Time: 4.392 ms
+@@run filter_only queue_newest 10
+Time: 4.407 ms
+@@run filter_only queue_newest 11
+Time: 5.895 ms
+@@run filter_only queue_newest 12
+Time: 4.867 ms
+@@run filter_only queue_newest 13
+Time: 4.817 ms
+@@run filter_only queue_newest 14
+Time: 4.779 ms
+@@run filter_only country_US -2
+Time: 384.690 ms
+@@run filter_only country_US -1
+Time: 386.181 ms
+@@run filter_only country_US 0
+Time: 387.198 ms
+@@run filter_only country_US 1
+Time: 391.145 ms
+@@run filter_only country_US 2
+Time: 387.351 ms
+@@run filter_only country_US 3
+Time: 395.244 ms
+@@run filter_only country_US 4
+Time: 390.559 ms
+@@run filter_only country_US 5
+Time: 388.926 ms
+@@run filter_only country_US 6
+Time: 385.231 ms
+@@run filter_only country_US 7
+Time: 390.935 ms
+@@run filter_only country_US 8
+Time: 384.238 ms
+@@run filter_only country_US 9
+Time: 378.398 ms
+@@run filter_only country_US 10
+Time: 392.364 ms
+@@run filter_only country_US 11
+Time: 384.035 ms
+@@run filter_only country_US 12
+Time: 385.340 ms
+@@run filter_only country_US 13
+Time: 390.649 ms
+@@run filter_only country_US 14
+Time: 380.666 ms
+@@run filter_only country_GB -2
+Time: 244.678 ms
+@@run filter_only country_GB -1
+Time: 246.106 ms
+@@run filter_only country_GB 0
+Time: 244.311 ms
+@@run filter_only country_GB 1
+Time: 245.413 ms
+@@run filter_only country_GB 2
+Time: 246.106 ms
+@@run filter_only country_GB 3
+Time: 247.404 ms
+@@run filter_only country_GB 4
+Time: 246.041 ms
+@@run filter_only country_GB 5
+Time: 247.410 ms
+@@run filter_only country_GB 6
+Time: 244.639 ms
+@@run filter_only country_GB 7
+Time: 242.930 ms
+@@run filter_only country_GB 8
+Time: 240.955 ms
+@@run filter_only country_GB 9
+Time: 248.204 ms
+@@run filter_only country_GB 10
+Time: 243.773 ms
+@@run filter_only country_GB 11
+Time: 242.971 ms
+@@run filter_only country_GB 12
+Time: 249.815 ms
+@@run filter_only country_GB 13
+Time: 247.766 ms
+@@run filter_only country_GB 14
+Time: 250.406 ms
+@@run filter_only country_DE -2
+Time: 201.738 ms
+@@run filter_only country_DE -1
+Time: 215.221 ms
+@@run filter_only country_DE 0
+Time: 210.930 ms
+@@run filter_only country_DE 1
+Time: 219.215 ms
+@@run filter_only country_DE 2
+Time: 207.238 ms
+@@run filter_only country_DE 3
+Time: 202.022 ms
+@@run filter_only country_DE 4
+Time: 201.342 ms
+@@run filter_only country_DE 5
+Time: 202.634 ms
+@@run filter_only country_DE 6
+Time: 208.783 ms
+@@run filter_only country_DE 7
+Time: 203.375 ms
+@@run filter_only country_DE 8
+Time: 202.732 ms
+@@run filter_only country_DE 9
+Time: 210.386 ms
+@@run filter_only country_DE 10
+Time: 208.157 ms
+@@run filter_only country_DE 11
+Time: 207.000 ms
+@@run filter_only country_DE 12
+Time: 204.722 ms
+@@run filter_only country_DE 13
+Time: 205.249 ms
+@@run filter_only country_DE 14
+Time: 202.725 ms
+@@run filter_only country_FR -2
+Time: 150.215 ms
+@@run filter_only country_FR -1
+Time: 149.852 ms
+@@run filter_only country_FR 0
+Time: 151.835 ms
+@@run filter_only country_FR 1
+Time: 150.907 ms
+@@run filter_only country_FR 2
+Time: 150.965 ms
+@@run filter_only country_FR 3
+Time: 149.122 ms
+@@run filter_only country_FR 4
+Time: 149.362 ms
+@@run filter_only country_FR 5
+Time: 144.483 ms
+@@run filter_only country_FR 6
+Time: 147.174 ms
+@@run filter_only country_FR 7
+Time: 152.309 ms
+@@run filter_only country_FR 8
+Time: 150.613 ms
+@@run filter_only country_FR 9
+Time: 149.488 ms
+@@run filter_only country_FR 10
+Time: 149.004 ms
+@@run filter_only country_FR 11
+Time: 152.163 ms
+@@run filter_only country_FR 12
+Time: 152.849 ms
+@@run filter_only country_FR 13
+Time: 152.588 ms
+@@run filter_only country_FR 14
+Time: 153.025 ms
+@@run filter_only country_ES -2
+Time: 119.947 ms
+@@run filter_only country_ES -1
+Time: 119.390 ms
+@@run filter_only country_ES 0
+Time: 121.331 ms
+@@run filter_only country_ES 1
+Time: 128.547 ms
+@@run filter_only country_ES 2
+Time: 124.279 ms
+@@run filter_only country_ES 3
+Time: 122.011 ms
+@@run filter_only country_ES 4
+Time: 120.532 ms
+@@run filter_only country_ES 5
+Time: 123.766 ms
+@@run filter_only country_ES 6
+Time: 118.635 ms
+@@run filter_only country_ES 7
+Time: 118.272 ms
+@@run filter_only country_ES 8
+Time: 121.842 ms
+@@run filter_only country_ES 9
+Time: 122.299 ms
+@@run filter_only country_ES 10
+Time: 124.765 ms
+@@run filter_only country_ES 11
+Time: 120.581 ms
+@@run filter_only country_ES 12
+Time: 121.355 ms
+@@run filter_only country_ES 13
+Time: 121.467 ms
+@@run filter_only country_ES 14
+Time: 122.288 ms
+@@run filter_only country_NL -2
+Time: 89.993 ms
+@@run filter_only country_NL -1
+Time: 90.419 ms
+@@run filter_only country_NL 0
+Time: 88.907 ms
+@@run filter_only country_NL 1
+Time: 88.525 ms
+@@run filter_only country_NL 2
+Time: 88.266 ms
+@@run filter_only country_NL 3
+Time: 91.213 ms
+@@run filter_only country_NL 4
+Time: 91.835 ms
+@@run filter_only country_NL 5
+Time: 87.041 ms
+@@run filter_only country_NL 6
+Time: 86.973 ms
+@@run filter_only country_NL 7
+Time: 84.990 ms
+@@run filter_only country_NL 8
+Time: 87.989 ms
+@@run filter_only country_NL 9
+Time: 91.569 ms
+@@run filter_only country_NL 10
+Time: 96.033 ms
+@@run filter_only country_NL 11
+Time: 112.540 ms
+@@run filter_only country_NL 12
+Time: 107.385 ms
+@@run filter_only country_NL 13
+Time: 89.962 ms
+@@run filter_only country_NL 14
+Time: 87.548 ms
+@@run filter_only country_PL -2
+Time: 62.490 ms
+@@run filter_only country_PL -1
+Time: 62.842 ms
+@@run filter_only country_PL 0
+Time: 63.978 ms
+@@run filter_only country_PL 1
+Time: 65.645 ms
+@@run filter_only country_PL 2
+Time: 63.770 ms
+@@run filter_only country_PL 3
+Time: 65.324 ms
+@@run filter_only country_PL 4
+Time: 66.509 ms
+@@run filter_only country_PL 5
+Time: 59.630 ms
+@@run filter_only country_PL 6
+Time: 59.796 ms
+@@run filter_only country_PL 7
+Time: 61.718 ms
+@@run filter_only country_PL 8
+Time: 62.726 ms
+@@run filter_only country_PL 9
+Time: 61.385 ms
+@@run filter_only country_PL 10
+Time: 64.378 ms
+@@run filter_only country_PL 11
+Time: 63.511 ms
+@@run filter_only country_PL 12
+Time: 61.145 ms
+@@run filter_only country_PL 13
+Time: 60.969 ms
+@@run filter_only country_PL 14
+Time: 61.564 ms
+@@run filter_only country_PT -2
+Time: 45.365 ms
+@@run filter_only country_PT -1
+Time: 45.439 ms
+@@run filter_only country_PT 0
+Time: 43.755 ms
+@@run filter_only country_PT 1
+Time: 45.034 ms
+@@run filter_only country_PT 2
+Time: 44.748 ms
+@@run filter_only country_PT 3
+Time: 43.162 ms
+@@run filter_only country_PT 4
+Time: 43.760 ms
+@@run filter_only country_PT 5
+Time: 48.311 ms
+@@run filter_only country_PT 6
+Time: 49.207 ms
+@@run filter_only country_PT 7
+Time: 45.989 ms
+@@run filter_only country_PT 8
+Time: 44.857 ms
+@@run filter_only country_PT 9
+Time: 45.169 ms
+@@run filter_only country_PT 10
+Time: 44.077 ms
+@@run filter_only country_PT 11
+Time: 46.479 ms
+@@run filter_only country_PT 12
+Time: 47.816 ms
+@@run filter_only country_PT 13
+Time: 48.907 ms
+@@run filter_only country_PT 14
+Time: 47.734 ms
+@@run filter_only country_IE -2
+Time: 29.921 ms
+@@run filter_only country_IE -1
+Time: 25.907 ms
+@@run filter_only country_IE 0
+Time: 26.053 ms
+@@run filter_only country_IE 1
+Time: 27.216 ms
+@@run filter_only country_IE 2
+Time: 25.917 ms
+@@run filter_only country_IE 3
+Time: 25.742 ms
+@@run filter_only country_IE 4
+Time: 25.213 ms
+@@run filter_only country_IE 5
+Time: 26.493 ms
+@@run filter_only country_IE 6
+Time: 25.897 ms
+@@run filter_only country_IE 7
+Time: 24.773 ms
+@@run filter_only country_IE 8
+Time: 26.409 ms
+@@run filter_only country_IE 9
+Time: 28.938 ms
+@@run filter_only country_IE 10
+Time: 28.256 ms
+@@run filter_only country_IE 11
+Time: 28.170 ms
+@@run filter_only country_IE 12
+Time: 27.355 ms
+@@run filter_only country_IE 13
+Time: 27.018 ms
+@@run filter_only country_IE 14
+Time: 28.146 ms
+@@run filter_only country_AT -2
+Time: 17.847 ms
+@@run filter_only country_AT -1
+Time: 19.149 ms
+@@run filter_only country_AT 0
+Time: 24.282 ms
+@@run filter_only country_AT 1
+Time: 21.497 ms
+@@run filter_only country_AT 2
+Time: 22.643 ms
+@@run filter_only country_AT 3
+Time: 22.968 ms
+@@run filter_only country_AT 4
+Time: 22.778 ms
+@@run filter_only country_AT 5
+Time: 23.010 ms
+@@run filter_only country_AT 6
+Time: 21.449 ms
+@@run filter_only country_AT 7
+Time: 20.051 ms
+@@run filter_only country_AT 8
+Time: 21.047 ms
+@@run filter_only country_AT 9
+Time: 18.489 ms
+@@run filter_only country_AT 10
+Time: 22.598 ms
+@@run filter_only country_AT 11
+Time: 21.328 ms
+@@run filter_only country_AT 12
+Time: 19.287 ms
+@@run filter_only country_AT 13
+Time: 21.286 ms
+@@run filter_only country_AT 14
+Time: 20.128 ms
+@@run filter_only country_BE -2
+Time: 9.033 ms
+@@run filter_only country_BE -1
+Time: 7.881 ms
+@@run filter_only country_BE 0
+Time: 7.377 ms
+@@run filter_only country_BE 1
+Time: 9.099 ms
+@@run filter_only country_BE 2
+Time: 7.426 ms
+@@run filter_only country_BE 3
+Time: 9.988 ms
+@@run filter_only country_BE 4
+Time: 6.137 ms
+@@run filter_only country_BE 5
+Time: 8.252 ms
+@@run filter_only country_BE 6
+Time: 6.491 ms
+@@run filter_only country_BE 7
+Time: 9.195 ms
+@@run filter_only country_BE 8
+Time: 8.082 ms
+@@run filter_only country_BE 9
+Time: 7.281 ms
+@@run filter_only country_BE 10
+Time: 8.910 ms
+@@run filter_only country_BE 11
+Time: 6.947 ms
+@@run filter_only country_BE 12
+Time: 7.975 ms
+@@run filter_only country_BE 13
+Time: 6.865 ms
+@@run filter_only country_BE 14
+Time: 6.913 ms
+@@run filter_only country_NO -2
+Time: 4.116 ms
+@@run filter_only country_NO -1
+Time: 4.549 ms
+@@run filter_only country_NO 0
+Time: 4.223 ms
+@@run filter_only country_NO 1
+Time: 3.334 ms
+@@run filter_only country_NO 2
+Time: 3.626 ms
+@@run filter_only country_NO 3
+Time: 3.110 ms
+@@run filter_only country_NO 4
+Time: 2.827 ms
+@@run filter_only country_NO 5
+Time: 2.936 ms
+@@run filter_only country_NO 6
+Time: 3.044 ms
+@@run filter_only country_NO 7
+Time: 3.362 ms
+@@run filter_only country_NO 8
+Time: 3.941 ms
+@@run filter_only country_NO 9
+Time: 4.010 ms
+@@run filter_only country_NO 10
+Time: 3.457 ms
+@@run filter_only country_NO 11
+Time: 2.927 ms
+@@run filter_only country_NO 12
+Time: 2.923 ms
+@@run filter_only country_NO 13
+Time: 2.804 ms
+@@run filter_only country_NO 14
+Time: 3.100 ms
+@@run filter_only country_IS -2
+Time: 1.719 ms
+@@run filter_only country_IS -1
+Time: 1.140 ms
+@@run filter_only country_IS 0
+Time: 0.954 ms
+@@run filter_only country_IS 1
+Time: 0.823 ms
+@@run filter_only country_IS 2
+Time: 0.791 ms
+@@run filter_only country_IS 3
+Time: 0.679 ms
+@@run filter_only country_IS 4
+Time: 0.679 ms
+@@run filter_only country_IS 5
+Time: 0.638 ms
+@@run filter_only country_IS 6
+Time: 2.355 ms
+@@run filter_only country_IS 7
+Time: 0.673 ms
+@@run filter_only country_IS 8
+Time: 0.578 ms
+@@run filter_only country_IS 9
+Time: 0.548 ms
+@@run filter_only country_IS 10
+Time: 0.524 ms
+@@run filter_only country_IS 11
+Time: 0.519 ms
+@@run filter_only country_IS 12
+Time: 0.548 ms
+@@run filter_only country_IS 13
+Time: 0.539 ms
+@@run filter_only country_IS 14
+Time: 0.507 ms
+@@run filter_only country_LU -2
+Time: 0.818 ms
+@@run filter_only country_LU -1
+Time: 0.304 ms
+@@run filter_only country_LU 0
+Time: 0.274 ms
+@@run filter_only country_LU 1
+Time: 0.260 ms
+@@run filter_only country_LU 2
+Time: 0.556 ms
+@@run filter_only country_LU 3
+Time: 0.288 ms
+@@run filter_only country_LU 4
+Time: 0.251 ms
+@@run filter_only country_LU 5
+Time: 0.249 ms
+@@run filter_only country_LU 6
+Time: 0.258 ms
+@@run filter_only country_LU 7
+Time: 0.239 ms
+@@run filter_only country_LU 8
+Time: 0.234 ms
+@@run filter_only country_LU 9
+Time: 0.238 ms
+@@run filter_only country_LU 10
+Time: 0.234 ms
+@@run filter_only country_LU 11
+Time: 0.228 ms
+@@run filter_only country_LU 12
+Time: 0.236 ms
+@@run filter_only country_LU 13
+Time: 0.226 ms
+@@run filter_only country_LU 14
+Time: 0.226 ms
+Timing is off.
+ROLLBACK
+BEGIN
+DROP INDEX
+@@plan both queue_oldest
+                                                                      QUERY PLAN                                                                      
+------------------------------------------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=0.43..465.60 rows=50 width=23) (actual time=340.295..340.305 rows=50.00 loops=1)
+   Buffers: shared hit=60317
+   ->  Index Scan using orders_created_id_idx on orders  (cost=0.43..260336.62 rows=27983 width=23) (actual time=340.293..340.299 rows=50.00 loops=1)
+         Filter: (status = 'paid'::text)
+         Rows Removed by Filter: 4971201
+         Index Searches: 1
+         Buffers: shared hit=60317
+ Planning Time: 0.100 ms
+ Execution Time: 340.323 ms
+(9 rows)
+
+@@end
+@@plan both queue_newest
+                                                                        QUERY PLAN                                                                         
+-----------------------------------------------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=0.43..465.60 rows=50 width=23) (actual time=0.022..0.029 rows=50.00 loops=1)
+   Buffers: shared hit=8
+   ->  Index Scan Backward using orders_created_id_idx on orders  (cost=0.43..260336.62 rows=27983 width=23) (actual time=0.022..0.026 rows=50.00 loops=1)
+         Filter: (status = 'paid'::text)
+         Rows Removed by Filter: 301
+         Index Searches: 1
+         Buffers: shared hit=8
+ Planning Time: 0.012 ms
+ Execution Time: 0.034 ms
+(9 rows)
+
+@@end
+@@plan both country_US
+                                                                         QUERY PLAN                                                                          
+-------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=0.43..6.94 rows=50 width=29) (actual time=0.003..0.031 rows=50.00 loops=1)
+   Buffers: shared hit=5
+   ->  Index Scan Backward using orders_created_id_idx on orders  (cost=0.43..260336.62 rows=2000112 width=29) (actual time=0.003..0.028 rows=50.00 loops=1)
+         Filter: (country = 'US'::text)
+         Rows Removed by Filter: 75
+         Index Searches: 1
+         Buffers: shared hit=5
+ Planning Time: 0.025 ms
+ Execution Time: 0.036 ms
+(9 rows)
+
+@@end
+@@plan both country_GB
+                                                                         QUERY PLAN                                                                          
+-------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=0.43..13.45 rows=50 width=29) (actual time=0.003..0.030 rows=50.00 loops=1)
+   Buffers: shared hit=6
+   ->  Index Scan Backward using orders_created_id_idx on orders  (cost=0.43..260336.62 rows=1000038 width=29) (actual time=0.002..0.021 rows=50.00 loops=1)
+         Filter: (country = 'GB'::text)
+         Rows Removed by Filter: 198
+         Index Searches: 1
+         Buffers: shared hit=6
+ Planning Time: 0.017 ms
+ Execution Time: 0.036 ms
+(9 rows)
+
+@@end
+@@plan both country_DE
+                                                                         QUERY PLAN                                                                         
+------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=0.43..17.80 rows=50 width=29) (actual time=0.029..0.068 rows=50.00 loops=1)
+   Buffers: shared hit=8
+   ->  Index Scan Backward using orders_created_id_idx on orders  (cost=0.43..260336.62 rows=749663 width=29) (actual time=0.028..0.064 rows=50.00 loops=1)
+         Filter: (country = 'DE'::text)
+         Rows Removed by Filter: 283
+         Index Searches: 1
+         Buffers: shared hit=8
+ Planning Time: 0.122 ms
+ Execution Time: 0.085 ms
+(9 rows)
+
+@@end
+@@plan both country_FR
+                                                                         QUERY PLAN                                                                         
+------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=0.43..26.46 rows=50 width=29) (actual time=0.004..0.043 rows=50.00 loops=1)
+   Buffers: shared hit=9
+   ->  Index Scan Backward using orders_created_id_idx on orders  (cost=0.43..260336.62 rows=500023 width=29) (actual time=0.004..0.040 rows=50.00 loops=1)
+         Filter: (country = 'FR'::text)
+         Rows Removed by Filter: 434
+         Index Searches: 1
+         Buffers: shared hit=9
+ Planning Time: 0.028 ms
+ Execution Time: 0.049 ms
+(9 rows)
+
+@@end
+@@plan both country_ES
+                                                                         QUERY PLAN                                                                         
+------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=0.43..37.63 rows=50 width=29) (actual time=0.005..0.060 rows=50.00 loops=1)
+   Buffers: shared hit=12
+   ->  Index Scan Backward using orders_created_id_idx on orders  (cost=0.43..260336.62 rows=349938 width=29) (actual time=0.004..0.057 rows=50.00 loops=1)
+         Filter: (country = 'ES'::text)
+         Rows Removed by Filter: 660
+         Index Searches: 1
+         Buffers: shared hit=12
+ Planning Time: 0.022 ms
+ Execution Time: 0.065 ms
+(9 rows)
+
+@@end
+@@plan both country_NL
+                                                                         QUERY PLAN                                                                         
+------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=0.43..65.45 rows=50 width=29) (actual time=0.008..0.116 rows=50.00 loops=1)
+   Buffers: shared hit=17
+   ->  Index Scan Backward using orders_created_id_idx on orders  (cost=0.43..260336.62 rows=200202 width=29) (actual time=0.007..0.112 rows=50.00 loops=1)
+         Filter: (country = 'NL'::text)
+         Rows Removed by Filter: 1164
+         Index Searches: 1
+         Buffers: shared hit=17
+ Planning Time: 0.061 ms
+ Execution Time: 0.125 ms
+(9 rows)
+
+@@end
+@@plan both country_PL
+                                                                         QUERY PLAN                                                                         
+------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=0.43..130.59 rows=50 width=29) (actual time=0.002..0.178 rows=50.00 loops=1)
+   Buffers: shared hit=31
+   ->  Index Scan Backward using orders_created_id_idx on orders  (cost=0.43..260336.62 rows=100005 width=29) (actual time=0.002..0.175 rows=50.00 loops=1)
+         Filter: (country = 'PL'::text)
+         Rows Removed by Filter: 2376
+         Index Searches: 1
+         Buffers: shared hit=31
+ Planning Time: 0.012 ms
+ Execution Time: 0.182 ms
+(9 rows)
+
+@@end
+@@plan both country_PT
+                                                                        QUERY PLAN                                                                         
+-----------------------------------------------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=0.43..261.08 rows=50 width=29) (actual time=0.008..0.368 rows=50.00 loops=1)
+   Buffers: shared hit=59
+   ->  Index Scan Backward using orders_created_id_idx on orders  (cost=0.43..260336.62 rows=49940 width=29) (actual time=0.008..0.365 rows=50.00 loops=1)
+         Filter: (country = 'PT'::text)
+         Rows Removed by Filter: 4876
+         Index Searches: 1
+         Buffers: shared hit=59
+ Planning Time: 0.011 ms
+ Execution Time: 0.372 ms
+(9 rows)
+
+@@end
+@@plan both country_IE
+                                                                        QUERY PLAN                                                                         
+-----------------------------------------------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=0.43..521.58 rows=50 width=29) (actual time=0.016..0.787 rows=50.00 loops=1)
+   Buffers: shared hit=117
+   ->  Index Scan Backward using orders_created_id_idx on orders  (cost=0.43..260336.62 rows=24977 width=29) (actual time=0.016..0.783 rows=50.00 loops=1)
+         Filter: (country = 'IE'::text)
+         Rows Removed by Filter: 9965
+         Index Searches: 1
+         Buffers: shared hit=117
+ Planning Time: 0.064 ms
+ Execution Time: 0.798 ms
+(9 rows)
+
+@@end
+@@plan both country_AT
+                                                                        QUERY PLAN                                                                         
+-----------------------------------------------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=0.43..866.08 rows=50 width=29) (actual time=0.033..1.146 rows=50.00 loops=1)
+   Buffers: shared hit=182
+   ->  Index Scan Backward using orders_created_id_idx on orders  (cost=0.43..260336.62 rows=15037 width=29) (actual time=0.033..1.142 rows=50.00 loops=1)
+         Filter: (country = 'AT'::text)
+         Rows Removed by Filter: 15799
+         Index Searches: 1
+         Buffers: shared hit=182
+ Planning Time: 0.056 ms
+ Execution Time: 1.157 ms
+(9 rows)
+
+@@end
+@@plan both country_BE
+                                                                        QUERY PLAN                                                                        
+----------------------------------------------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=0.43..2615.30 rows=50 width=29) (actual time=0.047..3.967 rows=50.00 loops=1)
+   Buffers: shared hit=575
+   ->  Index Scan Backward using orders_created_id_idx on orders  (cost=0.43..260336.62 rows=4978 width=29) (actual time=0.047..3.963 rows=50.00 loops=1)
+         Filter: (country = 'BE'::text)
+         Rows Removed by Filter: 50715
+         Index Searches: 1
+         Buffers: shared hit=575
+ Planning Time: 0.060 ms
+ Execution Time: 3.981 ms
+(9 rows)
+
+@@end
+@@plan both country_NO
+                                                                        QUERY PLAN                                                                        
+----------------------------------------------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=0.43..5049.62 rows=50 width=29) (actual time=0.127..6.974 rows=50.00 loops=1)
+   Buffers: shared hit=1096
+   ->  Index Scan Backward using orders_created_id_idx on orders  (cost=0.43..260336.62 rows=2578 width=29) (actual time=0.126..6.971 rows=50.00 loops=1)
+         Filter: (country = 'NO'::text)
+         Rows Removed by Filter: 97135
+         Index Searches: 1
+         Buffers: shared hit=1096
+ Planning Time: 0.091 ms
+ Execution Time: 6.989 ms
+(9 rows)
+
+@@end
+@@plan both country_IS
+                                                                   QUERY PLAN                                                                    
+-------------------------------------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=3562.48..3562.61 rows=50 width=29) (actual time=1.019..1.024 rows=50.00 loops=1)
+   Buffers: shared hit=1004
+   ->  Sort  (cost=3562.48..3564.99 rows=1002 width=29) (actual time=1.019..1.021 rows=50.00 loops=1)
+         Sort Key: created_at DESC
+         Sort Method: top-N heapsort  Memory: 32kB
+         Buffers: shared hit=1004
+         ->  Bitmap Heap Scan on orders  (cost=12.20..3529.19 rows=1002 width=29) (actual time=0.106..0.875 rows=1000.00 loops=1)
+               Recheck Cond: (country = 'IS'::text)
+               Heap Blocks: exact=1000
+               Buffers: shared hit=1004
+               ->  Bitmap Index Scan on orders_country_idx  (cost=0.00..11.95 rows=1002 width=0) (actual time=0.050..0.051 rows=1000.00 loops=1)
+                     Index Cond: (country = 'IS'::text)
+                     Index Searches: 1
+                     Buffers: shared hit=4
+ Planning Time: 0.048 ms
+ Execution Time: 1.035 ms
+(16 rows)
+
+@@end
+@@plan both country_LU
+                                                                  QUERY PLAN                                                                  
+----------------------------------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=1752.43..1752.56 rows=50 width=29) (actual time=0.545..0.551 rows=50.00 loops=1)
+   Buffers: shared hit=503
+   ->  Sort  (cost=1752.43..1753.61 rows=470 width=29) (actual time=0.545..0.547 rows=50.00 loops=1)
+         Sort Key: created_at DESC
+         Sort Method: top-N heapsort  Memory: 32kB
+         Buffers: shared hit=503
+         ->  Bitmap Heap Scan on orders  (cost=8.08..1736.82 rows=470 width=29) (actual time=0.062..0.475 rows=500.00 loops=1)
+               Recheck Cond: (country = 'LU'::text)
+               Heap Blocks: exact=500
+               Buffers: shared hit=503
+               ->  Bitmap Index Scan on orders_country_idx  (cost=0.00..7.96 rows=470 width=0) (actual time=0.038..0.038 rows=500.00 loops=1)
+                     Index Cond: (country = 'LU'::text)
+                     Index Searches: 1
+                     Buffers: shared hit=3
+ Planning Time: 0.055 ms
+ Execution Time: 0.563 ms
+(16 rows)
+
+@@end
+Timing is on.
+@@run both queue_oldest -2
+Time: 338.309 ms
+@@run both queue_oldest -1
+Time: 335.556 ms
+@@run both queue_oldest 0
+Time: 337.349 ms
+@@run both queue_oldest 1
+Time: 338.804 ms
+@@run both queue_oldest 2
+Time: 332.494 ms
+@@run both queue_oldest 3
+Time: 332.338 ms
+@@run both queue_oldest 4
+Time: 333.566 ms
+@@run both queue_oldest 5
+Time: 333.612 ms
+@@run both queue_oldest 6
+Time: 333.087 ms
+@@run both queue_oldest 7
+Time: 331.314 ms
+@@run both queue_oldest 8
+Time: 334.907 ms
+@@run both queue_oldest 9
+Time: 331.282 ms
+@@run both queue_oldest 10
+Time: 330.312 ms
+@@run both queue_oldest 11
+Time: 330.204 ms
+@@run both queue_oldest 12
+Time: 329.217 ms
+@@run both queue_oldest 13
+Time: 326.277 ms
+@@run both queue_oldest 14
+Time: 329.509 ms
+@@run both queue_newest -2
+Time: 0.764 ms
+@@run both queue_newest -1
+Time: 0.512 ms
+@@run both queue_newest 0
+Time: 0.315 ms
+@@run both queue_newest 1
+Time: 0.256 ms
+@@run both queue_newest 2
+Time: 0.176 ms
+@@run both queue_newest 3
+Time: 0.084 ms
+@@run both queue_newest 4
+Time: 0.277 ms
+@@run both queue_newest 5
+Time: 0.146 ms
+@@run both queue_newest 6
+Time: 0.073 ms
+@@run both queue_newest 7
+Time: 0.135 ms
+@@run both queue_newest 8
+Time: 0.092 ms
+@@run both queue_newest 9
+Time: 0.163 ms
+@@run both queue_newest 10
+Time: 0.079 ms
+@@run both queue_newest 11
+Time: 0.066 ms
+@@run both queue_newest 12
+Time: 0.060 ms
+@@run both queue_newest 13
+Time: 0.079 ms
+@@run both queue_newest 14
+Time: 0.063 ms
+@@run both country_US -2
+Time: 0.053 ms
+@@run both country_US -1
+Time: 0.045 ms
+@@run both country_US 0
+Time: 0.054 ms
+@@run both country_US 1
+Time: 0.043 ms
+@@run both country_US 2
+Time: 0.054 ms
+@@run both country_US 3
+Time: 0.151 ms
+@@run both country_US 4
+Time: 0.062 ms
+@@run both country_US 5
+Time: 0.047 ms
+@@run both country_US 6
+Time: 0.044 ms
+@@run both country_US 7
+Time: 0.044 ms
+@@run both country_US 8
+Time: 0.048 ms
+@@run both country_US 9
+Time: 0.057 ms
+@@run both country_US 10
+Time: 0.066 ms
+@@run both country_US 11
+Time: 0.052 ms
+@@run both country_US 12
+Time: 0.046 ms
+@@run both country_US 13
+Time: 0.043 ms
+@@run both country_US 14
+Time: 0.042 ms
+@@run both country_GB -2
+Time: 0.053 ms
+@@run both country_GB -1
+Time: 0.238 ms
+@@run both country_GB 0
+Time: 0.076 ms
+@@run both country_GB 1
+Time: 0.065 ms
+@@run both country_GB 2
+Time: 0.145 ms
+@@run both country_GB 3
+Time: 0.153 ms
+@@run both country_GB 4
+Time: 0.091 ms
+@@run both country_GB 5
+Time: 0.282 ms
+@@run both country_GB 6
+Time: 0.277 ms
+@@run both country_GB 7
+Time: 0.211 ms
+@@run both country_GB 8
+Time: 0.174 ms
+@@run both country_GB 9
+Time: 0.112 ms
+@@run both country_GB 10
+Time: 0.082 ms
+@@run both country_GB 11
+Time: 0.072 ms
+@@run both country_GB 12
+Time: 0.113 ms
+@@run both country_GB 13
+Time: 0.270 ms
+@@run both country_GB 14
+Time: 0.134 ms
+@@run both country_DE -2
+Time: 0.137 ms
+@@run both country_DE -1
+Time: 0.138 ms
+@@run both country_DE 0
+Time: 0.155 ms
+@@run both country_DE 1
+Time: 0.077 ms
+@@run both country_DE 2
+Time: 0.067 ms
+@@run both country_DE 3
+Time: 0.062 ms
+@@run both country_DE 4
+Time: 0.093 ms
+@@run both country_DE 5
+Time: 0.073 ms
+@@run both country_DE 6
+Time: 0.098 ms
+@@run both country_DE 7
+Time: 0.424 ms
+@@run both country_DE 8
+Time: 0.091 ms
+@@run both country_DE 9
+Time: 0.066 ms
+@@run both country_DE 10
+Time: 0.061 ms
+@@run both country_DE 11
+Time: 0.062 ms
+@@run both country_DE 12
+Time: 0.103 ms
+@@run both country_DE 13
+Time: 0.087 ms
+@@run both country_DE 14
+Time: 0.276 ms
+@@run both country_FR -2
+Time: 0.146 ms
+@@run both country_FR -1
+Time: 0.080 ms
+@@run both country_FR 0
+Time: 0.070 ms
+@@run both country_FR 1
+Time: 0.070 ms
+@@run both country_FR 2
+Time: 0.076 ms
+@@run both country_FR 3
+Time: 0.068 ms
+@@run both country_FR 4
+Time: 0.071 ms
+@@run both country_FR 5
+Time: 0.312 ms
+@@run both country_FR 6
+Time: 0.178 ms
+@@run both country_FR 7
+Time: 0.442 ms
+@@run both country_FR 8
+Time: 0.186 ms
+@@run both country_FR 9
+Time: 0.326 ms
+@@run both country_FR 10
+Time: 0.172 ms
+@@run both country_FR 11
+Time: 0.106 ms
+@@run both country_FR 12
+Time: 0.071 ms
+@@run both country_FR 13
+Time: 0.113 ms
+@@run both country_FR 14
+Time: 0.086 ms
+@@run both country_ES -2
+Time: 0.106 ms
+@@run both country_ES -1
+Time: 0.253 ms
+@@run both country_ES 0
+Time: 0.118 ms
+@@run both country_ES 1
+Time: 0.175 ms
+@@run both country_ES 2
+Time: 0.101 ms
+@@run both country_ES 3
+Time: 0.078 ms
+@@run both country_ES 4
+Time: 0.076 ms
+@@run both country_ES 5
+Time: 0.075 ms
+@@run both country_ES 6
+Time: 0.075 ms
+@@run both country_ES 7
+Time: 0.075 ms
+@@run both country_ES 8
+Time: 0.075 ms
+@@run both country_ES 9
+Time: 0.075 ms
+@@run both country_ES 10
+Time: 0.086 ms
+@@run both country_ES 11
+Time: 0.078 ms
+@@run both country_ES 12
+Time: 0.074 ms
+@@run both country_ES 13
+Time: 0.074 ms
+@@run both country_ES 14
+Time: 0.074 ms
+@@run both country_NL -2
+Time: 0.112 ms
+@@run both country_NL -1
+Time: 0.130 ms
+@@run both country_NL 0
+Time: 0.170 ms
+@@run both country_NL 1
+Time: 0.120 ms
+@@run both country_NL 2
+Time: 0.157 ms
+@@run both country_NL 3
+Time: 0.133 ms
+@@run both country_NL 4
+Time: 0.115 ms
+@@run both country_NL 5
+Time: 0.113 ms
+@@run both country_NL 6
+Time: 0.121 ms
+@@run both country_NL 7
+Time: 0.112 ms
+@@run both country_NL 8
+Time: 0.124 ms
+@@run both country_NL 9
+Time: 0.112 ms
+@@run both country_NL 10
+Time: 0.116 ms
+@@run both country_NL 11
+Time: 0.111 ms
+@@run both country_NL 12
+Time: 0.116 ms
+@@run both country_NL 13
+Time: 0.111 ms
+@@run both country_NL 14
+Time: 0.111 ms
+@@run both country_PL -2
+Time: 0.209 ms
+@@run both country_PL -1
+Time: 0.190 ms
+@@run both country_PL 0
+Time: 0.197 ms
+@@run both country_PL 1
+Time: 0.192 ms
+@@run both country_PL 2
+Time: 0.186 ms
+@@run both country_PL 3
+Time: 0.188 ms
+@@run both country_PL 4
+Time: 0.186 ms
+@@run both country_PL 5
+Time: 0.185 ms
+@@run both country_PL 6
+Time: 0.185 ms
+@@run both country_PL 7
+Time: 0.185 ms
+@@run both country_PL 8
+Time: 0.189 ms
+@@run both country_PL 9
+Time: 0.199 ms
+@@run both country_PL 10
+Time: 0.216 ms
+@@run both country_PL 11
+Time: 0.191 ms
+@@run both country_PL 12
+Time: 0.188 ms
+@@run both country_PL 13
+Time: 0.191 ms
+@@run both country_PL 14
+Time: 0.186 ms
+@@run both country_PT -2
+Time: 0.384 ms
+@@run both country_PT -1
+Time: 0.356 ms
+@@run both country_PT 0
+Time: 0.341 ms
+@@run both country_PT 1
+Time: 0.335 ms
+@@run both country_PT 2
+Time: 0.341 ms
+@@run both country_PT 3
+Time: 0.343 ms
+@@run both country_PT 4
+Time: 0.348 ms
+@@run both country_PT 5
+Time: 0.355 ms
+@@run both country_PT 6
+Time: 0.343 ms
+@@run both country_PT 7
+Time: 0.344 ms
+@@run both country_PT 8
+Time: 0.345 ms
+@@run both country_PT 9
+Time: 0.349 ms
+@@run both country_PT 10
+Time: 0.336 ms
+@@run both country_PT 11
+Time: 0.331 ms
+@@run both country_PT 12
+Time: 0.337 ms
+@@run both country_PT 13
+Time: 0.340 ms
+@@run both country_PT 14
+Time: 0.340 ms
+@@run both country_IE -2
+Time: 0.714 ms
+@@run both country_IE -1
+Time: 0.725 ms
+@@run both country_IE 0
+Time: 0.674 ms
+@@run both country_IE 1
+Time: 0.659 ms
+@@run both country_IE 2
+Time: 0.666 ms
+@@run both country_IE 3
+Time: 0.694 ms
+@@run both country_IE 4
+Time: 0.662 ms
+@@run both country_IE 5
+Time: 0.651 ms
+@@run both country_IE 6
+Time: 0.659 ms
+@@run both country_IE 7
+Time: 0.652 ms
+@@run both country_IE 8
+Time: 0.650 ms
+@@run both country_IE 9
+Time: 0.666 ms
+@@run both country_IE 10
+Time: 0.656 ms
+@@run both country_IE 11
+Time: 0.643 ms
+@@run both country_IE 12
+Time: 0.647 ms
+@@run both country_IE 13
+Time: 0.683 ms
+@@run both country_IE 14
+Time: 0.700 ms
+@@run both country_AT -2
+Time: 1.144 ms
+@@run both country_AT -1
+Time: 1.294 ms
+@@run both country_AT 0
+Time: 1.114 ms
+@@run both country_AT 1
+Time: 1.086 ms
+@@run both country_AT 2
+Time: 1.050 ms
+@@run both country_AT 3
+Time: 1.041 ms
+@@run both country_AT 4
+Time: 1.058 ms
+@@run both country_AT 5
+Time: 1.350 ms
+@@run both country_AT 6
+Time: 1.256 ms
+@@run both country_AT 7
+Time: 1.144 ms
+@@run both country_AT 8
+Time: 1.331 ms
+@@run both country_AT 9
+Time: 1.636 ms
+@@run both country_AT 10
+Time: 1.184 ms
+@@run both country_AT 11
+Time: 1.099 ms
+@@run both country_AT 12
+Time: 1.050 ms
+@@run both country_AT 13
+Time: 1.049 ms
+@@run both country_AT 14
+Time: 1.044 ms
+@@run both country_BE -2
+Time: 3.609 ms
+@@run both country_BE -1
+Time: 3.436 ms
+@@run both country_BE 0
+Time: 3.356 ms
+@@run both country_BE 1
+Time: 3.258 ms
+@@run both country_BE 2
+Time: 3.251 ms
+@@run both country_BE 3
+Time: 3.248 ms
+@@run both country_BE 4
+Time: 3.257 ms
+@@run both country_BE 5
+Time: 3.222 ms
+@@run both country_BE 6
+Time: 3.193 ms
+@@run both country_BE 7
+Time: 3.245 ms
+@@run both country_BE 8
+Time: 3.167 ms
+@@run both country_BE 9
+Time: 3.130 ms
+@@run both country_BE 10
+Time: 3.085 ms
+@@run both country_BE 11
+Time: 3.065 ms
+@@run both country_BE 12
+Time: 3.037 ms
+@@run both country_BE 13
+Time: 3.038 ms
+@@run both country_BE 14
+Time: 3.002 ms
+@@run both country_NO -2
+Time: 6.143 ms
+@@run both country_NO -1
+Time: 6.196 ms
+@@run both country_NO 0
+Time: 6.320 ms
+@@run both country_NO 1
+Time: 6.427 ms
+@@run both country_NO 2
+Time: 6.422 ms
+@@run both country_NO 3
+Time: 6.366 ms
+@@run both country_NO 4
+Time: 6.712 ms
+@@run both country_NO 5
+Time: 6.631 ms
+@@run both country_NO 6
+Time: 6.501 ms
+@@run both country_NO 7
+Time: 6.496 ms
+@@run both country_NO 8
+Time: 6.470 ms
+@@run both country_NO 9
+Time: 6.801 ms
+@@run both country_NO 10
+Time: 6.759 ms
+@@run both country_NO 11
+Time: 6.655 ms
+@@run both country_NO 12
+Time: 6.405 ms
+@@run both country_NO 13
+Time: 6.497 ms
+@@run both country_NO 14
+Time: 6.451 ms
+@@run both country_IS -2
+Time: 1.930 ms
+@@run both country_IS -1
+Time: 1.248 ms
+@@run both country_IS 0
+Time: 1.065 ms
+@@run both country_IS 1
+Time: 0.956 ms
+@@run both country_IS 2
+Time: 0.849 ms
+@@run both country_IS 3
+Time: 0.799 ms
+@@run both country_IS 4
+Time: 0.713 ms
+@@run both country_IS 5
+Time: 0.696 ms
+@@run both country_IS 6
+Time: 0.671 ms
+@@run both country_IS 7
+Time: 0.673 ms
+@@run both country_IS 8
+Time: 1.328 ms
+@@run both country_IS 9
+Time: 0.841 ms
+@@run both country_IS 10
+Time: 0.676 ms
+@@run both country_IS 11
+Time: 0.652 ms
+@@run both country_IS 12
+Time: 0.588 ms
+@@run both country_IS 13
+Time: 0.575 ms
+@@run both country_IS 14
+Time: 0.538 ms
+@@run both country_LU -2
+Time: 0.796 ms
+@@run both country_LU -1
+Time: 0.378 ms
+@@run both country_LU 0
+Time: 0.288 ms
+@@run both country_LU 1
+Time: 0.266 ms
+@@run both country_LU 2
+Time: 0.254 ms
+@@run both country_LU 3
+Time: 0.251 ms
+@@run both country_LU 4
+Time: 0.254 ms
+@@run both country_LU 5
+Time: 0.244 ms
+@@run both country_LU 6
+Time: 0.274 ms
+@@run both country_LU 7
+Time: 0.243 ms
+@@run both country_LU 8
+Time: 0.255 ms
+@@run both country_LU 9
+Time: 0.556 ms
+@@run both country_LU 10
+Time: 0.362 ms
+@@run both country_LU 11
+Time: 0.351 ms
+@@run both country_LU 12
+Time: 0.257 ms
+@@run both country_LU 13
+Time: 0.340 ms
+@@run both country_LU 14
+Time: 1.561 ms
+Timing is off.
+ROLLBACK
+BEGIN
+@@plan partial queue_oldest
+                                                                   QUERY PLAN                                                                    
+-------------------------------------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=0.29..2.02 rows=50 width=23) (actual time=0.003..0.010 rows=50.00 loops=1)
+   Buffers: shared hit=4
+   ->  Index Scan using orders_paid_created_idx on orders  (cost=0.29..972.03 rows=27983 width=23) (actual time=0.003..0.007 rows=50.00 loops=1)
+         Index Searches: 1
+         Buffers: shared hit=4
+ Planning Time: 0.013 ms
+ Execution Time: 0.014 ms
+(7 rows)
+
+@@end
+@@plan partial queue_newest
+                                                                        QUERY PLAN                                                                        
+----------------------------------------------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=0.29..2.02 rows=50 width=23) (actual time=0.003..0.010 rows=50.00 loops=1)
+   Buffers: shared hit=3
+   ->  Index Scan Backward using orders_paid_created_idx on orders  (cost=0.29..972.03 rows=27983 width=23) (actual time=0.003..0.007 rows=50.00 loops=1)
+         Index Searches: 1
+         Buffers: shared hit=3
+ Planning Time: 0.019 ms
+ Execution Time: 0.013 ms
+(7 rows)
+
+@@end
+Timing is on.
+@@run partial queue_oldest -2
+Time: 0.073 ms
+@@run partial queue_oldest -1
+Time: 0.051 ms
+@@run partial queue_oldest 0
+Time: 0.043 ms
+@@run partial queue_oldest 1
+Time: 0.062 ms
+@@run partial queue_oldest 2
+Time: 0.074 ms
+@@run partial queue_oldest 3
+Time: 0.056 ms
+@@run partial queue_oldest 4
+Time: 0.053 ms
+@@run partial queue_oldest 5
+Time: 0.081 ms
+@@run partial queue_oldest 6
+Time: 0.059 ms
+@@run partial queue_oldest 7
+Time: 0.141 ms
+@@run partial queue_oldest 8
+Time: 0.152 ms
+@@run partial queue_oldest 9
+Time: 0.428 ms
+@@run partial queue_oldest 10
+Time: 0.204 ms
+@@run partial queue_oldest 11
+Time: 0.191 ms
+@@run partial queue_oldest 12
+Time: 0.273 ms
+@@run partial queue_oldest 13
+Time: 0.134 ms
+@@run partial queue_oldest 14
+Time: 0.058 ms
+@@run partial queue_newest -2
+Time: 0.046 ms
+@@run partial queue_newest -1
+Time: 0.053 ms
+@@run partial queue_newest 0
+Time: 0.039 ms
+@@run partial queue_newest 1
+Time: 0.047 ms
+@@run partial queue_newest 2
+Time: 0.110 ms
+@@run partial queue_newest 3
+Time: 0.050 ms
+@@run partial queue_newest 4
+Time: 0.056 ms
+@@run partial queue_newest 5
+Time: 0.134 ms
+@@run partial queue_newest 6
+Time: 0.073 ms
+@@run partial queue_newest 7
+Time: 0.057 ms
+@@run partial queue_newest 8
+Time: 0.203 ms
+@@run partial queue_newest 9
+Time: 0.090 ms
+@@run partial queue_newest 10
+Time: 0.049 ms
+@@run partial queue_newest 11
+Time: 0.051 ms
+@@run partial queue_newest 12
+Time: 0.045 ms
+@@run partial queue_newest 13
+Time: 0.079 ms
+@@run partial queue_newest 14
+Time: 0.080 ms
+Timing is off.
+ROLLBACK
+BEGIN
+DROP INDEX
+@@plan pages offset_1
+                                                                         QUERY PLAN                                                                          
+-------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=0.43..2.91 rows=50 width=32) (actual time=0.004..0.012 rows=50.00 loops=1)
+   Buffers: shared hit=5
+   ->  Index Scan Backward using orders_created_id_idx on orders  (cost=0.43..247836.62 rows=5000000 width=32) (actual time=0.003..0.009 rows=50.00 loops=1)
+         Index Searches: 1
+         Buffers: shared hit=5
+ Planning Time: 0.026 ms
+ Execution Time: 0.019 ms
+(7 rows)
+
+@@end
+@@plan pages offset_10
+                                                                          QUERY PLAN                                                                          
+--------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=22.74..25.22 rows=50 width=32) (actual time=0.045..0.051 rows=50.00 loops=1)
+   Buffers: shared hit=9
+   ->  Index Scan Backward using orders_created_id_idx on orders  (cost=0.43..247836.62 rows=5000000 width=32) (actual time=0.001..0.036 rows=500.00 loops=1)
+         Index Searches: 1
+         Buffers: shared hit=9
+ Planning Time: 0.006 ms
+ Execution Time: 0.054 ms
+(7 rows)
+
+@@end
+@@plan pages offset_100
+                                                                          QUERY PLAN                                                                           
+---------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=245.79..248.27 rows=50 width=32) (actual time=0.486..0.494 rows=50.00 loops=1)
+   Buffers: shared hit=61
+   ->  Index Scan Backward using orders_created_id_idx on orders  (cost=0.43..247836.62 rows=5000000 width=32) (actual time=0.001..0.348 rows=5000.00 loops=1)
+         Index Searches: 1
+         Buffers: shared hit=61
+ Planning Time: 0.009 ms
+ Execution Time: 0.498 ms
+(7 rows)
+
+@@end
+@@plan pages offset_1000
+                                                                           QUERY PLAN                                                                           
+----------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=2476.32..2478.79 rows=50 width=32) (actual time=5.245..5.251 rows=50.00 loops=1)
+   Buffers: shared hit=566
+   ->  Index Scan Backward using orders_created_id_idx on orders  (cost=0.43..247836.62 rows=5000000 width=32) (actual time=0.004..3.869 rows=50000.00 loops=1)
+         Index Searches: 1
+         Buffers: shared hit=566
+ Planning Time: 0.028 ms
+ Execution Time: 5.261 ms
+(7 rows)
+
+@@end
+@@plan pages offset_10000
+                                                                            QUERY PLAN                                                                            
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=24781.57..24784.05 rows=50 width=32) (actual time=52.589..52.595 rows=50.00 loops=1)
+   Buffers: shared hit=5899
+   ->  Index Scan Backward using orders_created_id_idx on orders  (cost=0.43..247836.62 rows=5000000 width=32) (actual time=0.008..38.785 rows=500000.00 loops=1)
+         Index Searches: 1
+         Buffers: shared hit=5899
+ Planning Time: 0.047 ms
+ Execution Time: 52.609 ms
+(7 rows)
+
+@@end
+@@plan pages offset_50000
+                                                                             QUERY PLAN                                                                             
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=123916.05..123918.53 rows=50 width=32) (actual time=267.425..267.433 rows=50.00 loops=1)
+   Buffers: shared hit=30229
+   ->  Index Scan Backward using orders_created_id_idx on orders  (cost=0.43..247836.62 rows=5000000 width=32) (actual time=0.010..197.810 rows=2500000.00 loops=1)
+         Index Searches: 1
+         Buffers: shared hit=30229
+ Planning Time: 0.051 ms
+ Execution Time: 267.449 ms
+(7 rows)
+
+@@end
+@@plan pages offset_100000
+                                                                             QUERY PLAN                                                                             
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=247834.14..247836.62 rows=50 width=32) (actual time=539.866..539.874 rows=50.00 loops=1)
+   Buffers: shared hit=60640
+   ->  Index Scan Backward using orders_created_id_idx on orders  (cost=0.43..247836.62 rows=5000000 width=32) (actual time=0.012..398.474 rows=5000000.00 loops=1)
+         Index Searches: 1
+         Buffers: shared hit=60640
+ Planning Time: 0.081 ms
+ Execution Time: 539.894 ms
+(7 rows)
+
+@@end
+@@plan pages deferred_1
+                                                                               QUERY PLAN                                                                               
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Nested Loop  (cost=0.86..424.95 rows=50 width=48) (actual time=0.006..0.065 rows=50.00 loops=1)
+   Buffers: shared hit=205
+   ->  Limit  (cost=0.43..1.95 rows=50 width=16) (actual time=0.003..0.013 rows=50.00 loops=1)
+         Buffers: shared hit=5
+         ->  Index Only Scan Backward using orders_created_id_idx on orders  (cost=0.43..151912.43 rows=5000000 width=16) (actual time=0.003..0.010 rows=50.00 loops=1)
+               Heap Fetches: 0
+               Index Searches: 1
+               Buffers: shared hit=5
+   ->  Index Scan using orders_pkey on orders o  (cost=0.43..8.45 rows=1 width=32) (actual time=0.001..0.001 rows=1.00 loops=50)
+         Index Cond: (id = orders.id)
+         Index Searches: 50
+         Buffers: shared hit=200
+ Planning:
+   Buffers: shared hit=16
+ Planning Time: 0.073 ms
+ Execution Time: 0.074 ms
+(16 rows)
+
+@@end
+@@plan pages deferred_10
+                                                                               QUERY PLAN                                                                                
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Nested Loop  (cost=14.54..438.62 rows=50 width=48) (actual time=0.041..0.088 rows=50.00 loops=1)
+   Buffers: shared hit=206
+   ->  Limit  (cost=14.10..15.62 rows=50 width=16) (actual time=0.040..0.046 rows=50.00 loops=1)
+         Buffers: shared hit=6
+         ->  Index Only Scan Backward using orders_created_id_idx on orders  (cost=0.43..151912.43 rows=5000000 width=16) (actual time=0.001..0.031 rows=500.00 loops=1)
+               Heap Fetches: 0
+               Index Searches: 1
+               Buffers: shared hit=6
+   ->  Index Scan using orders_pkey on orders o  (cost=0.43..8.45 rows=1 width=32) (actual time=0.001..0.001 rows=1.00 loops=50)
+         Index Cond: (id = orders.id)
+         Index Searches: 50
+         Buffers: shared hit=200
+ Planning:
+   Buffers: shared hit=16
+ Planning Time: 0.044 ms
+ Execution Time: 0.095 ms
+(16 rows)
+
+@@end
+@@plan pages deferred_100
+                                                                                QUERY PLAN                                                                                
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Nested Loop  (cost=151.26..575.34 rows=50 width=48) (actual time=0.419..0.470 rows=50.00 loops=1)
+   Buffers: shared hit=224
+   ->  Limit  (cost=150.83..152.34 rows=50 width=16) (actual time=0.417..0.426 rows=50.00 loops=1)
+         Buffers: shared hit=24
+         ->  Index Only Scan Backward using orders_created_id_idx on orders  (cost=0.43..151912.43 rows=5000000 width=16) (actual time=0.001..0.284 rows=5000.00 loops=1)
+               Heap Fetches: 0
+               Index Searches: 1
+               Buffers: shared hit=24
+   ->  Index Scan using orders_pkey on orders o  (cost=0.43..8.45 rows=1 width=32) (actual time=0.001..0.001 rows=1.00 loops=50)
+         Index Cond: (id = orders.id)
+         Index Searches: 50
+         Buffers: shared hit=200
+ Planning:
+   Buffers: shared hit=16
+ Planning Time: 0.044 ms
+ Execution Time: 0.476 ms
+(16 rows)
+
+@@end
+@@plan pages deferred_1000
+                                                                                QUERY PLAN                                                                                 
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Nested Loop  (cost=1518.47..1942.55 rows=50 width=48) (actual time=4.243..4.289 rows=50.00 loops=1)
+   Buffers: shared hit=396
+   ->  Limit  (cost=1518.03..1519.55 rows=50 width=16) (actual time=4.238..4.244 rows=50.00 loops=1)
+         Buffers: shared hit=196
+         ->  Index Only Scan Backward using orders_created_id_idx on orders  (cost=0.43..151912.43 rows=5000000 width=16) (actual time=0.002..2.893 rows=50000.00 loops=1)
+               Heap Fetches: 0
+               Index Searches: 1
+               Buffers: shared hit=196
+   ->  Index Scan using orders_pkey on orders o  (cost=0.43..8.45 rows=1 width=32) (actual time=0.001..0.001 rows=1.00 loops=50)
+         Index Cond: (id = orders.id)
+         Index Searches: 50
+         Buffers: shared hit=200
+ Planning:
+   Buffers: shared hit=16
+ Planning Time: 0.052 ms
+ Execution Time: 4.297 ms
+(16 rows)
+
+@@end
+@@plan pages deferred_10000
+                                                                                 QUERY PLAN                                                                                  
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Nested Loop  (cost=15190.55..15614.63 rows=50 width=48) (actual time=42.487..42.537 rows=50.00 loops=1)
+   Buffers: shared hit=2120
+   ->  Limit  (cost=15190.11..15191.63 rows=50 width=16) (actual time=42.448..42.455 rows=50.00 loops=1)
+         Buffers: shared hit=1920
+         ->  Index Only Scan Backward using orders_created_id_idx on orders  (cost=0.43..151912.43 rows=5000000 width=16) (actual time=0.011..29.141 rows=500000.00 loops=1)
+               Heap Fetches: 0
+               Index Searches: 1
+               Buffers: shared hit=1920
+   ->  Index Scan using orders_pkey on orders o  (cost=0.43..8.45 rows=1 width=32) (actual time=0.001..0.001 rows=1.00 loops=50)
+         Index Cond: (id = orders.id)
+         Index Searches: 50
+         Buffers: shared hit=200
+ Planning:
+   Buffers: shared hit=16
+ Planning Time: 0.253 ms
+ Execution Time: 42.565 ms
+(16 rows)
+
+@@end
+@@plan pages deferred_50000
+                                                                                  QUERY PLAN                                                                                   
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Nested Loop  (cost=75955.35..76379.43 rows=50 width=48) (actual time=211.637..211.691 rows=50.00 loops=1)
+   Buffers: shared hit=9784
+   ->  Limit  (cost=75954.91..75956.43 rows=50 width=16) (actual time=211.604..211.615 rows=50.00 loops=1)
+         Buffers: shared hit=9584
+         ->  Index Only Scan Backward using orders_created_id_idx on orders  (cost=0.43..151912.43 rows=5000000 width=16) (actual time=0.008..144.743 rows=2500000.00 loops=1)
+               Heap Fetches: 0
+               Index Searches: 1
+               Buffers: shared hit=9584
+   ->  Index Scan using orders_pkey on orders o  (cost=0.43..8.45 rows=1 width=32) (actual time=0.001..0.001 rows=1.00 loops=50)
+         Index Cond: (id = orders.id)
+         Index Searches: 50
+         Buffers: shared hit=200
+ Planning:
+   Buffers: shared hit=16
+ Planning Time: 0.205 ms
+ Execution Time: 211.715 ms
+(16 rows)
+
+@@end
+@@plan pages deferred_100000
+                                                                                  QUERY PLAN                                                                                   
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Nested Loop  (cost=151911.35..152335.43 rows=50 width=48) (actual time=416.459..416.509 rows=50.00 loops=1)
+   Buffers: shared hit=19362
+   ->  Limit  (cost=151910.91..151912.43 rows=50 width=16) (actual time=416.426..416.433 rows=50.00 loops=1)
+         Buffers: shared hit=19162
+         ->  Index Only Scan Backward using orders_created_id_idx on orders  (cost=0.43..151912.43 rows=5000000 width=16) (actual time=0.007..284.766 rows=5000000.00 loops=1)
+               Heap Fetches: 0
+               Index Searches: 1
+               Buffers: shared hit=19162
+   ->  Index Scan using orders_pkey on orders o  (cost=0.43..8.45 rows=1 width=32) (actual time=0.001..0.001 rows=1.00 loops=50)
+         Index Cond: (id = orders.id)
+         Index Searches: 50
+         Buffers: shared hit=200
+ Planning:
+   Buffers: shared hit=16
+ Planning Time: 0.212 ms
+ Execution Time: 416.534 ms
+(16 rows)
+
+@@end
+@@plan pages keyset_1
+                                                                         QUERY PLAN                                                                          
+-------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=0.43..3.04 rows=50 width=32) (actual time=0.003..0.015 rows=50.00 loops=1)
+   Buffers: shared hit=5
+   ->  Index Scan Backward using orders_created_id_idx on orders  (cost=0.43..260336.62 rows=5000000 width=32) (actual time=0.003..0.011 rows=50.00 loops=1)
+         Index Cond: (ROW(created_at, id) < ROW('infinity'::timestamp with time zone, 0))
+         Index Searches: 1
+         Buffers: shared hit=5
+ Planning:
+   Buffers: shared hit=4
+ Planning Time: 0.048 ms
+ Execution Time: 0.023 ms
+(10 rows)
+
+@@end
+@@plan pages keyset_10
+                                                                         QUERY PLAN                                                                          
+-------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=0.43..3.04 rows=50 width=32) (actual time=0.003..0.009 rows=50.00 loops=1)
+   Buffers: shared hit=4
+   ->  Index Scan Backward using orders_created_id_idx on orders  (cost=0.43..260323.06 rows=4999550 width=32) (actual time=0.002..0.006 rows=50.00 loops=1)
+         Index Cond: (ROW(created_at, id) < ROW('2026-12-14 04:35:06+00'::timestamp with time zone, 4999551))
+         Index Searches: 1
+         Buffers: shared hit=4
+ Planning:
+   Buffers: shared hit=4
+ Planning Time: 0.020 ms
+ Execution Time: 0.014 ms
+(10 rows)
+
+@@end
+@@plan pages keyset_100
+                                                                         QUERY PLAN                                                                          
+-------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=0.43..3.04 rows=50 width=32) (actual time=0.002..0.011 rows=50.00 loops=1)
+   Buffers: shared hit=6
+   ->  Index Scan Backward using orders_created_id_idx on orders  (cost=0.43..260150.85 rows=4995045 width=32) (actual time=0.002..0.008 rows=50.00 loops=1)
+         Index Cond: (ROW(created_at, id) < ROW('2026-12-13 21:05:06+00'::timestamp with time zone, 4995051))
+         Index Searches: 1
+         Buffers: shared hit=6
+ Planning:
+   Buffers: shared hit=4
+ Planning Time: 0.013 ms
+ Execution Time: 0.016 ms
+(10 rows)
+
+@@end
+@@plan pages keyset_1000
+                                                                         QUERY PLAN                                                                          
+-------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=0.43..3.04 rows=50 width=32) (actual time=0.004..0.009 rows=50.00 loops=1)
+   Buffers: shared hit=4
+   ->  Index Scan Backward using orders_created_id_idx on orders  (cost=0.43..258440.40 rows=4949455 width=32) (actual time=0.003..0.007 rows=50.00 loops=1)
+         Index Cond: (ROW(created_at, id) < ROW('2026-12-10 18:00:00+00'::timestamp with time zone, 4950051))
+         Index Searches: 1
+         Buffers: shared hit=4
+ Planning:
+   Buffers: shared hit=4
+ Planning Time: 0.013 ms
+ Execution Time: 0.013 ms
+(10 rows)
+
+@@end
+@@plan pages keyset_10000
+                                                                         QUERY PLAN                                                                          
+-------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=0.43..3.12 rows=50 width=32) (actual time=0.010..0.016 rows=50.00 loops=1)
+   Buffers: shared hit=4
+   ->  Index Scan Backward using orders_created_id_idx on orders  (cost=0.43..241576.17 rows=4500292 width=32) (actual time=0.010..0.013 rows=50.00 loops=1)
+         Index Cond: (ROW(created_at, id) < ROW('2026-11-09 12:00:00+00'::timestamp with time zone, 4500051))
+         Index Searches: 1
+         Buffers: shared hit=4
+ Planning Time: 0.041 ms
+ Execution Time: 0.026 ms
+(8 rows)
+
+@@end
+@@plan pages keyset_50000
+                                                                         QUERY PLAN                                                                          
+-------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=0.43..3.76 rows=50 width=32) (actual time=0.004..0.010 rows=50.00 loops=1)
+   Buffers: shared hit=4
+   ->  Index Scan Backward using orders_created_id_idx on orders  (cost=0.43..166501.32 rows=2500940 width=32) (actual time=0.004..0.007 rows=50.00 loops=1)
+         Index Cond: (ROW(created_at, id) < ROW('2026-06-23 14:40:00+00'::timestamp with time zone, 2500051))
+         Index Searches: 1
+         Buffers: shared hit=4
+ Planning Time: 0.010 ms
+ Execution Time: 0.014 ms
+(8 rows)
+
+@@end
+@@plan pages keyset_100000
+                                                                    QUERY PLAN                                                                    
+--------------------------------------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=0.43..6.20 rows=1 width=32) (actual time=0.002..0.008 rows=50.00 loops=1)
+   Buffers: shared hit=4
+   ->  Index Scan Backward using orders_created_id_idx on orders  (cost=0.43..6.20 rows=1 width=32) (actual time=0.002..0.005 rows=50.00 loops=1)
+         Index Cond: (ROW(created_at, id) < ROW('2026-01-01 00:00:00+00'::timestamp with time zone, 51))
+         Index Searches: 1
+         Buffers: shared hit=4
+ Planning:
+   Buffers: shared hit=4
+ Planning Time: 0.016 ms
+ Execution Time: 0.011 ms
+(10 rows)
+
+@@end
+@@plan pages keyset_or_1
+                                                                         QUERY PLAN                                                                          
+-------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=0.43..3.29 rows=50 width=32) (actual time=0.001..0.010 rows=50.00 loops=1)
+   Buffers: shared hit=5
+   ->  Index Scan Backward using orders_created_id_idx on orders  (cost=0.43..285336.62 rows=5000000 width=32) (actual time=0.001..0.007 rows=50.00 loops=1)
+         Filter: ((created_at < 'infinity'::timestamp with time zone) OR ((created_at = 'infinity'::timestamp with time zone) AND (id < 0)))
+         Index Searches: 1
+         Buffers: shared hit=5
+ Planning:
+   Buffers: shared hit=8
+ Planning Time: 0.022 ms
+ Execution Time: 0.014 ms
+(10 rows)
+
+@@end
+@@plan pages keyset_or_10
+                                                                                  QUERY PLAN                                                                                   
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=0.43..3.29 rows=50 width=32) (actual time=0.031..0.038 rows=50.00 loops=1)
+   Buffers: shared hit=9
+   ->  Index Scan Backward using orders_created_id_idx on orders  (cost=0.43..285336.62 rows=4999550 width=32) (actual time=0.031..0.035 rows=50.00 loops=1)
+         Filter: ((created_at < '2026-12-14 04:35:06+00'::timestamp with time zone) OR ((created_at = '2026-12-14 04:35:06+00'::timestamp with time zone) AND (id < 4999551)))
+         Rows Removed by Filter: 450
+         Index Searches: 1
+         Buffers: shared hit=9
+ Planning:
+   Buffers: shared hit=8
+ Planning Time: 0.017 ms
+ Execution Time: 0.041 ms
+(11 rows)
+
+@@end
+@@plan pages keyset_or_100
+                                                                                  QUERY PLAN                                                                                   
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=0.43..3.29 rows=50 width=32) (actual time=0.332..0.341 rows=50.00 loops=1)
+   Buffers: shared hit=61
+   ->  Index Scan Backward using orders_created_id_idx on orders  (cost=0.43..285336.62 rows=4995045 width=32) (actual time=0.332..0.338 rows=50.00 loops=1)
+         Filter: ((created_at < '2026-12-13 21:05:06+00'::timestamp with time zone) OR ((created_at = '2026-12-13 21:05:06+00'::timestamp with time zone) AND (id < 4995051)))
+         Rows Removed by Filter: 4950
+         Index Searches: 1
+         Buffers: shared hit=61
+ Planning:
+   Buffers: shared hit=8
+ Planning Time: 0.026 ms
+ Execution Time: 0.346 ms
+(11 rows)
+
+@@end
+@@plan pages keyset_or_1000
+                                                                                  QUERY PLAN                                                                                   
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=0.43..3.31 rows=50 width=32) (actual time=3.737..3.744 rows=50.00 loops=1)
+   Buffers: shared hit=566
+   ->  Index Scan Backward using orders_created_id_idx on orders  (cost=0.43..285336.62 rows=4949460 width=32) (actual time=3.736..3.740 rows=50.00 loops=1)
+         Filter: ((created_at < '2026-12-10 18:00:00+00'::timestamp with time zone) OR ((created_at = '2026-12-10 18:00:00+00'::timestamp with time zone) AND (id < 4950051)))
+         Rows Removed by Filter: 49950
+         Index Searches: 1
+         Buffers: shared hit=566
+ Planning:
+   Buffers: shared hit=8
+ Planning Time: 0.043 ms
+ Execution Time: 3.752 ms
+(11 rows)
+
+@@end
+@@plan pages keyset_or_10000
+                                                                                  QUERY PLAN                                                                                   
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=0.43..3.60 rows=50 width=32) (actual time=37.289..37.297 rows=50.00 loops=1)
+   Buffers: shared hit=5899
+   ->  Index Scan Backward using orders_created_id_idx on orders  (cost=0.43..285336.62 rows=4500336 width=32) (actual time=37.287..37.292 rows=50.00 loops=1)
+         Filter: ((created_at < '2026-11-09 12:00:00+00'::timestamp with time zone) OR ((created_at = '2026-11-09 12:00:00+00'::timestamp with time zone) AND (id < 4500051)))
+         Rows Removed by Filter: 499950
+         Index Searches: 1
+         Buffers: shared hit=5899
+ Planning Time: 0.077 ms
+ Execution Time: 37.311 ms
+(9 rows)
+
+@@end
+@@plan pages keyset_or_50000
+                                                                                  QUERY PLAN                                                                                   
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=0.43..6.14 rows=50 width=32) (actual time=181.768..181.777 rows=50.00 loops=1)
+   Buffers: shared hit=30229
+   ->  Index Scan Backward using orders_created_id_idx on orders  (cost=0.43..285336.62 rows=2501064 width=32) (actual time=181.766..181.771 rows=50.00 loops=1)
+         Filter: ((created_at < '2026-06-23 14:40:00+00'::timestamp with time zone) OR ((created_at = '2026-06-23 14:40:00+00'::timestamp with time zone) AND (id < 2500051)))
+         Rows Removed by Filter: 2499950
+         Index Searches: 1
+         Buffers: shared hit=30229
+ Planning Time: 0.115 ms
+ Execution Time: 181.799 ms
+(9 rows)
+
+@@end
+@@plan pages keyset_or_100000
+                                                                                      QUERY PLAN                                                                                      
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=12.91..12.92 rows=1 width=32) (actual time=0.014..0.018 rows=50.00 loops=1)
+   Buffers: shared hit=7
+   ->  Sort  (cost=12.91..12.92 rows=1 width=32) (actual time=0.014..0.015 rows=50.00 loops=1)
+         Sort Key: created_at DESC, id DESC
+         Sort Method: quicksort  Memory: 28kB
+         Buffers: shared hit=7
+         ->  Bitmap Heap Scan on orders  (cost=8.88..12.90 rows=1 width=32) (actual time=0.004..0.006 rows=50.00 loops=1)
+               Recheck Cond: ((created_at < '2026-01-01 00:00:00+00'::timestamp with time zone) OR ((created_at = '2026-01-01 00:00:00+00'::timestamp with time zone) AND (id < 51)))
+               Heap Blocks: exact=1
+               Buffers: shared hit=7
+               ->  BitmapOr  (cost=8.88..8.88 rows=1 width=0) (actual time=0.003..0.003 rows=0.00 loops=1)
+                     Buffers: shared hit=6
+                     ->  Bitmap Index Scan on orders_created_id_idx  (cost=0.00..4.44 rows=1 width=0) (actual time=0.001..0.001 rows=0.00 loops=1)
+                           Index Cond: (created_at < '2026-01-01 00:00:00+00'::timestamp with time zone)
+                           Index Searches: 1
+                           Buffers: shared hit=3
+                     ->  Bitmap Index Scan on orders_created_id_idx  (cost=0.00..4.44 rows=1 width=0) (actual time=0.002..0.002 rows=50.00 loops=1)
+                           Index Cond: ((created_at = '2026-01-01 00:00:00+00'::timestamp with time zone) AND (id < 51))
+                           Index Searches: 1
+                           Buffers: shared hit=3
+ Planning:
+   Buffers: shared hit=8
+ Planning Time: 0.031 ms
+ Execution Time: 0.023 ms
+(24 rows)
+
+@@end
+Timing is on.
+@@run pages offset_1 -2
+Time: 0.375 ms
+@@run pages offset_1 -1
+Time: 0.069 ms
+@@run pages offset_1 0
+Time: 0.125 ms
+@@run pages offset_1 1
+Time: 0.066 ms
+@@run pages offset_1 2
+Time: 0.128 ms
+@@run pages offset_1 3
+Time: 0.048 ms
+@@run pages offset_1 4
+Time: 0.038 ms
+@@run pages offset_1 5
+Time: 0.042 ms
+@@run pages offset_1 6
+Time: 0.036 ms
+@@run pages offset_1 7
+Time: 0.036 ms
+@@run pages offset_1 8
+Time: 0.049 ms
+@@run pages offset_1 9
+Time: 0.082 ms
+@@run pages offset_1 10
+Time: 0.060 ms
+@@run pages offset_1 11
+Time: 0.049 ms
+@@run pages offset_1 12
+Time: 0.044 ms
+@@run pages offset_1 13
+Time: 0.047 ms
+@@run pages offset_1 14
+Time: 0.049 ms
+@@run pages offset_10 -2
+Time: 0.086 ms
+@@run pages offset_10 -1
+Time: 0.057 ms
+@@run pages offset_10 0
+Time: 0.069 ms
+@@run pages offset_10 1
+Time: 0.060 ms
+@@run pages offset_10 2
+Time: 0.062 ms
+@@run pages offset_10 3
+Time: 0.054 ms
+@@run pages offset_10 4
+Time: 0.053 ms
+@@run pages offset_10 5
+Time: 0.052 ms
+@@run pages offset_10 6
+Time: 0.063 ms
+@@run pages offset_10 7
+Time: 0.066 ms
+@@run pages offset_10 8
+Time: 0.069 ms
+@@run pages offset_10 9
+Time: 0.061 ms
+@@run pages offset_10 10
+Time: 0.066 ms
+@@run pages offset_10 11
+Time: 0.061 ms
+@@run pages offset_10 12
+Time: 0.063 ms
+@@run pages offset_10 13
+Time: 0.061 ms
+@@run pages offset_10 14
+Time: 0.060 ms
+@@run pages offset_100 -2
+Time: 0.361 ms
+@@run pages offset_100 -1
+Time: 0.285 ms
+@@run pages offset_100 0
+Time: 0.300 ms
+@@run pages offset_100 1
+Time: 0.305 ms
+@@run pages offset_100 2
+Time: 0.289 ms
+@@run pages offset_100 3
+Time: 0.270 ms
+@@run pages offset_100 4
+Time: 0.277 ms
+@@run pages offset_100 5
+Time: 0.295 ms
+@@run pages offset_100 6
+Time: 0.269 ms
+@@run pages offset_100 7
+Time: 0.326 ms
+@@run pages offset_100 8
+Time: 0.284 ms
+@@run pages offset_100 9
+Time: 0.265 ms
+@@run pages offset_100 10
+Time: 0.275 ms
+@@run pages offset_100 11
+Time: 0.267 ms
+@@run pages offset_100 12
+Time: 0.265 ms
+@@run pages offset_100 13
+Time: 0.268 ms
+@@run pages offset_100 14
+Time: 0.270 ms
+@@run pages offset_1000 -2
+Time: 2.985 ms
+@@run pages offset_1000 -1
+Time: 2.883 ms
+@@run pages offset_1000 0
+Time: 2.698 ms
+@@run pages offset_1000 1
+Time: 2.536 ms
+@@run pages offset_1000 2
+Time: 2.472 ms
+@@run pages offset_1000 3
+Time: 2.459 ms
+@@run pages offset_1000 4
+Time: 2.479 ms
+@@run pages offset_1000 5
+Time: 2.572 ms
+@@run pages offset_1000 6
+Time: 2.567 ms
+@@run pages offset_1000 7
+Time: 2.500 ms
+@@run pages offset_1000 8
+Time: 2.517 ms
+@@run pages offset_1000 9
+Time: 2.450 ms
+@@run pages offset_1000 10
+Time: 2.397 ms
+@@run pages offset_1000 11
+Time: 2.380 ms
+@@run pages offset_1000 12
+Time: 2.358 ms
+@@run pages offset_1000 13
+Time: 2.369 ms
+@@run pages offset_1000 14
+Time: 2.337 ms
+@@run pages offset_10000 -2
+Time: 26.578 ms
+@@run pages offset_10000 -1
+Time: 28.191 ms
+@@run pages offset_10000 0
+Time: 28.115 ms
+@@run pages offset_10000 1
+Time: 27.793 ms
+@@run pages offset_10000 2
+Time: 28.420 ms
+@@run pages offset_10000 3
+Time: 28.415 ms
+@@run pages offset_10000 4
+Time: 28.743 ms
+@@run pages offset_10000 5
+Time: 27.986 ms
+@@run pages offset_10000 6
+Time: 27.899 ms
+@@run pages offset_10000 7
+Time: 29.135 ms
+@@run pages offset_10000 8
+Time: 28.034 ms
+@@run pages offset_10000 9
+Time: 28.789 ms
+@@run pages offset_10000 10
+Time: 28.556 ms
+@@run pages offset_10000 11
+Time: 28.862 ms
+@@run pages offset_10000 12
+Time: 28.038 ms
+@@run pages offset_10000 13
+Time: 28.345 ms
+@@run pages offset_10000 14
+Time: 27.943 ms
+@@run pages offset_50000 -2
+Time: 141.847 ms
+@@run pages offset_50000 -1
+Time: 142.471 ms
+@@run pages offset_50000 0
+Time: 142.474 ms
+@@run pages offset_50000 1
+Time: 140.100 ms
+@@run pages offset_50000 2
+Time: 142.145 ms
+@@run pages offset_50000 3
+Time: 142.493 ms
+@@run pages offset_50000 4
+Time: 141.608 ms
+@@run pages offset_50000 5
+Time: 143.238 ms
+@@run pages offset_50000 6
+Time: 143.572 ms
+@@run pages offset_50000 7
+Time: 142.497 ms
+@@run pages offset_50000 8
+Time: 139.393 ms
+@@run pages offset_50000 9
+Time: 140.564 ms
+@@run pages offset_50000 10
+Time: 141.019 ms
+@@run pages offset_50000 11
+Time: 142.368 ms
+@@run pages offset_50000 12
+Time: 140.431 ms
+@@run pages offset_50000 13
+Time: 139.867 ms
+@@run pages offset_50000 14
+Time: 141.180 ms
+@@run pages offset_100000 -2
+Time: 282.393 ms
+@@run pages offset_100000 -1
+Time: 286.534 ms
+@@run pages offset_100000 0
+Time: 285.475 ms
+@@run pages offset_100000 1
+Time: 286.554 ms
+@@run pages offset_100000 2
+Time: 284.360 ms
+@@run pages offset_100000 3
+Time: 287.477 ms
+@@run pages offset_100000 4
+Time: 282.679 ms
+@@run pages offset_100000 5
+Time: 282.690 ms
+@@run pages offset_100000 6
+Time: 282.057 ms
+@@run pages offset_100000 7
+Time: 281.178 ms
+@@run pages offset_100000 8
+Time: 281.399 ms
+@@run pages offset_100000 9
+Time: 280.749 ms
+@@run pages offset_100000 10
+Time: 278.280 ms
+@@run pages offset_100000 11
+Time: 287.148 ms
+@@run pages offset_100000 12
+Time: 281.117 ms
+@@run pages offset_100000 13
+Time: 284.621 ms
+@@run pages offset_100000 14
+Time: 280.158 ms
+@@run pages deferred_1 -2
+Time: 0.534 ms
+@@run pages deferred_1 -1
+Time: 0.730 ms
+@@run pages deferred_1 0
+Time: 0.442 ms
+@@run pages deferred_1 1
+Time: 0.571 ms
+@@run pages deferred_1 2
+Time: 0.264 ms
+@@run pages deferred_1 3
+Time: 0.389 ms
+@@run pages deferred_1 4
+Time: 0.251 ms
+@@run pages deferred_1 5
+Time: 0.163 ms
+@@run pages deferred_1 6
+Time: 0.164 ms
+@@run pages deferred_1 7
+Time: 0.642 ms
+@@run pages deferred_1 8
+Time: 0.230 ms
+@@run pages deferred_1 9
+Time: 0.193 ms
+@@run pages deferred_1 10
+Time: 0.145 ms
+@@run pages deferred_1 11
+Time: 0.336 ms
+@@run pages deferred_1 12
+Time: 0.429 ms
+@@run pages deferred_1 13
+Time: 0.553 ms
+@@run pages deferred_1 14
+Time: 0.330 ms
+@@run pages deferred_10 -2
+Time: 0.718 ms
+@@run pages deferred_10 -1
+Time: 0.295 ms
+@@run pages deferred_10 0
+Time: 0.243 ms
+@@run pages deferred_10 1
+Time: 0.162 ms
+@@run pages deferred_10 2
+Time: 0.155 ms
+@@run pages deferred_10 3
+Time: 0.647 ms
+@@run pages deferred_10 4
+Time: 0.240 ms
+@@run pages deferred_10 5
+Time: 0.161 ms
+@@run pages deferred_10 6
+Time: 0.172 ms
+@@run pages deferred_10 7
+Time: 0.208 ms
+@@run pages deferred_10 8
+Time: 0.279 ms
+@@run pages deferred_10 9
+Time: 0.379 ms
+@@run pages deferred_10 10
+Time: 0.368 ms
+@@run pages deferred_10 11
+Time: 0.338 ms
+@@run pages deferred_10 12
+Time: 0.352 ms
+@@run pages deferred_10 13
+Time: 0.402 ms
+@@run pages deferred_10 14
+Time: 0.350 ms
+@@run pages deferred_100 -2
+Time: 0.534 ms
+@@run pages deferred_100 -1
+Time: 0.508 ms
+@@run pages deferred_100 0
+Time: 0.647 ms
+@@run pages deferred_100 1
+Time: 0.580 ms
+@@run pages deferred_100 2
+Time: 0.549 ms
+@@run pages deferred_100 3
+Time: 0.564 ms
+@@run pages deferred_100 4
+Time: 0.503 ms
+@@run pages deferred_100 5
+Time: 0.553 ms
+@@run pages deferred_100 6
+Time: 0.513 ms
+@@run pages deferred_100 7
+Time: 0.521 ms
+@@run pages deferred_100 8
+Time: 0.708 ms
+@@run pages deferred_100 9
+Time: 0.564 ms
+@@run pages deferred_100 10
+Time: 0.494 ms
+@@run pages deferred_100 11
+Time: 0.829 ms
+@@run pages deferred_100 12
+Time: 0.417 ms
+@@run pages deferred_100 13
+Time: 0.355 ms
+@@run pages deferred_100 14
+Time: 0.329 ms
+@@run pages deferred_1000 -2
+Time: 2.163 ms
+@@run pages deferred_1000 -1
+Time: 2.100 ms
+@@run pages deferred_1000 0
+Time: 2.199 ms
+@@run pages deferred_1000 1
+Time: 2.660 ms
+@@run pages deferred_1000 2
+Time: 2.198 ms
+@@run pages deferred_1000 3
+Time: 2.270 ms
+@@run pages deferred_1000 4
+Time: 2.162 ms
+@@run pages deferred_1000 5
+Time: 2.121 ms
+@@run pages deferred_1000 6
+Time: 2.061 ms
+@@run pages deferred_1000 7
+Time: 2.074 ms
+@@run pages deferred_1000 8
+Time: 2.152 ms
+@@run pages deferred_1000 9
+Time: 2.066 ms
+@@run pages deferred_1000 10
+Time: 3.364 ms
+@@run pages deferred_1000 11
+Time: 2.864 ms
+@@run pages deferred_1000 12
+Time: 3.174 ms
+@@run pages deferred_1000 13
+Time: 2.509 ms
+@@run pages deferred_1000 14
+Time: 2.901 ms
+@@run pages deferred_10000 -2
+Time: 20.773 ms
+@@run pages deferred_10000 -1
+Time: 19.811 ms
+@@run pages deferred_10000 0
+Time: 20.090 ms
+@@run pages deferred_10000 1
+Time: 19.999 ms
+@@run pages deferred_10000 2
+Time: 20.360 ms
+@@run pages deferred_10000 3
+Time: 20.513 ms
+@@run pages deferred_10000 4
+Time: 19.864 ms
+@@run pages deferred_10000 5
+Time: 19.859 ms
+@@run pages deferred_10000 6
+Time: 19.937 ms
+@@run pages deferred_10000 7
+Time: 20.362 ms
+@@run pages deferred_10000 8
+Time: 20.108 ms
+@@run pages deferred_10000 9
+Time: 19.801 ms
+@@run pages deferred_10000 10
+Time: 20.080 ms
+@@run pages deferred_10000 11
+Time: 20.259 ms
+@@run pages deferred_10000 12
+Time: 20.821 ms
+@@run pages deferred_10000 13
+Time: 20.836 ms
+@@run pages deferred_10000 14
+Time: 20.566 ms
+@@run pages deferred_50000 -2
+Time: 99.149 ms
+@@run pages deferred_50000 -1
+Time: 98.542 ms
+@@run pages deferred_50000 0
+Time: 97.600 ms
+@@run pages deferred_50000 1
+Time: 98.967 ms
+@@run pages deferred_50000 2
+Time: 98.279 ms
+@@run pages deferred_50000 3
+Time: 97.593 ms
+@@run pages deferred_50000 4
+Time: 100.802 ms
+@@run pages deferred_50000 5
+Time: 100.420 ms
+@@run pages deferred_50000 6
+Time: 101.305 ms
+@@run pages deferred_50000 7
+Time: 99.913 ms
+@@run pages deferred_50000 8
+Time: 100.449 ms
+@@run pages deferred_50000 9
+Time: 102.153 ms
+@@run pages deferred_50000 10
+Time: 102.192 ms
+@@run pages deferred_50000 11
+Time: 104.383 ms
+@@run pages deferred_50000 12
+Time: 103.810 ms
+@@run pages deferred_50000 13
+Time: 105.209 ms
+@@run pages deferred_50000 14
+Time: 103.935 ms
+@@run pages deferred_100000 -2
+Time: 202.944 ms
+@@run pages deferred_100000 -1
+Time: 203.437 ms
+@@run pages deferred_100000 0
+Time: 204.313 ms
+@@run pages deferred_100000 1
+Time: 203.719 ms
+@@run pages deferred_100000 2
+Time: 203.155 ms
+@@run pages deferred_100000 3
+Time: 208.959 ms
+@@run pages deferred_100000 4
+Time: 211.922 ms
+@@run pages deferred_100000 5
+Time: 203.802 ms
+@@run pages deferred_100000 6
+Time: 199.608 ms
+@@run pages deferred_100000 7
+Time: 202.723 ms
+@@run pages deferred_100000 8
+Time: 201.922 ms
+@@run pages deferred_100000 9
+Time: 197.831 ms
+@@run pages deferred_100000 10
+Time: 196.285 ms
+@@run pages deferred_100000 11
+Time: 194.341 ms
+@@run pages deferred_100000 12
+Time: 198.746 ms
+@@run pages deferred_100000 13
+Time: 196.318 ms
+@@run pages deferred_100000 14
+Time: 194.008 ms
+@@run pages keyset_1 -2
+Time: 0.282 ms
+@@run pages keyset_1 -1
+Time: 0.081 ms
+@@run pages keyset_1 0
+Time: 0.254 ms
+@@run pages keyset_1 1
+Time: 0.208 ms
+@@run pages keyset_1 2
+Time: 0.192 ms
+@@run pages keyset_1 3
+Time: 0.183 ms
+@@run pages keyset_1 4
+Time: 0.229 ms
+@@run pages keyset_1 5
+Time: 0.201 ms
+@@run pages keyset_1 6
+Time: 0.096 ms
+@@run pages keyset_1 7
+Time: 0.055 ms
+@@run pages keyset_1 8
+Time: 0.408 ms
+@@run pages keyset_1 9
+Time: 0.078 ms
+@@run pages keyset_1 10
+Time: 0.066 ms
+@@run pages keyset_1 11
+Time: 0.066 ms
+@@run pages keyset_1 12
+Time: 0.070 ms
+@@run pages keyset_1 13
+Time: 0.434 ms
+@@run pages keyset_1 14
+Time: 0.358 ms
+@@run pages keyset_10 -2
+Time: 0.286 ms
+@@run pages keyset_10 -1
+Time: 0.268 ms
+@@run pages keyset_10 0
+Time: 0.412 ms
+@@run pages keyset_10 1
+Time: 0.169 ms
+@@run pages keyset_10 2
+Time: 0.338 ms
+@@run pages keyset_10 3
+Time: 0.211 ms
+@@run pages keyset_10 4
+Time: 0.232 ms
+@@run pages keyset_10 5
+Time: 0.097 ms
+@@run pages keyset_10 6
+Time: 0.244 ms
+@@run pages keyset_10 7
+Time: 0.076 ms
+@@run pages keyset_10 8
+Time: 0.198 ms
+@@run pages keyset_10 9
+Time: 0.195 ms
+@@run pages keyset_10 10
+Time: 0.248 ms
+@@run pages keyset_10 11
+Time: 0.221 ms
+@@run pages keyset_10 12
+Time: 0.092 ms
+@@run pages keyset_10 13
+Time: 0.222 ms
+@@run pages keyset_10 14
+Time: 0.213 ms
+@@run pages keyset_100 -2
+Time: 0.263 ms
+@@run pages keyset_100 -1
+Time: 0.221 ms
+@@run pages keyset_100 0
+Time: 0.337 ms
+@@run pages keyset_100 1
+Time: 0.223 ms
+@@run pages keyset_100 2
+Time: 0.210 ms
+@@run pages keyset_100 3
+Time: 0.212 ms
+@@run pages keyset_100 4
+Time: 0.207 ms
+@@run pages keyset_100 5
+Time: 0.223 ms
+@@run pages keyset_100 6
+Time: 0.219 ms
+@@run pages keyset_100 7
+Time: 0.222 ms
+@@run pages keyset_100 8
+Time: 0.225 ms
+@@run pages keyset_100 9
+Time: 0.217 ms
+@@run pages keyset_100 10
+Time: 0.260 ms
+@@run pages keyset_100 11
+Time: 0.105 ms
+@@run pages keyset_100 12
+Time: 0.219 ms
+@@run pages keyset_100 13
+Time: 0.152 ms
+@@run pages keyset_100 14
+Time: 0.202 ms
+@@run pages keyset_1000 -2
+Time: 0.280 ms
+@@run pages keyset_1000 -1
+Time: 0.103 ms
+@@run pages keyset_1000 0
+Time: 0.431 ms
+@@run pages keyset_1000 1
+Time: 0.227 ms
+@@run pages keyset_1000 2
+Time: 0.104 ms
+@@run pages keyset_1000 3
+Time: 0.203 ms
+@@run pages keyset_1000 4
+Time: 0.210 ms
+@@run pages keyset_1000 5
+Time: 0.532 ms
+@@run pages keyset_1000 6
+Time: 0.212 ms
+@@run pages keyset_1000 7
+Time: 0.208 ms
+@@run pages keyset_1000 8
+Time: 0.199 ms
+@@run pages keyset_1000 9
+Time: 0.213 ms
+@@run pages keyset_1000 10
+Time: 0.209 ms
+@@run pages keyset_1000 11
+Time: 0.208 ms
+@@run pages keyset_1000 12
+Time: 0.232 ms
+@@run pages keyset_1000 13
+Time: 0.272 ms
+@@run pages keyset_1000 14
+Time: 0.328 ms
+@@run pages keyset_10000 -2
+Time: 0.231 ms
+@@run pages keyset_10000 -1
+Time: 0.281 ms
+@@run pages keyset_10000 0
+Time: 0.370 ms
+@@run pages keyset_10000 1
+Time: 0.120 ms
+@@run pages keyset_10000 2
+Time: 0.059 ms
+@@run pages keyset_10000 3
+Time: 0.065 ms
+@@run pages keyset_10000 4
+Time: 0.075 ms
+@@run pages keyset_10000 5
+Time: 0.093 ms
+@@run pages keyset_10000 6
+Time: 0.059 ms
+@@run pages keyset_10000 7
+Time: 0.067 ms
+@@run pages keyset_10000 8
+Time: 0.175 ms
+@@run pages keyset_10000 9
+Time: 0.062 ms
+@@run pages keyset_10000 10
+Time: 0.049 ms
+@@run pages keyset_10000 11
+Time: 0.047 ms
+@@run pages keyset_10000 12
+Time: 0.046 ms
+@@run pages keyset_10000 13
+Time: 0.045 ms
+@@run pages keyset_10000 14
+Time: 0.053 ms
+@@run pages keyset_50000 -2
+Time: 0.056 ms
+@@run pages keyset_50000 -1
+Time: 0.057 ms
+@@run pages keyset_50000 0
+Time: 0.064 ms
+@@run pages keyset_50000 1
+Time: 0.073 ms
+@@run pages keyset_50000 2
+Time: 0.053 ms
+@@run pages keyset_50000 3
+Time: 0.053 ms
+@@run pages keyset_50000 4
+Time: 0.052 ms
+@@run pages keyset_50000 5
+Time: 0.045 ms
+@@run pages keyset_50000 6
+Time: 0.046 ms
+@@run pages keyset_50000 7
+Time: 0.044 ms
+@@run pages keyset_50000 8
+Time: 0.051 ms
+@@run pages keyset_50000 9
+Time: 0.064 ms
+@@run pages keyset_50000 10
+Time: 0.049 ms
+@@run pages keyset_50000 11
+Time: 0.056 ms
+@@run pages keyset_50000 12
+Time: 0.137 ms
+@@run pages keyset_50000 13
+Time: 0.051 ms
+@@run pages keyset_50000 14
+Time: 0.051 ms
+@@run pages keyset_100000 -2
+Time: 0.065 ms
+@@run pages keyset_100000 -1
+Time: 0.049 ms
+@@run pages keyset_100000 0
+Time: 0.054 ms
+@@run pages keyset_100000 1
+Time: 0.051 ms
+@@run pages keyset_100000 2
+Time: 0.052 ms
+@@run pages keyset_100000 3
+Time: 0.048 ms
+@@run pages keyset_100000 4
+Time: 0.047 ms
+@@run pages keyset_100000 5
+Time: 0.050 ms
+@@run pages keyset_100000 6
+Time: 0.078 ms
+@@run pages keyset_100000 7
+Time: 0.053 ms
+@@run pages keyset_100000 8
+Time: 0.051 ms
+@@run pages keyset_100000 9
+Time: 0.048 ms
+@@run pages keyset_100000 10
+Time: 0.047 ms
+@@run pages keyset_100000 11
+Time: 0.047 ms
+@@run pages keyset_100000 12
+Time: 0.061 ms
+@@run pages keyset_100000 13
+Time: 0.048 ms
+@@run pages keyset_100000 14
+Time: 0.053 ms
+@@run pages keyset_or_1 -2
+Time: 0.107 ms
+@@run pages keyset_or_1 -1
+Time: 0.066 ms
+@@run pages keyset_or_1 0
+Time: 0.057 ms
+@@run pages keyset_or_1 1
+Time: 0.055 ms
+@@run pages keyset_or_1 2
+Time: 0.054 ms
+@@run pages keyset_or_1 3
+Time: 0.054 ms
+@@run pages keyset_or_1 4
+Time: 0.054 ms
+@@run pages keyset_or_1 5
+Time: 0.054 ms
+@@run pages keyset_or_1 6
+Time: 0.054 ms
+@@run pages keyset_or_1 7
+Time: 0.055 ms
+@@run pages keyset_or_1 8
+Time: 0.054 ms
+@@run pages keyset_or_1 9
+Time: 0.059 ms
+@@run pages keyset_or_1 10
+Time: 0.056 ms
+@@run pages keyset_or_1 11
+Time: 0.054 ms
+@@run pages keyset_or_1 12
+Time: 0.054 ms
+@@run pages keyset_or_1 13
+Time: 0.055 ms
+@@run pages keyset_or_1 14
+Time: 0.054 ms
+@@run pages keyset_or_10 -2
+Time: 0.101 ms
+@@run pages keyset_or_10 -1
+Time: 0.090 ms
+@@run pages keyset_or_10 0
+Time: 0.085 ms
+@@run pages keyset_or_10 1
+Time: 0.079 ms
+@@run pages keyset_or_10 2
+Time: 0.077 ms
+@@run pages keyset_or_10 3
+Time: 0.076 ms
+@@run pages keyset_or_10 4
+Time: 0.078 ms
+@@run pages keyset_or_10 5
+Time: 0.081 ms
+@@run pages keyset_or_10 6
+Time: 0.082 ms
+@@run pages keyset_or_10 7
+Time: 0.076 ms
+@@run pages keyset_or_10 8
+Time: 0.077 ms
+@@run pages keyset_or_10 9
+Time: 0.076 ms
+@@run pages keyset_or_10 10
+Time: 0.088 ms
+@@run pages keyset_or_10 11
+Time: 0.076 ms
+@@run pages keyset_or_10 12
+Time: 0.082 ms
+@@run pages keyset_or_10 13
+Time: 0.078 ms
+@@run pages keyset_or_10 14
+Time: 0.076 ms
+@@run pages keyset_or_100 -2
+Time: 0.430 ms
+@@run pages keyset_or_100 -1
+Time: 0.358 ms
+@@run pages keyset_or_100 0
+Time: 0.366 ms
+@@run pages keyset_or_100 1
+Time: 0.363 ms
+@@run pages keyset_or_100 2
+Time: 0.363 ms
+@@run pages keyset_or_100 3
+Time: 0.355 ms
+@@run pages keyset_or_100 4
+Time: 0.360 ms
+@@run pages keyset_or_100 5
+Time: 0.371 ms
+@@run pages keyset_or_100 6
+Time: 0.373 ms
+@@run pages keyset_or_100 7
+Time: 0.364 ms
+@@run pages keyset_or_100 8
+Time: 0.365 ms
+@@run pages keyset_or_100 9
+Time: 0.367 ms
+@@run pages keyset_or_100 10
+Time: 0.364 ms
+@@run pages keyset_or_100 11
+Time: 0.361 ms
+@@run pages keyset_or_100 12
+Time: 0.371 ms
+@@run pages keyset_or_100 13
+Time: 0.383 ms
+@@run pages keyset_or_100 14
+Time: 0.369 ms
+@@run pages keyset_or_1000 -2
+Time: 3.914 ms
+@@run pages keyset_or_1000 -1
+Time: 3.717 ms
+@@run pages keyset_or_1000 0
+Time: 3.595 ms
+@@run pages keyset_or_1000 1
+Time: 3.402 ms
+@@run pages keyset_or_1000 2
+Time: 3.315 ms
+@@run pages keyset_or_1000 3
+Time: 3.428 ms
+@@run pages keyset_or_1000 4
+Time: 3.683 ms
+@@run pages keyset_or_1000 5
+Time: 3.409 ms
+@@run pages keyset_or_1000 6
+Time: 3.296 ms
+@@run pages keyset_or_1000 7
+Time: 3.267 ms
+@@run pages keyset_or_1000 8
+Time: 3.373 ms
+@@run pages keyset_or_1000 9
+Time: 3.316 ms
+@@run pages keyset_or_1000 10
+Time: 3.316 ms
+@@run pages keyset_or_1000 11
+Time: 3.346 ms
+@@run pages keyset_or_1000 12
+Time: 3.374 ms
+@@run pages keyset_or_1000 13
+Time: 3.319 ms
+@@run pages keyset_or_1000 14
+Time: 3.309 ms
+@@run pages keyset_or_10000 -2
+Time: 36.090 ms
+@@run pages keyset_or_10000 -1
+Time: 36.926 ms
+@@run pages keyset_or_10000 0
+Time: 37.102 ms
+@@run pages keyset_or_10000 1
+Time: 36.522 ms
+@@run pages keyset_or_10000 2
+Time: 36.113 ms
+@@run pages keyset_or_10000 3
+Time: 36.207 ms
+@@run pages keyset_or_10000 4
+Time: 35.987 ms
+@@run pages keyset_or_10000 5
+Time: 36.847 ms
+@@run pages keyset_or_10000 6
+Time: 36.419 ms
+@@run pages keyset_or_10000 7
+Time: 36.563 ms
+@@run pages keyset_or_10000 8
+Time: 36.290 ms
+@@run pages keyset_or_10000 9
+Time: 36.607 ms
+@@run pages keyset_or_10000 10
+Time: 36.455 ms
+@@run pages keyset_or_10000 11
+Time: 36.719 ms
+@@run pages keyset_or_10000 12
+Time: 36.024 ms
+@@run pages keyset_or_10000 13
+Time: 36.687 ms
+@@run pages keyset_or_10000 14
+Time: 36.270 ms
+@@run pages keyset_or_50000 -2
+Time: 179.157 ms
+@@run pages keyset_or_50000 -1
+Time: 180.606 ms
+@@run pages keyset_or_50000 0
+Time: 186.910 ms
+@@run pages keyset_or_50000 1
+Time: 187.064 ms
+@@run pages keyset_or_50000 2
+Time: 185.488 ms
+@@run pages keyset_or_50000 3
+Time: 183.453 ms
+@@run pages keyset_or_50000 4
+Time: 184.669 ms
+@@run pages keyset_or_50000 5
+Time: 182.411 ms
+@@run pages keyset_or_50000 6
+Time: 184.683 ms
+@@run pages keyset_or_50000 7
+Time: 182.898 ms
+@@run pages keyset_or_50000 8
+Time: 186.285 ms
+@@run pages keyset_or_50000 9
+Time: 188.564 ms
+@@run pages keyset_or_50000 10
+Time: 187.808 ms
+@@run pages keyset_or_50000 11
+Time: 191.809 ms
+@@run pages keyset_or_50000 12
+Time: 186.498 ms
+@@run pages keyset_or_50000 13
+Time: 186.045 ms
+@@run pages keyset_or_50000 14
+Time: 189.773 ms
+@@run pages keyset_or_100000 -2
+Time: 0.397 ms
+@@run pages keyset_or_100000 -1
+Time: 0.324 ms
+@@run pages keyset_or_100000 0
+Time: 0.136 ms
+@@run pages keyset_or_100000 1
+Time: 0.141 ms
+@@run pages keyset_or_100000 2
+Time: 0.079 ms
+@@run pages keyset_or_100000 3
+Time: 0.465 ms
+@@run pages keyset_or_100000 4
+Time: 0.104 ms
+@@run pages keyset_or_100000 5
+Time: 0.085 ms
+@@run pages keyset_or_100000 6
+Time: 0.186 ms
+@@run pages keyset_or_100000 7
+Time: 0.099 ms
+@@run pages keyset_or_100000 8
+Time: 0.077 ms
+@@run pages keyset_or_100000 9
+Time: 0.077 ms
+@@run pages keyset_or_100000 10
+Time: 0.195 ms
+@@run pages keyset_or_100000 11
+Time: 0.091 ms
+@@run pages keyset_or_100000 12
+Time: 0.070 ms
+@@run pages keyset_or_100000 13
+Time: 0.067 ms
+@@run pages keyset_or_100000 14
+Time: 0.106 ms
+Timing is off.
+ROLLBACK
